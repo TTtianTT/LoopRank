@@ -461,7 +461,7 @@ def figS1():
         r3 = s[s.cfg == "BASE|readout3"]
         if len(r3) and "Ouro" in title:
             ax.axhline(float(r3.R.iloc[0]), color=C["Readout3"], ls="--", lw=0.9)
-            ax.text(0.01, float(r3.R.iloc[0]), " 3 loops, full state", fontsize=6.5, color=INK2, va="bottom")
+            ax.text(0.5, float(r3.R.iloc[0]) + 0.01, "3 loops, full state ", fontsize=6.5, color=INK2, va="bottom", ha="right")
         ax.axhline(0, color=C["Static"], lw=0.9)
         ax.set_xscale("log", base=2)
         ax.set_ylim(-1.0, 1.05)
@@ -470,7 +470,7 @@ def figS1():
         D = s[s.cfg == "BASE|full"]
         ax.set_title(f"{title}\nD = {float(D.D.iloc[0]):.3f} nats" + (" (skip blocks 2–3)" if "dense" in title else ""),
                      loc="left", fontsize=7.5)
-    axs[0][0].legend(fontsize=6.5, loc="lower right")
+    axs[0][0].legend(fontsize=6.5, loc="lower left")
     fig.tight_layout()
     save(fig, "figS1_stage6_models")
 
