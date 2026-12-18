@@ -435,6 +435,46 @@ def fig8():
     save(fig, "fig8_downstream")
 
 
+# ----------------------------------------------------------------------------------------------- Fig S1 (Stage 6)
+def figS1():
+    S6 = RES / "stage6"
+    sets = [("Ouro-1.4B (d = 2048), WikiText confirm", CONF / "lm_wt_confirm" / "summary.csv", 2048),
+            ("Ouro-2.6B (d = 2048), WikiText confirm", S6 / "ouro26" / "sweep_wt_confirm" / "summary.csv", 2048),
+            ("Qwen2.5-1.5B dense, 4×7-layer blocks (d = 1536)", S6 / "qwen" / "sweep_qwen_wt_confirm" / "summary.csv", 1536)]
+    sets = [(t, pd.read_csv(p), d) for t, p, d in sets if Path(p).exists()]
+    if len(sets) < 2:
+        SKIPPED.append("figS1 (stage 6 missing)")
+        return
+    fig, axs = plt.subplots(1, len(sets), figsize=(4.3 * len(sets), 3.4), squeeze=False)
+    for ax, (title, s, d) in zip(axs[0], sets):
+        q = s[(s.family == "S4") & (s.method == "bn_rand") & ((s.seed == 0) | s.seed.isna()) & (s["rank"] < d)].sort_values("rank")
+        ax.plot(q["rank"] / d, q.R, color=C["Random"], marker=M["Random"], label="Random (seed 0)")
+        for m, k, lab in (("bn_cpca", "PCA", "PCA (cumulative state)"), ("bn_nfisher", "Functional", "Functional (norm. Fisher)")):
+            q = s[(s.family == "S4") & (s.method == m) & (s["rank"] < d)].sort_values("rank")
+            if len(q):
+                ax.fill_between(q["rank"] / d, q.R_lo, q.R_hi, color=C[k], alpha=0.18, lw=0)
+                ax.plot(q["rank"] / d, q.R, color=C[k], marker=M[k], label=lab)
+        q = s[(s.family == "S4") & s.method.str.contains("learned_")]
+        if len(q):
+            ax.errorbar(q["rank"] / d, q.R, yerr=[q.R - q.R_lo, q.R_hi - q.R], color=C["Learned"], marker="D", ls="none",
+                        capsize=2, label="Learned (KL)")
+        r3 = s[s.cfg == "BASE|readout3"]
+        if len(r3) and "Ouro" in title:
+            ax.axhline(float(r3.R.iloc[0]), color=C["Readout3"], ls="--", lw=0.9)
+            ax.text(0.01, float(r3.R.iloc[0]), " 3 loops, full state", fontsize=6.5, color=INK2, va="bottom")
+        ax.axhline(0, color=C["Static"], lw=0.9)
+        ax.set_xscale("log", base=2)
+        ax.set_ylim(-1.0, 1.05)
+        ax.set_xlabel("relative dynamic dimension r / d")
+        ax.set_ylabel("R (retained fraction of the static→full gap)")
+        D = s[s.cfg == "BASE|full"]
+        ax.set_title(f"{title}\nD = {float(D.D.iloc[0]):.3f} nats" + (" (skip blocks 2–3)" if "dense" in title else ""),
+                     loc="left", fontsize=7.5)
+    axs[0][0].legend(fontsize=6.5, loc="lower right")
+    fig.tight_layout()
+    save(fig, "figS1_stage6_models")
+
+
 def main():
     dev = load(EXP / "sweep_wt_dev" / "summary.csv")
     c4 = load(EXP / "sweep_c4_dev" / "summary.csv")
@@ -451,6 +491,7 @@ def main():
         fig5([x for x in sets if "confirm" in x[0]] or sets[:1])
     fig7(dev, c4)
     fig8()
+    figS1()
     (FIG / "figures_manifest.json").write_text(json.dumps({"made": MADE, "skipped": SKIPPED}, indent=1))
     print("made", MADE)
     print("skipped", SKIPPED)
