@@ -224,3 +224,7 @@ Bootstrap：以文档 / 题目为 cluster 的配对 cluster bootstrap，B = 2000
   projector。追加一个**探索性数据规模检查**：`wt_calib_big` = wt_calib + 同一训练集随机排列中位于 wt_early
   之后的 1792 篇文章（共 2048 条，与 E/B/C 文档不相交，脚本断言），用扩展族的设置训练 r64、r128（后缀 `_big`）。
   仍只用 E 早停、B 选择；确认集上与其它 learned 版本一起报告，不替代预注册的 P0 结论。
+* 2026-12-19 02:01 **冻结**：`configs/pilot_v1_confirm.json`（config_sha256 583daf50…，文件 sha256 03f40841…，
+  构建时代码 commit 3d88c837）。dev 选择：最佳功能基底 = 归一化 Fisher（bn_nfisher，rank 64/128/256 平均 ΔNLL 最低）；
+  每个 rank 的 learned 版本 = dev ΔNLL 最低者（r32 `_x`、r64/r128 `_big`、r256/r512 `_x`），其余 learned 版本同时在确认集报告。
+  确认集此前从未被任何作业读取（除 data prep 的切分与 hash）。

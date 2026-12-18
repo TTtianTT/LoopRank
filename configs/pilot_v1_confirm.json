@@ -1,0 +1,1457 @@
+{
+ "bootstrap": {
+  "B": 2000,
+  "seed": 20261219,
+  "unit": "document / item"
+ },
+ "code_commit_at_build": "3d88c837c9ce147167a370b029f666754621fc65",
+ "confirm_ranks": [
+  32,
+  64,
+  128,
+  256,
+  512
+ ],
+ "decision": {
+  "D_min_nats": 0.02,
+  "accumulated": {
+   "ratio_min": 1.5,
+   "single_rel_ppl_max": 0.02
+  },
+  "functional": {
+   "ci_excludes_zero": true,
+   "rel_reduction_min": 0.2
+  },
+  "go": {
+   "R_min": 0.8,
+   "mc_drop_pp_max": 2.0,
+   "rank_max": 256,
+   "rel_ppl_max": 0.05
+  },
+  "shared": {
+   "abs_nats": 0.01,
+   "rel": 0.1
+  },
+  "strong_go": {
+   "R_min": 0.9,
+   "mc_drop_pp_max": 1.0,
+   "rank_max": 128,
+   "rel_ppl_max": 0.02
+  },
+  "weak": {
+   "R_lt": 0.8,
+   "rank": 512,
+   "rel_ppl_gt": 0.05
+  }
+ },
+ "dev_selection": {
+  "best_functional": "bn_nfisher",
+  "best_method_per_rank": {
+   "128": "learned_r128_cpca_big",
+   "256": "learned_r256_cpca_x",
+   "32": "learned_r32_cpca_x",
+   "512": "learned_r512_cpca_x",
+   "64": "learned_r64_cpca_big"
+  },
+  "functional_dev_mean_dnll_64_128_256": {
+   "bn_fisher": 0.2945520330081947,
+   "bn_gclean": 0.2887023454646645,
+   "bn_gmid": 0.2966650033624412,
+   "bn_gmulti": 0.29632291318956067,
+   "bn_gstart": 0.3207838542462951,
+   "bn_nfisher": 0.23254395393890828,
+   "bn_ngclean": 0.23368411295360572,
+   "bn_ngmid": 0.27082817341405746
+  },
+  "learned_by_rank": {
+   "128": [
+    "learned_r128_cpca_big",
+    0.047468137896613
+   ],
+   "256": [
+    "learned_r256_cpca_x",
+    0.0553568004550921
+   ],
+   "32": [
+    "learned_r32_cpca_x",
+    0.0707562849090837
+   ],
+   "512": [
+    "learned_r512_cpca_x",
+    0.0497989005072008
+   ],
+   "64": [
+    "learned_r64_cpca_big",
+    0.0554290293714072
+   ]
+  }
+ },
+ "freeze": {
+  "code_commit_at_freeze": "3d88c837c9ce147167a370b029f666754621fc65",
+  "config_sha256": "583daf50bbf1404306d5638938b4c81ec0b14232c8e08e43b88395dda67839be"
+ },
+ "input_sha256": {
+  "cache/pilot_v1/bases/learned_r128_cpca.pt": "3e9c572cbd5db22a1cdb6bc77d8fd6e791bf97b1a0da1e3c7e6e372bbbbeebef",
+  "cache/pilot_v1/bases/learned_r128_cpca_big.pt": "162d3c2d27840627e6b582c0cd9552aa4a841cc78061acd19ba2a9c09ff9f418",
+  "cache/pilot_v1/bases/learned_r128_cpca_x.pt": "85f5efe447147fe7d70717420d6396f6a92184f9116050bbf7c71433a887ea39",
+  "cache/pilot_v1/bases/learned_r128_rand.pt": "a90a795c493f3ae22e9ce92259e1fb577a60605c7d57c830dd598e60a5f3ba7a",
+  "cache/pilot_v1/bases/learned_r256_cpca_x.pt": "f94b5e74e1c4fc142dd8078ed14578877aeb63dbcfad56df25f4504d99a4fb43",
+  "cache/pilot_v1/bases/learned_r32_cpca_x.pt": "32cbbf526dc74531756e9ee938307c4afc70aafb7f61d93628e2b8ce9886f0ef",
+  "cache/pilot_v1/bases/learned_r512_cpca_x.pt": "779e7e91148bcef8197bed9b2ce4ab1e87490dd3b295be7eeadc16dfd78d9234",
+  "cache/pilot_v1/bases/learned_r64_cpca.pt": "388ece2f827a564c397540df79464afd4a8fc01515669d3135c9cd1aed592a1e",
+  "cache/pilot_v1/bases/learned_r64_cpca_big.pt": "b8e232b6210f21629ce1d97b8cbc70c0a36b2f69685e9cd83aa6065a57b1f25c",
+  "cache/pilot_v1/bases/learned_r64_cpca_x.pt": "e50d7162a17461f5479fe0fcc644c8124f9470b81040e29344652e468d654b31",
+  "cache/pilot_v1/bases/learned_r64_rand.pt": "5d9b90d76948680414b05713f9f7fd224c8f57d5890b2585ffa0f16e34b9855d",
+  "cache/pilot_v1/moments/grads_wt_calib.pt": "9efbc19f8a7ba710a08a6369b7f8bdf10e4bec6b11917c291d5474306bdeba09",
+  "cache/pilot_v1/moments/wt_calib.pt": "fe7f51fd979d5eeef33479f3edf11ec6487fb283e2bc18c11d756e3c9408bcbf",
+  "data/processed/c4_confirm.npz": "b702fb3ec9f74ae097fb80616c96487406d0580150322726bda9c1408f8a9f9b",
+  "data/processed/mc_arc_easy.jsonl.gz": "813790534be1956d786ffbc2e6762973ab5ca6bdaf9eeb729788bf22c26d1426",
+  "data/processed/mc_hellaswag.jsonl.gz": "2435ded5aa052d4dbc9e319c3d2e8ea6838af6076fa37b35d721407bef59d785",
+  "data/processed/mc_piqa.jsonl.gz": "3149d7e85cad3a17a5b9085fd4786aa0f5417446092c1fa6e074729445a31ad9",
+  "data/processed/wt_confirm.npz": "6d86e982c8335f73f153ed5dd49758305783975520213e95bf04fed8632546a5",
+  "manifests/data_manifest.json": "30e654abb1464f0dd06c3b4f9732890273df64a9cfa8da09baf08eec222921c6"
+ },
+ "learned_files": [
+  "learned_r128_cpca.pt",
+  "learned_r128_cpca_big.pt",
+  "learned_r128_cpca_x.pt",
+  "learned_r128_rand.pt",
+  "learned_r256_cpca_x.pt",
+  "learned_r32_cpca_x.pt",
+  "learned_r512_cpca_x.pt",
+  "learned_r64_cpca.pt",
+  "learned_r64_cpca_big.pt",
+  "learned_r64_cpca_x.pt",
+  "learned_r64_rand.pt"
+ ],
+ "lm_policies": [
+  {
+   "kind": "full",
+   "name": "BASE|full"
+  },
+  {
+   "kind": "static",
+   "name": "BASE|static"
+  },
+  {
+   "kind": "readout",
+   "name": "BASE|readout1",
+   "t": 1
+  },
+  {
+   "kind": "readout",
+   "name": "BASE|readout3",
+   "t": 3
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r1024",
+   "rank": 1024
+  },
+  {
+   "basis": "pca",
+   "key": "dpool12",
+   "kind": "bottleneck",
+   "name": "S4|bn_dpca|b12|r1024",
+   "rank": 1024
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r1024",
+   "rank": 1024
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b1|r1024",
+   "rank": 1024
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b2|r1024",
+   "rank": 1024
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b12|r1024",
+   "rank": 1024
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r32|s0",
+   "rank": 32,
+   "seed": 0
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r32|s1",
+   "rank": 32,
+   "seed": 1
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r32|s2",
+   "rank": 32,
+   "seed": 2
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r32|s3",
+   "rank": 32,
+   "seed": 3
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r32|s4",
+   "rank": 32,
+   "seed": 4
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r32",
+   "rank": 32
+  },
+  {
+   "basis": "pca",
+   "key": "dpool12",
+   "kind": "bottleneck",
+   "name": "S4|bn_dpca|b12|r32",
+   "rank": 32
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r32",
+   "rank": 32
+  },
+  {
+   "key": "cpool23",
+   "kind": "bn_shuffle",
+   "name": "S4|shuffle|b12|r32",
+   "rank": 32
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b1|r32",
+   "rank": 32
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b1|r32|s0",
+   "rank": 32,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b2|r32",
+   "rank": 32
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b2|r32|s0",
+   "rank": 32,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b3|r32",
+   "rank": 32
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b3|r32|s0",
+   "rank": 32,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b12|r32",
+   "rank": 32
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b12|r32|s0",
+   "rank": 32,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b123|r32",
+   "rank": 32
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b123|r32|s0",
+   "rank": 32,
+   "seed": 0
+  },
+  {
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "scal_fix",
+   "name": "S2|scal_fix|b12|r32",
+   "rank": 32
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r64|s0",
+   "rank": 64,
+   "seed": 0
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r64|s1",
+   "rank": 64,
+   "seed": 1
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r64|s2",
+   "rank": 64,
+   "seed": 2
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r64|s3",
+   "rank": 64,
+   "seed": 3
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r64|s4",
+   "rank": 64,
+   "seed": 4
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "pca",
+   "key": "dpool12",
+   "kind": "bottleneck",
+   "name": "S4|bn_dpca|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r64",
+   "rank": 64
+  },
+  {
+   "key": "cpool23",
+   "kind": "bn_shuffle",
+   "name": "S4|shuffle|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b1|r64",
+   "rank": 64
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b1|r64|s0",
+   "rank": 64,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b2|r64",
+   "rank": 64
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b2|r64|s0",
+   "rank": 64,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b3|r64",
+   "rank": 64
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b3|r64|s0",
+   "rank": 64,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b12|r64|s0",
+   "rank": 64,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b123|r64",
+   "rank": 64
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b123|r64|s0",
+   "rank": 64,
+   "seed": 0
+  },
+  {
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "scal_fix",
+   "name": "S2|scal_fix|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r128|s0",
+   "rank": 128,
+   "seed": 0
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r128|s1",
+   "rank": 128,
+   "seed": 1
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r128|s2",
+   "rank": 128,
+   "seed": 2
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r128|s3",
+   "rank": 128,
+   "seed": 3
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r128|s4",
+   "rank": 128,
+   "seed": 4
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "pca",
+   "key": "dpool12",
+   "kind": "bottleneck",
+   "name": "S4|bn_dpca|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r128",
+   "rank": 128
+  },
+  {
+   "key": "cpool23",
+   "kind": "bn_shuffle",
+   "name": "S4|shuffle|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b1|r128",
+   "rank": 128
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b1|r128|s0",
+   "rank": 128,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b2|r128",
+   "rank": 128
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b2|r128|s0",
+   "rank": 128,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b3|r128",
+   "rank": 128
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b3|r128|s0",
+   "rank": 128,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b12|r128|s0",
+   "rank": 128,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b123|r128",
+   "rank": 128
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b123|r128|s0",
+   "rank": 128,
+   "seed": 0
+  },
+  {
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "scal_fix",
+   "name": "S2|scal_fix|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r256|s0",
+   "rank": 256,
+   "seed": 0
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r256|s1",
+   "rank": 256,
+   "seed": 1
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r256|s2",
+   "rank": 256,
+   "seed": 2
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r256|s3",
+   "rank": 256,
+   "seed": 3
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r256|s4",
+   "rank": 256,
+   "seed": 4
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "pca",
+   "key": "dpool12",
+   "kind": "bottleneck",
+   "name": "S4|bn_dpca|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r256",
+   "rank": 256
+  },
+  {
+   "key": "cpool23",
+   "kind": "bn_shuffle",
+   "name": "S4|shuffle|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b1|r256",
+   "rank": 256
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b1|r256|s0",
+   "rank": 256,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b2|r256",
+   "rank": 256
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b2|r256|s0",
+   "rank": 256,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b3|r256",
+   "rank": 256
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b3|r256|s0",
+   "rank": 256,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b12|r256|s0",
+   "rank": 256,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b123|r256",
+   "rank": 256
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b123|r256|s0",
+   "rank": 256,
+   "seed": 0
+  },
+  {
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "scal_fix",
+   "name": "S2|scal_fix|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r512|s0",
+   "rank": 512,
+   "seed": 0
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r512|s1",
+   "rank": 512,
+   "seed": 1
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r512|s2",
+   "rank": 512,
+   "seed": 2
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r512|s3",
+   "rank": 512,
+   "seed": 3
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r512|s4",
+   "rank": 512,
+   "seed": 4
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "pca",
+   "key": "dpool12",
+   "kind": "bottleneck",
+   "name": "S4|bn_dpca|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r512",
+   "rank": 512
+  },
+  {
+   "key": "cpool23",
+   "kind": "bn_shuffle",
+   "name": "S4|shuffle|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b1|r512",
+   "rank": 512
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b1|r512|s0",
+   "rank": 512,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b2|r512",
+   "rank": 512
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b2|r512|s0",
+   "rank": 512,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b3|r512",
+   "rank": 512
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b3|r512|s0",
+   "rank": 512,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b12|r512|s0",
+   "rank": 512,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "key": "d{k}",
+   "kind": "proj",
+   "name": "S2|dpca|b123|r512",
+   "rank": 512
+  },
+  {
+   "basis": "random",
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "kind": "proj",
+   "name": "S2|rand|b123|r512|s0",
+   "rank": 512,
+   "seed": 0
+  },
+  {
+   "boundaries": [
+    1,
+    2
+   ],
+   "key": "d{k}",
+   "kind": "scal_fix",
+   "name": "S2|scal_fix|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "pca_ls",
+   "keys": {
+    "1": "c2",
+    "2": "c3"
+   },
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca_ls|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "grad",
+   "key": "gclean12",
+   "kind": "bottleneck",
+   "name": "S4|bn_gclean|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "grad",
+   "key": "gmid12",
+   "kind": "bottleneck",
+   "name": "S4|bn_gmid|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "grad",
+   "key": "fisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_fisher|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "grad",
+   "key": "ngclean12",
+   "kind": "bottleneck",
+   "name": "S4|bn_ngclean|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "pca_ls",
+   "keys": {
+    "1": "c2",
+    "2": "c3"
+   },
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca_ls|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "grad",
+   "key": "gclean12",
+   "kind": "bottleneck",
+   "name": "S4|bn_gclean|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "grad",
+   "key": "gmid12",
+   "kind": "bottleneck",
+   "name": "S4|bn_gmid|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "grad",
+   "key": "fisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_fisher|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "grad",
+   "key": "ngclean12",
+   "kind": "bottleneck",
+   "name": "S4|bn_ngclean|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "pca_ls",
+   "keys": {
+    "1": "c2",
+    "2": "c3"
+   },
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca_ls|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "grad",
+   "key": "gclean12",
+   "kind": "bottleneck",
+   "name": "S4|bn_gclean|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "grad",
+   "key": "gmid12",
+   "kind": "bottleneck",
+   "name": "S4|bn_gmid|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "grad",
+   "key": "fisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_fisher|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "grad",
+   "key": "ngclean12",
+   "kind": "bottleneck",
+   "name": "S4|bn_ngclean|b12|r256",
+   "rank": 256
+  },
+  {
+   "key": "hpool23",
+   "kind": "noanchor",
+   "name": "S4|noanchor|b12|r128",
+   "rank": 128
+  },
+  {
+   "key": "hpool23",
+   "kind": "noanchor",
+   "name": "S4|noanchor|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r128_cpca.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r128_cpca|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r128_cpca_big.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r128_cpca_big|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r128_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r128_cpca_x|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r128_rand.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r128_rand|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r256_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r256_cpca_x|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r32_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r32_cpca_x|b12|r32",
+   "rank": 32
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r512_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r512_cpca_x|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r64_cpca.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r64_cpca|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r64_cpca_big.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r64_cpca_big|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r64_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r64_cpca_x|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r64_rand.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r64_rand|b12|r64",
+   "rank": 64
+  },
+  {
+   "boundaries": [
+    1
+   ],
+   "kind": "zero",
+   "name": "S2|zero|b1|r0"
+  },
+  {
+   "boundaries": [
+    1,
+    2
+   ],
+   "kind": "zero",
+   "name": "S2|zero|b12|r0"
+  },
+  {
+   "boundaries": [
+    1,
+    2,
+    3
+   ],
+   "kind": "zero",
+   "name": "S2|zero|b123|r0"
+  }
+ ],
+ "lm_sets": [
+  "wt_confirm",
+  "c4_confirm"
+ ],
+ "mc_policies": [
+  {
+   "kind": "full",
+   "name": "BASE|full"
+  },
+  {
+   "kind": "static",
+   "name": "BASE|static"
+  },
+  {
+   "basis": "random",
+   "kind": "bottleneck",
+   "name": "S4|bn_rand|b12|r128|s0",
+   "rank": 128,
+   "seed": 0
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "grad",
+   "key": "nfisher12",
+   "kind": "bottleneck",
+   "name": "S4|bn_nfisher|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r32_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r32_cpca_x|b12|r32",
+   "rank": 32
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r64_cpca_big.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r64_cpca_big|b12|r64",
+   "rank": 64
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r128_cpca_big.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r128_cpca_big|b12|r128",
+   "rank": 128
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r256_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r256_cpca_x|b12|r256",
+   "rank": 256
+  },
+  {
+   "basis": "learned",
+   "file": "learned_r512_cpca_x.pt",
+   "kind": "bottleneck",
+   "name": "S4|learned_r512_cpca_x|b12|r512",
+   "rank": 512
+  },
+  {
+   "basis": "pca",
+   "key": "cpool23",
+   "kind": "bottleneck",
+   "name": "S4|bn_cpca|b12|r512",
+   "rank": 512
+  }
+ ],
+ "mc_scoring": {
+  "bos_prefix": true,
+  "primary": "acc_norm (char-length normalised)",
+  "secondary": "acc"
+ },
+ "mc_tasks": {
+  "arc_easy": {
+   "n_items": null
+  },
+  "hellaswag": {
+   "n_items": null
+  },
+  "piqa": {
+   "n_items": null
+  }
+ },
+ "model": {
+  "attn": "sdpa",
+  "dtype": "bfloat16",
+  "exit_at_step": 3,
+  "id": "ByteDance/Ouro-1.4B",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "use_cache": false,
+  "use_weighted_exit": false
+ },
+ "pad_id": 0,
+ "pilot": "LoopRank Pilot v1",
+ "plan": "PILOT_V1_PLAN.md",
+ "primary_metric": "token-weighted \u0394NLL (nats/token) of the true dynamic bottleneck (b1,b2; final loop full) vs full",
+ "random_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ]
+}

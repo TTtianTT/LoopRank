@@ -1,0 +1,53 @@
+JOB 87140 lr-freeze on node02 start 2026-12-19T02:01:17+08:00 (CPU only)
+GIT 3d88c837c9ce147167a370b029f666754621fc65 dirty=1
+CMD: scripts/make_freeze.py
+{
+ "dev_selection": {
+  "best_functional": "bn_nfisher",
+  "functional_dev_mean_dnll_64_128_256": {
+   "bn_gclean": 0.2887023454646645,
+   "bn_gmid": 0.2966650033624412,
+   "bn_gstart": 0.3207838542462951,
+   "bn_gmulti": 0.29632291318956067,
+   "bn_fisher": 0.2945520330081947,
+   "bn_ngclean": 0.23368411295360572,
+   "bn_ngmid": 0.27082817341405746,
+   "bn_nfisher": 0.23254395393890828
+  },
+  "learned_by_rank": {
+   "128": [
+    "learned_r128_cpca_big",
+    0.047468137896613
+   ],
+   "256": [
+    "learned_r256_cpca_x",
+    0.0553568004550921
+   ],
+   "32": [
+    "learned_r32_cpca_x",
+    0.0707562849090837
+   ],
+   "512": [
+    "learned_r512_cpca_x",
+    0.0497989005072008
+   ],
+   "64": [
+    "learned_r64_cpca_big",
+    0.0554290293714072
+   ]
+  },
+  "best_method_per_rank": {
+   "32": "learned_r32_cpca_x",
+   "64": "learned_r64_cpca_big",
+   "128": "learned_r128_cpca_big",
+   "256": "learned_r256_cpca_x",
+   "512": "learned_r512_cpca_x"
+  }
+ },
+ "freeze": {
+  "config_sha256": "583daf50bbf1404306d5638938b4c81ec0b14232c8e08e43b88395dda67839be",
+  "code_commit_at_freeze": "3d88c837c9ce147167a370b029f666754621fc65"
+ }
+}
+141 LM policies, 15 MC policies
+END 2026-12-19T02:01:26+08:00
