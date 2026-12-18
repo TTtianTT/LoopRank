@@ -1,0 +1,8 @@
+JOB 87079 lr-figures on node02 start 2026-12-19T01:22:15+08:00 (CPU only)
+GIT 3b07c57406b686873dff68db359080abbfbadd52 dirty=4
+CMD: scripts/make_figures.py
+/dataset1/zailong/workspace/LoopRank/scripts/make_figures.py:327: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  fig.tight_layout()
+made ['fig1_update_spectrum', 'fig2_energy_vs_function', 'fig4_single_vs_consecutive', 'fig3_rank_performance', 'fig6_benefit_retained', 'fig5_bottleneck_vs_static', 'fig7_transfer']
+skipped ['fig8 (downstream confirmation NOT RUN)']
+END 2026-12-19T01:22:29+08:00

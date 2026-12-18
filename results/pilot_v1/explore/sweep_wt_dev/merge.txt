@@ -1,1 +1,4 @@
 /dataset1/zailong/workspace/LoopRank/results/pilot_v1/explore/sweep_wt_dev_func
+/dataset1/zailong/workspace/LoopRank/results/pilot_v1/explore/sweep_wt_dev_learnP0
+/dataset1/zailong/workspace/LoopRank/results/pilot_v1/explore/sweep_wt_dev_learnX
+/dataset1/zailong/workspace/LoopRank/results/pilot_v1/explore/sweep_wt_dev_learnB

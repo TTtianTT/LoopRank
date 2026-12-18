@@ -1,0 +1,59 @@
+{
+ "hellaswag": {
+  "n_items": 40,
+  "n_rows": 160,
+  "tokens": 13225,
+  "seconds_2pol": 7.396559953689575,
+  "max_abs_batched_vs_single_full": 1.5561757758259773,
+  "max_abs_batched_vs_single_static": 0.8650834336876869,
+  "max_abs_ours_vs_official_full": 5.658622831106186e-05,
+  "acc_acc_norm": {
+   "BASE|full": [
+    0.375,
+    0.725
+   ],
+   "BASE|static": [
+    0.375,
+    0.6
+   ]
+  }
+ },
+ "piqa": {
+  "n_items": 40,
+  "n_rows": 80,
+  "tokens": 2928,
+  "seconds_2pol": 0.29199814796447754,
+  "max_abs_batched_vs_single_full": 0.5209712928626686,
+  "max_abs_batched_vs_single_static": 0.6573262535966933,
+  "max_abs_ours_vs_official_full": 2.506934106349945e-05,
+  "acc_acc_norm": {
+   "BASE|full": [
+    0.825,
+    0.8
+   ],
+   "BASE|static": [
+    0.875,
+    0.875
+   ]
+  }
+ },
+ "arc_easy": {
+  "n_items": 40,
+  "n_rows": 160,
+  "tokens": 4932,
+  "seconds_2pol": 0.4096534252166748,
+  "max_abs_batched_vs_single_full": 0.435435950756073,
+  "max_abs_batched_vs_single_static": 0.41225995123386383,
+  "max_abs_ours_vs_official_full": 0.20647883415222168,
+  "acc_acc_norm": {
+   "BASE|full": [
+    0.7,
+    0.625
+   ],
+   "BASE|static": [
+    0.625,
+    0.475
+   ]
+  }
+ }
+}

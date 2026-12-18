@@ -1,0 +1,9 @@
+JOB 87105 lr-sweep-learnX on node02 start 2026-12-19T01:41:16+08:00
+GIT 2562196ba0dab178e1cfc777bfff077b745ae027 dirty=5
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/sweep.py --set wt_dev --families s4 --s4-methods none --extra learned_r32_cpca_x,learned_r64_cpca_x,learned_r128_cpca_x,learned_r256_cpca_x,learned_r512_cpca_x --ranks 32,64,128,256,512 --tag learnX
+10 policies on wt_dev
+[wt_dev] batch 1 5.0s
+[wt_dev] batch 2 7.0s
+done 36.66849184036255 frozen ok True
+END 2026-12-19T01:42:00+08:00

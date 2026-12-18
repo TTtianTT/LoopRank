@@ -1,0 +1,13 @@
+{
+ "mask_none_b1": true,
+ "causal_none_path_max_diff_before_p": 0.0,
+ "causal_none_path_max_diff_from_p": 18.78125,
+ "explicit_mask_vs_official_b1": 0.0,
+ "none_vs_official_b1": 1.640625,
+ "nll_none_path": 1.5555601119995117,
+ "nll_explicit_mask": 1.5563603639602661,
+ "nll_official": 1.5563603639602661,
+ "mask_none_b4": true,
+ "b4_ours_vs_official": 0.0,
+ "b4_row0_vs_b1_none": 2.0546875
+}

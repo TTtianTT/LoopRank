@@ -1,0 +1,22 @@
+{
+ "summary": {
+  "learned_r64_cpca_big": {
+   "lr": 0.01,
+   "best_step": 1000,
+   "best_early_kl": 0.08276001021353466,
+   "init_early_kl": 0.28445745121009663,
+   "overlap_with_init": 0.1275159321259937,
+   "orth_err_final": 3.263706640499464e-07
+  },
+  "learned_r128_cpca_big": {
+   "lr": 0.01,
+   "best_step": 1000,
+   "best_early_kl": 0.0756298707189392,
+   "init_early_kl": 0.25198082074727096,
+   "overlap_with_init": 0.17573247993882554,
+   "orth_err_final": 3.9428826315024423e-07
+  }
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 854.832407951355
+}

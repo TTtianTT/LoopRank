@@ -1,0 +1,5 @@
+JOB 87077 lr-an-sweep on node02 start 2026-12-19T01:22:08+08:00 (CPU only)
+GIT 3b07c57406b686873dff68db359080abbfbadd52 dirty=3
+CMD: scripts/analyze_sweep.py results/pilot_v1/explore/sweep_wt_dev
+results/pilot_v1/explore/sweep_wt_dev 936 configs
+END 2026-12-19T01:22:14+08:00

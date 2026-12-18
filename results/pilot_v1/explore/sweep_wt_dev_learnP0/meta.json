@@ -1,0 +1,27 @@
+{
+ "set": "wt_dev",
+ "calib": "wt_calib",
+ "families": [
+  "s4"
+ ],
+ "ranks": [
+  64,
+  128
+ ],
+ "n_policies": 9,
+ "extra_bases": [
+  "learned_r64_cpca",
+  "learned_r128_cpca",
+  "learned_r64_rand",
+  "learned_r128_rand"
+ ],
+ "git": {
+  "commit": "2e3cd076ade250ed419c48d4f7cdca2a26c96e09",
+  "dirty_files": [
+   "M logs/slurm-lr-learn-xA-87070.out",
+   " M results/pilot_v1/submissions.tsv"
+  ]
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 48.071556091308594
+}

@@ -1,0 +1,35 @@
+{
+ "model": "ByteDance/Ouro-1.4B",
+ "set": "wt_dev",
+ "calib": "wt_calib",
+ "families": [
+  "s4"
+ ],
+ "ranks": [
+  32,
+  64,
+  128,
+  256,
+  512
+ ],
+ "n_policies": 10,
+ "extra_bases": [
+  "learned_r32_cpca_x",
+  "learned_r64_cpca_x",
+  "learned_r128_cpca_x",
+  "learned_r256_cpca_x",
+  "learned_r512_cpca_x"
+ ],
+ "git": {
+  "commit": "2562196ba0dab178e1cfc777bfff077b745ae027",
+  "dirty_files": [
+   "M PILOT_V1_PLAN.md",
+   " M logs/slurm-lr-learn-xA-87070.out",
+   " M results/pilot_v1/explore/sweep_wt_dev/merge.txt",
+   " M results/pilot_v1/explore/sweep_wt_dev/summary.csv",
+   " M results/pilot_v1/submissions.tsv"
+  ]
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 36.57806587219238
+}

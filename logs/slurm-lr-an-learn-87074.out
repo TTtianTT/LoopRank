@@ -1,0 +1,5 @@
+JOB 87074 lr-an-learn on node02 start 2026-12-19T01:19:06+08:00 (CPU only)
+GIT 2e3cd076ade250ed419c48d4f7cdca2a26c96e09 dirty=2
+CMD: scripts/analyze_sweep.py results/pilot_v1/explore/sweep_wt_dev_learnP0
+results/pilot_v1/explore/sweep_wt_dev_learnP0 8 configs
+END 2026-12-19T01:19:10+08:00

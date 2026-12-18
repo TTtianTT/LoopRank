@@ -154,3 +154,13 @@ Mean token norms: ‖h0‖=1.0, ‖h1‖=28.1, ‖h2‖=40.7, ‖h3‖=45.0, ‖
 3. **Shared fixed U: Stage-2 consecutive update projection (b1+b2) ≡ Stage-4 bottleneck.** `h'_2 = b + P(y_2 − b)`; `h'_3 = h'_2 + P(y_3 − h'_2) = (I − P)h'_2 + P y_3 = (I − P)b + P y_3 = b + P(y_3 − b)` because `(I − P)h'_2 = (I − P)b`. Reported once (as the bottleneck); not a separate finding.
 4. **Loop-specific U_t: not equivalent.** The step-wise construction keeps `(I − P_2)(h'_2 − b) ∈ span(U_1)`, so the carried state lives in `span(U_1) + span(U_2)` (up to 2r dims); the bottleneck carries exactly r numbers per step.
 5. The rank-0 bottleneck reconstructs `x = b`, i.e. static-only (`F bottleneck_rank0_vs_static_only`).
+
+## 8. Addendum: mask-free SDPA path (found by the MC scorer smoke test)
+
+When a batch has no padding, `create_causal_mask` returns `None` and SDPA runs with `is_causal=True` (a different kernel from the explicit-mask path). The official forward at batch size 1 takes the explicit-mask path, so at batch size 1 our logits differ from the official ones at the bf16-kernel level:
+* causality of the mask-free path: max |Δlogit| before the perturbed position = 0.0 (after: 18.78) — causal;
+* explicit mask vs official (B=1): max |Δlogit| = 0.0; mask-free vs official: 1.641;
+* NLL of one 512-token sequence: mask-free 1.55556 vs explicit mask / official 1.55636 (Δ = 0.00080 nats/token);
+* batch of 4 without padding: ours vs official max |Δlogit| = 0.0 (both mask-free).
+
+Conclusion: numerical (bf16 kernel) difference only, same order as the batch-composition floor of test I; no information leak. All LM evaluations use batches of 26–32 sequences; MC scoring uses padded batches (explicit mask, identical to the official forward).

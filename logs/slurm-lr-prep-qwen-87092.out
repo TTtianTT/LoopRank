@@ -1,0 +1,7 @@
+JOB 87092 lr-prep-qwen on node02 start 2026-12-19T01:26:42+08:00 (CPU only)
+GIT 3f0e196ce2993bf17f13d62787e378178e397f65 dirty=4
+CMD: scripts/prep_qwen.py
+wt_calib {'same_docs_as': 'wt_calib', 'n_seqs': 256, 'n_docs': 256, 'n_valid_tokens': 130816, 'sha256': '2e2950508f432195a33992e35fe72ee8a079212981ed60af0e48238de63d9790', 'doc_ids_sha256': 'decf869dcb691259321da07559fe4239f72cf9f5b11bf393eef88e6722b18414'}
+wt_dev {'same_docs_as': 'wt_dev', 'n_seqs': 60, 'n_docs': 60, 'n_valid_tokens': 30660, 'sha256': 'b0d75f487108c8f75807476cfee9a0e9d219f9d9c65addac5485e220e920c341', 'doc_ids_sha256': '286f0ea7b4aab8e131a7255c461560baed3e0055518dd7eaf83f66359306c12b'}
+wt_confirm {'same_docs_as': 'wt_confirm', 'n_seqs': 122, 'n_docs': 62, 'n_valid_tokens': 60777, 'sha256': '7e4f56fddd67fd9c60d0bcf762db97c9bfc5e34e2e96eb1094307f596bb8d6ba', 'doc_ids_sha256': '2e6b84935e4f7f37f6d84bec02cad55fd86a15032011257c1c4cd1805ce490e1'}
+END 2026-12-19T01:27:21+08:00

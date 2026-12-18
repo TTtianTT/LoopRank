@@ -1,0 +1,7 @@
+JOB 87094 lr-prep-big on node02 start 2026-12-19T01:40:12+08:00 (CPU only)
+GIT 2562196ba0dab178e1cfc777bfff077b745ae027 dirty=5
+CMD: scripts/prep_calib_big.py
+srun: Job 87094 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Step created for StepId=87094.0
+{'rule': 'wt_calib + next 1792 qualifying articles after wt_early in the same permutation', 'n_seqs': 2048, 'n_docs': 2048, 'n_valid_tokens': 1046528, 'sha256': 'd62d977679807c7f46ef0f4ad7c5738e0d094debf201c78ce9902e5b80201e3b', 'doc_ids_sha256': 'd09af6276241473a11b2dcddbc58dafd027a2111a9d76772a070a402f9da2cc5'}
+END 2026-12-19T01:43:00+08:00

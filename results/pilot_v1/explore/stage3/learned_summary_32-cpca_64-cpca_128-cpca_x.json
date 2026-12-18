@@ -1,0 +1,30 @@
+{
+ "summary": {
+  "learned_r32_cpca_x": {
+   "lr": 0.01,
+   "best_step": 700,
+   "best_early_kl": 0.09759136655325992,
+   "init_early_kl": 0.3066200062253471,
+   "overlap_with_init": 0.07571823499358238,
+   "orth_err_final": 3.5779624729670445e-07
+  },
+  "learned_r64_cpca_x": {
+   "lr": 0.01,
+   "best_step": 500,
+   "best_early_kl": 0.09327070680383133,
+   "init_early_kl": 0.28445745121009663,
+   "overlap_with_init": 0.12076666341016698,
+   "orth_err_final": 3.456921138234037e-07
+  },
+  "learned_r128_cpca_x": {
+   "lr": 0.01,
+   "best_step": 875,
+   "best_early_kl": 0.08849464983856141,
+   "init_early_kl": 0.25198082074727096,
+   "overlap_with_init": 0.15694176781422683,
+   "orth_err_final": 4.1257935645688804e-07
+  }
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 1101.58709192276
+}

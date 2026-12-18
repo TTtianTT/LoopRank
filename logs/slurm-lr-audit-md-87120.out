@@ -1,0 +1,5 @@
+JOB 87120 lr-audit-md on node02 start 2026-12-19T01:47:42+08:00 (CPU only)
+GIT ca58bdeec33f416ad793c492ca712a6d24d6538e dirty=5
+CMD: scripts/write_model_audit.py
+wrote MODEL_AUDIT.md
+END 2026-12-19T01:47:44+08:00
