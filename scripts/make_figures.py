@@ -261,7 +261,7 @@ def fig4(s):
     z = s[s.cfg.isin(["S2|zero|b12|r0"])]
     if len(z):
         ax.axhline(float(z.dnll.iloc[0]), color=C["Static"], ls=":", lw=1)
-        ax.text(1000, float(z.dnll.iloc[0]), "zero b1+b2 (static) ", ha="right", va="bottom", fontsize=6.5, color=INK2)
+        ax.text(9, float(z.dnll.iloc[0]), " zero b1+b2 (static)", ha="left", va="bottom", fontsize=6.5, color=INK2)
     rank_axis(ax, (8, 32, 128, 512, 1024))
     ax.set_yscale("log")
     ax.set_xlabel("rank r (loop-specific Δ-PCA)")
@@ -271,8 +271,9 @@ def fig4(s):
     ax = axs[1]
     for pos, ls in (("b12", "-"), ("b123", "--")):
         q = s[(s.family == "S2") & (s.method == "dpca") & (s.pos == pos) & (s["rank"] <= 1024)].sort_values("rank")
+        # h2, h3 are identical under b1+b2 and b1+b2+b3 (b3 only changes h4), so b1+b2+b3 shows h4 only
         for t, c in ((2, C["PCA"]), (3, C["Functional"]), (4, C["Learned"])):
-            if f"state_err_h{t}" in q:
+            if f"state_err_h{t}" in q and (pos == "b12" or t == 4):
                 ax.plot(q["rank"], q[f"state_err_h{t}"], color=c, ls=ls, marker="o" if ls == "-" else None,
                         label=f"h{t}, {plab[pos]}")
     rank_axis(ax, (8, 32, 128, 512, 1024))
@@ -280,7 +281,7 @@ def fig4(s):
     ax.set_xlabel("rank r")
     ax.set_ylabel("relative state error ‖h′ₜ − hₜ‖/‖hₜ‖ (token mean)")
     ax.set_title("(b) error carried across loops", loc="left", fontsize=8.5)
-    ax.legend(fontsize=6.2, ncol=2)
+    ax.legend(fontsize=6.2, loc="lower left", title="h2, h3 coincide for b1+b2+b3", title_fontsize=6)
     fig.tight_layout()
     save(fig, "fig4_single_vs_consecutive")
 
