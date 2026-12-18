@@ -6,3 +6,12 @@ CMD: scripts/stage3_learn.py --runs 32:cpca,64:cpca,128:cpca --lrs 1e-3,3e-3,1e-
 Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
   diag["dyn_energy_kept"] = float(((V @ self.U).square() * w).sum()) if self.rank() else 0.0
 probe r32 cpca lr 0.001: {'early_kl_end': 0.1349266410573821, 'early_kl_init': 0.3066200062253471}
+probe r32 cpca lr 0.003: {'early_kl_end': 0.12057071469301348, 'early_kl_init': 0.3066200062253471}
+probe r32 cpca lr 0.01: {'early_kl_end': 0.10968129928797891, 'early_kl_init': 0.3066200062253471}
+r32-cpca {'step': 25, 'train_kl': 0.17173292815685273, 'early_kl': 0.11468587976145884, 'early_nll': 2.1365381528253424, 'orth_err': 3.179544463272066e-07, 'grad_norm': 0.04624158889055252, 'lr': np.float64(0.009986128001799077), 't': 9.09125566482544}
+r32-cpca {'step': 50, 'train_kl': 0.09827184796333313, 'early_kl': 0.1061400620671401, 'early_nll': 2.130030562966304, 'orth_err': 2.769996916285322e-07, 'grad_norm': 0.03069920465350151, 'lr': np.float64(0.00994459753267812), 't': 18.098938941955566}
+r32-cpca {'step': 75, 'train_kl': 0.0930216771364212, 'early_kl': 0.10302369701885664, 'early_nll': 2.1269168144569472, 'orth_err': 2.620926837781923e-07, 'grad_norm': 0.028643986210227013, 'lr': np.float64(0.009875664641789544), 't': 27.192943811416626}
+r32-cpca {'step': 100, 'train_kl': 0.08479954332113265, 'early_kl': 0.10186494726490834, 'early_nll': 2.126219389256666, 'orth_err': 3.4116380631665777e-07, 'grad_norm': 0.02358473464846611, 'lr': np.float64(0.009779754323328192), 't': 36.2770311832428}
+r32-cpca {'step': 125, 'train_kl': 0.08302495181560517, 'early_kl': 0.10090296795690129, 'early_nll': 2.1257804377904845, 'orth_err': 2.8742416846583296e-07, 'grad_norm': 0.026271801441907883, 'lr': np.float64(0.00965745789630079), 't': 45.36024618148804}
+r32-cpca {'step': 150, 'train_kl': 0.07825138092041016, 'early_kl': 0.10043481278092894, 'early_nll': 2.1251974385778496, 'orth_err': 3.529225804932423e-07, 'grad_norm': 0.024121463298797607, 'lr': np.float64(0.009509529358847656), 't': 54.45653700828552}
+r32-cpca {'step': 175, 'train_kl': 0.07707557290792465, 'early_kl': 0.10029955899412152, 'early_nll': 2.124680013339347, 'orth_err': 3.4337446197518773e-07, 'grad_norm': 0.024912798777222633, 'lr': np.float64(0.009336880739593415), 't': 63.58778119087219}

@@ -179,7 +179,7 @@ def main():
     static = base_policies()
     if "s2" in fams:
         static += s2_policies(bank, [r for r in ranks if r < D], a.s2_positions.split(","), a.s2_methods.split(","))
-    s4m = a.s4_methods.split(",") + list(extra)
+    s4m = [m for m in a.s4_methods.split(",") if m and m != "none"] + list(extra)
     if "s4" in fams:
         static += s4_policies(bank, ranks, [m for m in s4m if m], extra_bases=extra)
     if a.gbank:
