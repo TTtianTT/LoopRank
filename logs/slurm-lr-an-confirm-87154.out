@@ -1,0 +1,27 @@
+JOB 87154 lr-an-confirm on node02 start 2026-12-19T02:08:13+08:00 (CPU only)
+GIT c4f3c9a2a11a5acac8a72fdf17acc1838056fc93 dirty=1
+CMD: scripts/analyze_confirm.py
+{
+ "primary_set": "wt_confirm",
+ "D": {
+  "D": 0.32430562609120406,
+  "D_lo": 0.30365878295265814,
+  "D_hi": 0.3443818463114093
+ },
+ "D_valid": true,
+ "A_strong_go": "does not hold",
+ "B_go": "does not hold",
+ "C_functional_low_rank": "holds",
+ "D_shared_subspace": "holds",
+ "E_accumulated_error": "holds",
+ "F_weak_frozen_compressibility": "holds",
+ "G_inconclusive": "does not hold",
+ "c4_confirm_D": {
+  "D": 0.3314154237032363,
+  "D_lo": 0.2936127416316526,
+  "D_hi": 0.370251619477544
+ },
+ "c4_confirm_A_lm_hits": [],
+ "c4_confirm_B_lm_hits": []
+}
+END 2026-12-19T02:08:23+08:00
