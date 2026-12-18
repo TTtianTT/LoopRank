@@ -25,7 +25,7 @@ D = 2048
 
 
 def base_policies():
-    return [Policy("BASE|full"), Policy("BASE|static"), Policy("BASE|readout1", readout_at=1),
+    return [Policy("BASE|full"), Policy("BASE|static", static_only=True), Policy("BASE|readout1", readout_at=1),
             Policy("BASE|readout3", readout_at=3)]
 
 

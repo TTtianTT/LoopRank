@@ -26,17 +26,46 @@ def parse(cfg):
     return out
 
 
-def summarize_dir(d: Path, B=ST.B_DEFAULT):
+STATIC_COL = "S4|static|b12|r0"   # explicit rank-0 bottleneck = static-only (bit-identical, MODEL_AUDIT F)
+
+
+def load_per_doc(d: Path):
+    """Per-doc sums; merges sibling sweeps on the same set listed in <d>/merge.txt (identical BASE rows checked)."""
     df = pd.read_parquet(d / "per_doc.parquet")
+    mf = d / "merge.txt"
+    if mf.exists():
+        for other in mf.read_text().split():
+            o = pd.read_parquet(Path(other) / "per_doc.parquet")
+            a = df[df.cfg == "BASE|full"].set_index("doc").nll
+            b = o[o.cfg == "BASE|full"].set_index("doc").nll
+            assert float((a - b.loc[a.index]).abs().max()) < 1e-6, "BASE|full differs between merged sweeps"
+            o = o[~o.cfg.isin(df.cfg.unique())]
+            df = pd.concat([df, o], ignore_index=True)
+    return df
+
+
+def summarize_dir(d: Path, B=ST.B_DEFAULT):
+    df = load_per_doc(d)
     dg = pd.read_parquet(d / "diag.parquet") if (d / "diag.parquet").exists() else None
+    mf = d / "merge.txt"
+    if dg is not None and mf.exists():
+        for other in mf.read_text().split():
+            o = pd.read_parquet(Path(other) / "diag.parquet")
+            dg = pd.concat([dg, o[~o.index.isin(dg.index)]])
     docs = sorted(df.doc.unique())
     piv = {m: df.pivot(index="doc", columns="cfg", values=m).loc[docs] for m in ("n_tok", "nll", "kl", "top1", "top5", "correct")}
     ntok = piv["n_tok"]["BASE|full"].values
     full = piv["nll"]["BASE|full"].values
-    static = piv["nll"]["BASE|static"].values
+    # BASE|static of the first sweep (before the fix in sweep.py) was missing static_only=True and equals full;
+    # the explicit static-only reference is the rank-0 bottleneck, which is bit-identical to static-only.
+    scol = STATIC_COL if STATIC_COL in piv["nll"].columns else "BASE|static"
+    static = piv["nll"][scol].values
+    assert float(np.abs(static - full).max()) > 0, "static reference equals full"
     W = ST.boot_weights(len(docs), B=B)
     rows = []
     for cfg in piv["nll"].columns:
+        if cfg == "BASE|static" and scol != "BASE|static":
+            continue
         r = ST.lm_compare(ntok, full, static, piv["nll"][cfg].values, W=W, kl=piv["kl"][cfg].values)
         rec = {"cfg": cfg, **parse(cfg), **{k: v for k, v in r.items()}, "top1": piv["top1"][cfg].sum() / ntok.sum(),
                "top5": piv["top5"][cfg].sum() / ntok.sum(), "acc": piv["correct"][cfg].sum() / ntok.sum(),
