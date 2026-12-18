@@ -1,0 +1,14 @@
+JOB 87050 lr-prep on node02 start 2026-12-19T00:49:34+08:00 (CPU only)
+GIT 24a7d6e4bb8da3273aacbdf432a782418c60102f dirty=2
+CMD: scripts/prep_data.py
+wt_calib 256 256 130816
+wt_early 32 32 16352
+wt_dev 60 60 30660
+wt_confirm 122 62 60800
+c4_calib 192 192 86847
+c4_dev 64 64 28680
+c4_confirm 128 128 57989
+hellaswag {'n_items': 10042, 'n_choices_total': 40168, 'n_tokens_total': 3226727, 'context_prefix_mismatch': 0, 'file': 'data/processed/mc_hellaswag.jsonl.gz', 'sha256': '2435ded5aa052d4dbc9e319c3d2e8ea6838af6076fa37b35d721407bef59d785', 'source': '/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/Rowan___hellaswag/default/0.0.0/218ec52e09a7e7462a5400043bb9a69a41d06b76/hellaswag-validation.arrow'}
+piqa {'n_items': 1838, 'n_choices_total': 3676, 'n_tokens_total': 136969, 'context_prefix_mismatch': 0, 'file': 'data/processed/mc_piqa.jsonl.gz', 'sha256': '3149d7e85cad3a17a5b9085fd4786aa0f5417446092c1fa6e074729445a31ad9', 'source': '/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/downloads/extracted/fa7862e2793861061aee23a41f80718591fb8a92bb11fee23ac215b832a5f5e9/physicaliqa-train-dev'}
+arc_easy {'n_items': 2376, 'n_choices_total': 9501, 'n_tokens_total': 310541, 'context_prefix_mismatch': 0, 'file': 'data/processed/mc_arc_easy.jsonl.gz', 'sha256': '813790534be1956d786ffbc2e6762973ab5ca6bdaf9eeb729788bf22c26d1426', 'source': '/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/allenai___ai2_arc/ARC-Easy/0.0.0/210d026faf9955653af8916fad021475a3f00453/ai2_arc-test.arrow'}
+END 2026-12-19T00:50:54+08:00

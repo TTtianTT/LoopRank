@@ -7,7 +7,7 @@ __pycache__/
 # large / regenerable artefacts (sha256 + generation commands are committed in manifests)
 cache/
 data/raw/
-data/processed/*.npy
+data/processed/
 *.npy
 *.npz
 *.pt

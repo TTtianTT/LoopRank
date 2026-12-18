@@ -1,0 +1,128 @@
+JOB 87049 lr-tests on node02 start 2026-12-19T00:49:34+08:00 (CPU only)
+GIT 24a7d6e4bb8da3273aacbdf432a782418c60102f dirty=2
+CMD: -m pytest -q tests
+....F..........FFFF...                                                   [100%]
+=================================== FAILURES ===================================
+__________________ test_streaming_covariance_and_centered_pca __________________
+
+    def test_streaming_covariance_and_centered_pca():
+        g = torch.Generator().manual_seed(0)
+        X = torch.randn(1000, D, generator=g, dtype=torch.float64) @ torch.randn(D, D, generator=g, dtype=torch.float64)
+        X = X + 1e4    # large mean offset: naive E[xx']-mu mu' would lose precision
+        m = LA.Moments(D)
+        for b in range(0, 1000, 137):
+            m.update(X[b:b + 137])
+        ref_cov = np.cov(X.numpy(), rowvar=False, bias=True)
+        assert np.allclose(m.cov().numpy(), ref_cov, rtol=1e-4, atol=1e-3)
+        assert np.allclose(m.mean.numpy(), X.mean(0).numpy())
+        ref_sm = (X.T @ X / 1000).numpy()
+>       assert np.allclose(m.second_moment().numpy(), ref_sm, rtol=1e-8)
+E       assert False
+E        +  where False = <function allclose at 0x1555531a8bf0>(array([[9.99946235e+07, 9.99984953e+07, 9.99956248e+07, 9.99961063e+07,\n        9.99999384e+07, 9.99968137e+07, 9.9996...00001705e+08, 1.00000297e+08, 9.99994725e+07,\n        9.99983744e+07, 1.00002304e+08, 9.99979989e+07, 9.99990744e+07]]), array([[9.99946243e+07, 9.99984978e+07, 9.99956254e+07, 9.99961096e+07,\n        9.99999430e+07, 9.99968169e+07, 9.9996...00001704e+08, 1.00000299e+08, 9.99994718e+07,\n        9.99983723e+07, 1.00002301e+08, 9.99979963e+07, 9.99990719e+07]]), rtol=1e-08)
+E        +    where <function allclose at 0x1555531a8bf0> = np.allclose
+E        +    and   array([[9.99946235e+07, 9.99984953e+07, 9.99956248e+07, 9.99961063e+07,\n        9.99999384e+07, 9.99968137e+07, 9.9996...00001705e+08, 1.00000297e+08, 9.99994725e+07,\n        9.99983744e+07, 1.00002304e+08, 9.99979989e+07, 9.99990744e+07]]) = <built-in method numpy of Tensor object at 0x1554909b7e30>()
+E        +      where <built-in method numpy of Tensor object at 0x1554909b7e30> = tensor([[9.9995e+07, 9.9998e+07, 9.9996e+07, 9.9996e+07, 1.0000e+08, 9.9997e+07,\n         9.9997e+07, 9.9998e+07, 9.99...08, 1.0000e+08, 1.0000e+08, 9.9999e+07,\n         9.9998e+07, 1.0000e+08, 9.9998e+07, 9.9999e+07]], dtype=torch.float64).numpy
+E        +        where tensor([[9.9995e+07, 9.9998e+07, 9.9996e+07, 9.9996e+07, 1.0000e+08, 9.9997e+07,\n         9.9997e+07, 9.9998e+07, 9.99...08, 1.0000e+08, 1.0000e+08, 9.9999e+07,\n         9.9998e+07, 1.0000e+08, 9.9998e+07, 9.9999e+07]], dtype=torch.float64) = second_moment()
+E        +          where second_moment = <looprank.linalg.Moments object at 0x1554e41a6a50>.second_moment
+
+tests/test_core.py:102: AssertionError
+_______________________ test_shifted_nll_masking_and_kl ________________________
+
+    def test_shifted_nll_masking_and_kl():
+        torch.manual_seed(0)
+        B, n, V = 2, 6, 9
+        ids = torch.randint(0, V, (B, n))
+        am = torch.tensor([[1] * 6, [1] * 4 + [0] * 2])
+        labels, valid = shift_labels(ids, am)
+        assert valid.sum() == 5 + 3
+        assert torch.equal(labels[0, :5], ids[0, 1:])
+        logits = torch.randn(B, n, V, dtype=torch.float64)
+        tm = token_metrics(logits, labels, valid, ref_stats(logits))
+        lp = torch.log_softmax(logits, -1)
+        man = sum(-lp[b, i, ids[b, i + 1]] for b in range(B) for i in range(n - 1) if am[b, i + 1] and am[b, i])
+>       assert abs(float(tm["nll"].sum()) - float(man)) < 1e-9
+E       assert 1.4089490143476269e-06 < 1e-09
+E        +  where 1.4089490143476269e-06 = abs((20.712949752807617 - 20.712948343858603))
+E        +    where 20.712949752807617 = float(tensor(20.7129))
+E        +      where tensor(20.7129) = <built-in method sum of Tensor object at 0x155490a823a0>()
+E        +        where <built-in method sum of Tensor object at 0x155490a823a0> = tensor([[2.5881, 1.6059, 2.8528, 1.9278, 2.3445, 0.0000],\n        [2.7297, 3.9005, 2.7636, 0.0000, 0.0000, 0.0000]]).sum
+E        +    and   20.712948343858603 = float(tensor(20.7129, dtype=torch.float64))
+
+tests/test_core.py:268: AssertionError
+__________________________ test_bootstrap_aggregation __________________________
+
+    def test_bootstrap_aggregation():
+        rng = np.random.default_rng(0)
+        nd = 40
+        ntok = rng.integers(50, 500, nd).astype(float)
+        full = ntok * 2.0 + rng.normal(0, 5, nd)
+        static = full + ntok * 0.5
+        comp = full + ntok * 0.1
+        W = ST.boot_weights(nd, B=500, seed=1)
+        assert np.allclose(W.sum(1), nd)
+        r = ST.lm_compare(ntok, full, static, comp, W=W)
+        assert abs(r["dnll"] - 0.1) < 1e-9 and abs(r["D"] - 0.5) < 1e-9 and abs(r["R"] - 0.8) < 1e-9
+>       assert r["D_valid"] and r["dnll_lo"] <= r["dnll"] <= r["dnll_hi"]
+E       assert (True and 0.09999999999999964 <= 0.0999999999999992)
+
+tests/test_core.py:293: AssertionError
+______________________ test_zero_gradient_fisher_pitfall _______________________
+
+    def test_zero_gradient_fisher_pitfall():
+        """∇ KL(p_full‖p) at the clean point is ~0, while the sampled-score Fisher is not."""
+        lm, ids, am, ctx, traj = _setup()
+        labels, valid = shift_labels(ids, am)
+        lpf = torch.log_softmax(lm.readout(traj[4]), -1)
+        g_kl = kl_grad_at(lm, ctx, traj, 1, lpf, valid)
+>       assert float(g_kl.abs().max()) < 1e-10
+E       assert 3.11602908616554e-08 < 1e-10
+E        +  where 3.11602908616554e-08 = float(tensor(3.1160e-08, dtype=torch.float64))
+E        +    where tensor(3.1160e-08, dtype=torch.float64) = <built-in method max of Tensor object at 0x155490a0fd90>()
+E        +      where <built-in method max of Tensor object at 0x155490a0fd90> = tensor([[[4.8602e-09, 7.0275e-09, 1.4642e-08, 9.5214e-09, 6.8375e-09,\n          1.7003e-08, 1.3817e-08, 2.7673e-08, 6....00,\n          0.0000e+00, 0.0000e+00, 0.0000e+00, 0.0000e+00, 0.0000e+00,\n          0.0000e+00]]], dtype=torch.float64).max
+E        +        where tensor([[[4.8602e-09, 7.0275e-09, 1.4642e-08, 9.5214e-09, 6.8375e-09,\n          1.7003e-08, 1.3817e-08, 2.7673e-08, 6....00,\n          0.0000e+00, 0.0000e+00, 0.0000e+00, 0.0000e+00, 0.0000e+00,\n          0.0000e+00]]], dtype=torch.float64) = <built-in method abs of Tensor object at 0x1554909b6300>()
+E        +          where <built-in method abs of Tensor object at 0x1554909b6300> = tensor([[[ 4.8602e-09,  7.0275e-09, -1.4642e-08,  9.5214e-09, -6.8375e-09,\n           1.7003e-08,  1.3817e-08,  2.7673...         0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,\n           0.0000e+00]]], dtype=torch.float64).abs
+
+tests/test_core.py:313: AssertionError
+_________________ test_boundary_grad_matches_finite_difference _________________
+
+    def test_boundary_grad_matches_finite_difference():
+        lm, ids, am, ctx, traj = _setup()
+        labels, valid = shift_labels(ids, am)
+        for k, tau in ((1, 1.0), (1, 0.5), (2, 0.0), (3, 1.0)):
+            g, L0 = boundary_grad(lm, ctx, traj, k, tau, labels, valid)
+            v = torch.randn_like(g)
+            eps = 1e-6
+            x, y = traj[k], traj[k + 1]
+            s = x + tau * (y - x) + eps * v
+            h = s
+            for t in range(k + 2, lm.T + 1):
+                h = lm.body(h, ctx, t)
+            lp = torch.log_softmax(lm.readout(h), -1)
+            L1 = float((-lp.gather(-1, labels.unsqueeze(-1)).squeeze(-1) * valid).sum())
+>           assert abs((L1 - L0) / eps - float((g.double() * v).sum())) < 1e-4 * max(1, abs((L1 - L0) / eps))
+E           assert 1.317489434505097 < (0.0001 * 1.9780131736979456)
+E            +  where 1.317489434505097 = abs((((55.46597473707472 - 55.46597671508789) / 1e-06) - -0.6605237391928487))
+E            +    where -0.6605237391928487 = float(tensor(-0.6605, dtype=torch.float64))
+E            +      where tensor(-0.6605, dtype=torch.float64) = <built-in method sum of Tensor object at 0x155490895220>()
+E            +        where <built-in method sum of Tensor object at 0x155490895220> = (tensor([[[ 6.3617e-02,  6.4644e-02, -3.2426e-02, -2.3793e-01,  5.0206e-01,\n           4.7491e-02, -5.7167e-01,  3.3408...         0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,\n           0.0000e+00]]], dtype=torch.float64) * tensor([[[ 5.8511e-01, -1.1560e+00, -1.4336e-01, -1.9474e-01,  1.4903e+00,\n          -7.0053e-01,  1.8056e-01,  1.3615...e-01, -2.7400e-01,\n           1.3978e-01,  5.0856e-01,  3.3207e-01, -1.5597e-01, -1.3333e+00,\n          -1.4993e+00]]])).sum
+E            +          where tensor([[[ 6.3617e-02,  6.4644e-02, -3.2426e-02, -2.3793e-01,  5.0206e-01,\n           4.7491e-02, -5.7167e-01,  3.3408...         0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,\n           0.0000e+00]]], dtype=torch.float64) = <built-in method double of Tensor object at 0x155490895130>()
+E            +            where <built-in method double of Tensor object at 0x155490895130> = tensor([[[ 6.3617e-02,  6.4644e-02, -3.2426e-02, -2.3793e-01,  5.0206e-01,\n           4.7491e-02, -5.7167e-01,  3.3408...e+00,  0.0000e+00,\n           0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,  0.0000e+00,\n           0.0000e+00]]]).double
+E            +  and   1.9780131736979456 = max(1, 1.9780131736979456)
+E            +    where 1.9780131736979456 = abs(((55.46597473707472 - 55.46597671508789) / 1e-06))
+
+tests/test_core.py:339: AssertionError
+=============================== warnings summary ===============================
+tests/test_core.py::test_boundary_grad_matches_finite_difference
+  /dataset1/zailong/workspace/LoopRank/src/looprank/functional.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    return g.float(), float(loss)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_core.py::test_streaming_covariance_and_centered_pca - asser...
+FAILED tests/test_core.py::test_shifted_nll_masking_and_kl - assert 1.4089490...
+FAILED tests/test_core.py::test_bootstrap_aggregation - assert (True and 0.09...
+FAILED tests/test_core.py::test_zero_gradient_fisher_pitfall - assert 3.11602...
+FAILED tests/test_core.py::test_boundary_grad_matches_finite_difference - ass...
+5 failed, 17 passed, 1 warning in 4.88s
+srun: error: node02: task 0: Exited with exit code 1

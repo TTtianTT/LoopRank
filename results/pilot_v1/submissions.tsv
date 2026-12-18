@@ -1,0 +1,9 @@
+submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	dependency	command	log
+2026-12-19T00:43:36+08:00	87037	lr-tests	0	00:20:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	0			-m pytest -q -x tests	logs/slurm-lr-tests-87037.out
+2026-12-19T00:43:36+08:00	87038	lr-prep	0	00:40:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	0			scripts/prep_data.py	logs/slurm-lr-prep-87038.out
+2026-12-19T00:48:43+08:00	87043	lr-tests	0	00:20:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	1			-m pytest -q -x tests	logs/slurm-lr-tests-87043.out
+2026-12-19T00:48:43+08:00	87044	lr-prep	0	00:40:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	1			scripts/prep_data.py	logs/slurm-lr-prep-87044.out
+2026-12-19T00:49:33+08:00	87049	lr-tests	0	00:20:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	2			-m pytest -q tests	logs/slurm-lr-tests-87049.out
+2026-12-19T00:49:33+08:00	87050	lr-prep	0	00:40:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	2			scripts/prep_data.py	logs/slurm-lr-prep-87050.out
+2026-12-19T00:50:42+08:00	87051	lr-tests	0	00:20:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	2			-m pytest -q tests	logs/slurm-lr-tests-87051.out
+2026-12-19T00:52:19+08:00	87052	lr-stage0	1	00:30:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	2			scripts/stage0_audit.py	logs/slurm-lr-stage0-87052.out

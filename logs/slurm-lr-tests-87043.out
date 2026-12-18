@@ -1,0 +1,22 @@
+JOB 87043 lr-tests on node02 start 2026-12-19T00:48:44+08:00 (CPU only)
+GIT 24a7d6e4bb8da3273aacbdf432a782418c60102f dirty=1
+CMD: -m pytest -q -x tests
+F
+=================================== FAILURES ===================================
+____________________ test_orthogonal_projection_properties _____________________
+
+    def test_orthogonal_projection_properties():
+        U = _U(5)
+        P = U @ U.T
+        assert torch.allclose(P @ P, P, atol=1e-12) and torch.allclose(P, P.T, atol=1e-12)
+>       assert LA.orth_error(U) < 1e-12
+E       assert 2.9380758270747265e-08 < 1e-12
+E        +  where 2.9380758270747265e-08 = <function orth_error at 0x15549099b380>(tensor([[-0.4883, -0.1072, -0.3437,  0.1014, -0.2289],\n        [ 0.0324, -0.1948, -0.3637, -0.4496,  0.2387],\n        ...0210, -0.2506,  0.3749,  0.0961, -0.0395],\n        [-0.0786, -0.4639, -0.2994,  0.2272,  0.0028]], dtype=torch.float64))
+E        +    where <function orth_error at 0x15549099b380> = LA.orth_error
+
+tests/test_core.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_core.py::test_orthogonal_projection_properties - assert 2.9...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 2.28s
+srun: error: node02: task 0: Exited with exit code 1

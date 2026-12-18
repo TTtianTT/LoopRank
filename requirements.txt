@@ -8,3 +8,4 @@ scipy==1.18.1
 scikit-learn==1.10.0
 joblib==1.6.0
 threadpoolctl==3.8.0
+narwhals==2.31.0      # needed by the base env import chain of transformers.generation

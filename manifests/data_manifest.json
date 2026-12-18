@@ -1,0 +1,137 @@
+{
+ "tokenizer": {
+  "model": "ByteDance/Ouro-1.4B",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "bos_id": 0,
+  "pad_id": 0,
+  "class": "GPT2TokenizerFast"
+ },
+ "seq_len": 512,
+ "sets": {
+  "wt_calib": {
+   "rule": "WikiText-103-raw-v1 train: random articles with >=511 tokens (seed_for('data','wikitext-train-sample')), first chunk",
+   "n_seqs": 256,
+   "n_docs": 256,
+   "n_valid_tokens": 130816,
+   "mean_len": 512.0,
+   "file": "data/processed/wt_calib.npz",
+   "sha256": "7ce638145cbd571f7b68e4ce8aea19dab499f71ca6ac2e52f03f9a85845a5e18",
+   "doc_ids_sha256": "decf869dcb691259321da07559fe4239f72cf9f5b11bf393eef88e6722b18414"
+  },
+  "wt_early": {
+   "rule": "WikiText-103 train: next 32 articles of the same permutation (disjoint from wt_calib), first chunk",
+   "n_seqs": 32,
+   "n_docs": 32,
+   "n_valid_tokens": 16352,
+   "mean_len": 512.0,
+   "file": "data/processed/wt_early.npz",
+   "sha256": "3443a5e7f94206fb227c2ea589c19d0a8dea56a4a6e0ae3a54dc3689e128b555",
+   "doc_ids_sha256": "10feaa031312a06f4e9c915f26baac3bae9913f44a1070db1b3b12b66eaa0693"
+  },
+  "wt_dev": {
+   "rule": "WikiText-103 validation: every article, first chunk (>=16 tokens)",
+   "n_seqs": 60,
+   "n_docs": 60,
+   "n_valid_tokens": 30660,
+   "mean_len": 512.0,
+   "file": "data/processed/wt_dev.npz",
+   "sha256": "c3005d3e13d65968b657f287f70d00401e847c5dc4bb4d5552f27f93a99038d4",
+   "doc_ids_sha256": "286f0ea7b4aab8e131a7255c461560baed3e0055518dd7eaf83f66359306c12b"
+  },
+  "wt_confirm": {
+   "rule": "WikiText-103 test: every article, first two non-overlapping chunks (>=16 tokens)",
+   "n_seqs": 122,
+   "n_docs": 62,
+   "n_valid_tokens": 60800,
+   "mean_len": 499.3606557377049,
+   "file": "data/processed/wt_confirm.npz",
+   "sha256": "6d86e982c8335f73f153ed5dd49758305783975520213e95bf04fed8632546a5",
+   "doc_ids_sha256": "2e6b84935e4f7f37f6d84bec02cad55fd86a15032011257c1c4cd1805ce490e1"
+  },
+  "c4_calib": {
+   "rule": "C4 en validation shard 00000: random docs with >=256 tokens (seed_for('data','c4-sample')), positions 0..191 of the permutation, first chunk",
+   "n_seqs": 192,
+   "n_docs": 192,
+   "n_valid_tokens": 86847,
+   "mean_len": 453.328125,
+   "file": "data/processed/c4_calib.npz",
+   "sha256": "e07d4bf7c915b22f81c834d9717921ac35817fa8874e50cfc1b5298a9e340b33",
+   "doc_ids_sha256": "37c712ca8b9fb24946a3a3d3d1a30f39f94a29d75eb28c3fb359cee3b23fd41a"
+  },
+  "c4_dev": {
+   "rule": "C4 en validation shard 00000: random docs with >=256 tokens (seed_for('data','c4-sample')), positions 192..255 of the permutation, first chunk",
+   "n_seqs": 64,
+   "n_docs": 64,
+   "n_valid_tokens": 28680,
+   "mean_len": 449.125,
+   "file": "data/processed/c4_dev.npz",
+   "sha256": "e339eb594f10b483df456980158a496479def33e6ca5fef2de1c7dd5342b6ea8",
+   "doc_ids_sha256": "d012e5387beeeb8b1f95f983f7195a0396ba22da1d8aee12b2ab66d38268eadb"
+  },
+  "c4_confirm": {
+   "rule": "C4 en validation shard 00000: random docs with >=256 tokens (seed_for('data','c4-sample')), positions 256..383 of the permutation, first chunk",
+   "n_seqs": 128,
+   "n_docs": 128,
+   "n_valid_tokens": 57989,
+   "mean_len": 454.0390625,
+   "file": "data/processed/c4_confirm.npz",
+   "sha256": "b702fb3ec9f74ae097fb80616c96487406d0580150322726bda9c1408f8a9f9b",
+   "doc_ids_sha256": "0610c1f6889e10693d93dca1c8eb1675f49d4ec09e6e3ba39092bc16386d8670"
+  }
+ },
+ "mc": {
+  "hellaswag": {
+   "n_items": 10042,
+   "n_choices_total": 40168,
+   "n_tokens_total": 3226727,
+   "context_prefix_mismatch": 0,
+   "file": "data/processed/mc_hellaswag.jsonl.gz",
+   "sha256": "2435ded5aa052d4dbc9e319c3d2e8ea6838af6076fa37b35d721407bef59d785",
+   "source": "/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/Rowan___hellaswag/default/0.0.0/218ec52e09a7e7462a5400043bb9a69a41d06b76/hellaswag-validation.arrow"
+  },
+  "piqa": {
+   "n_items": 1838,
+   "n_choices_total": 3676,
+   "n_tokens_total": 136969,
+   "context_prefix_mismatch": 0,
+   "file": "data/processed/mc_piqa.jsonl.gz",
+   "sha256": "3149d7e85cad3a17a5b9085fd4786aa0f5417446092c1fa6e074729445a31ad9",
+   "source": "/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/downloads/extracted/fa7862e2793861061aee23a41f80718591fb8a92bb11fee23ac215b832a5f5e9/physicaliqa-train-dev"
+  },
+  "arc_easy": {
+   "n_items": 2376,
+   "n_choices_total": 9501,
+   "n_tokens_total": 310541,
+   "context_prefix_mismatch": 0,
+   "file": "data/processed/mc_arc_easy.jsonl.gz",
+   "sha256": "813790534be1956d786ffbc2e6762973ab5ca6bdaf9eeb729788bf22c26d1426",
+   "source": "/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/allenai___ai2_arc/ARC-Easy/0.0.0/210d026faf9955653af8916fad021475a3f00453/ai2_arc-test.arrow"
+  }
+ },
+ "env": {
+  "time": "2026-12-19 00:49:49",
+  "host": "node02",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87050",
+  "slurm_job_name": "lr-prep",
+  "git": {
+   "commit": "24a7d6e4bb8da3273aacbdf432a782418c60102f",
+   "dirty_files": [
+    "M requirements.txt",
+    " M scripts/slurm/submit.sh"
+   ]
+  },
+  "transformers": "4.54.1"
+ },
+ "sources": {
+  "wikitext": "/dataset1/zailong/cache/huggingface/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1",
+  "c4": {
+   "file": "data/raw/c4/c4-validation.00000-of-00008.json.gz",
+   "sha256": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+   "url": "https://huggingface.co/datasets/allenai/c4/resolve/main/en/c4-validation.00000-of-00008.json.gz"
+  }
+ }
+}

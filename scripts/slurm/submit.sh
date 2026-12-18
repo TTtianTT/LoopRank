@@ -20,7 +20,7 @@ SINCE=2026-12-19T00:00
 LEDGER=results/pilot_v1/submissions.tsv
 LOCK=/tmp/looprank-submit-$USER.lock
 
-CPU=0; WAIT=0; DEP=""; NAME=""; TIME=""; MEM=""; STATUS=0
+CPU=0; WAIT=0; DEP=""; NAME=""; TIME=""; MEM=""; STATUS=0; EXCL=""; NODES=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --status) STATUS=1; shift ;;
@@ -30,6 +30,8 @@ while [[ $# -gt 0 ]]; do
     --name) NAME="$2"; shift 2 ;;
     --time) TIME="$2"; shift 2 ;;
     --mem) MEM="$2"; shift 2 ;;
+    --exclude) EXCL="$2"; shift 2 ;;
+    --nodelist) NODES="$2"; shift 2 ;;
     --) shift; break ;;
     *) echo "unknown arg $1" >&2; exit 2 ;;
   esac
@@ -96,6 +98,8 @@ TEMPLATE=scripts/slurm/gpu_job.sbatch; (( CPU == 1 )) && TEMPLATE=scripts/slurm/
 ARGS=(--parsable --job-name="lr-${NAME}" --time="$TIME")
 [[ -n "$DEP" ]] && ARGS+=(--dependency="afterok:${DEP}")
 [[ -n "$MEM" ]] && ARGS+=(--mem="$MEM")
+[[ -n "$EXCL" ]] && ARGS+=(--exclude="$EXCL")
+[[ -n "$NODES" ]] && ARGS+=(--nodelist="$NODES")
 mkdir -p logs results/pilot_v1
 JID=$(sbatch "${ARGS[@]}" "$TEMPLATE" "$@")
 JID=${JID%%;*}
