@@ -49,8 +49,12 @@ def mc_tables(cfg):
         if not p.exists():
             continue
         df = pd.read_parquet(p)
+        # item ids are not unique in every source (e.g. HellaSwag 'ind'); rows are written in the same item order for
+        # every policy, so the within-policy position is the item key
+        df["item"] = df.groupby("policy").cumcount()
         items[task] = df
         W = ST.boot_weights(df.item.nunique())
+        assert (df.groupby("policy").size() == df.item.nunique()).all()
         piv = {m: df.pivot(index="item", columns="policy", values=m) for m in ("acc", "acc_norm")}
         for m in ("acc_norm", "acc"):
             full = piv[m]["BASE|full"].values
