@@ -141,6 +141,23 @@ def main():
           "4. **Loop-specific U_t: not equivalent.** The step-wise construction keeps `(I − P_2)(h'_2 − b) ∈ span(U_1)`, so the "
           "carried state lives in `span(U_1) + span(U_2)` (up to 2r dims); the bottleneck carries exactly r numbers per step.",
           "5. The rank-0 bottleneck reconstructs `x = b`, i.e. static-only (`F bottleneck_rank0_vs_static_only`)."]
+    dm = ROOT / "results" / "pilot_v1" / "explore" / "debug_mask.json"
+    if dm.exists():
+        m = json.loads(dm.read_text())
+        L += ["", "## 8. Addendum: mask-free SDPA path (found by the MC scorer smoke test)", "",
+              "When a batch has no padding, `create_causal_mask` returns `None` and SDPA runs with `is_causal=True` "
+              "(a different kernel from the explicit-mask path). The official forward at batch size 1 takes the explicit-mask path, "
+              "so at batch size 1 our logits differ from the official ones at the bf16-kernel level:",
+              f"* causality of the mask-free path: max |Δlogit| before the perturbed position = {m['causal_none_path_max_diff_before_p']} "
+              f"(after: {m['causal_none_path_max_diff_from_p']:.2f}) — causal;",
+              f"* explicit mask vs official (B=1): max |Δlogit| = {m['explicit_mask_vs_official_b1']}; mask-free vs official: "
+              f"{m['none_vs_official_b1']:.3f};",
+              f"* NLL of one 512-token sequence: mask-free {m['nll_none_path']:.5f} vs explicit mask / official {m['nll_explicit_mask']:.5f} "
+              f"(Δ = {abs(m['nll_none_path'] - m['nll_explicit_mask']):.5f} nats/token);",
+              f"* batch of 4 without padding: ours vs official max |Δlogit| = {m['b4_ours_vs_official']} (both mask-free).",
+              "", "Conclusion: numerical (bf16 kernel) difference only, same order as the batch-composition floor of test I; no "
+              "information leak. All LM evaluations use batches of 26–32 sequences; MC scoring uses padded batches "
+              "(explicit mask, identical to the official forward)."]
     (ROOT / "MODEL_AUDIT.md").write_text("\n".join(L) + "\n")
     print("wrote MODEL_AUDIT.md")
 
