@@ -115,6 +115,7 @@ def main():
     ap.add_argument("--patience", type=int, default=4)
     ap.add_argument("--suffix", default="", help="appended to output names, e.g. _x for the extended family")
     ap.add_argument("--model", default="ByteDance/Ouro-1.4B")
+    ap.add_argument("--train-set", default="wt_calib", help="training split (wt_calib_big for the data-scaling check)")
     ap.add_argument("--prefix", default="", help="e.g. ouro26_ for Stage 6 (calibration moments and output names)")
     a = ap.parse_args()
     t0 = time.time()
@@ -122,7 +123,7 @@ def main():
     fp0 = param_fingerprint(model)
     lm = OuroLoop(model)
     bank = BasisBank(f"{a.prefix}wt_calib")
-    train_ss = SeqSet.load(DATA / "wt_calib.npz")
+    train_ss = SeqSet.load(DATA / f"{a.train_set}.npz")
     early_ss = SeqSet.load(DATA / "wt_early.npz")
     out = RES / "explore" / "stage3" if not a.prefix else RES / "stage6" / a.prefix.rstrip("_")
     out.mkdir(parents=True, exist_ok=True)
@@ -148,7 +149,7 @@ def main():
                "init_early_kl": ev0["kl"], "init_early_nll": ev0["nll"], "full_early_nll": ev0["nll_full"],
                "orth_err_final": LA.orth_error(best["U"].cpu()), "curve": curve,
                "overlap_with_init": LA.subspace_overlap(best["U"].cpu(), U0.cpu()), "n_params": 2048 * r,
-               "settings": {"steps": a.steps, "lrs": a.lrs, "patience": a.patience, "bs": a.bs, "eval_every": a.eval_every}}
+               "settings": {"train_set": a.train_set, "steps": a.steps, "lrs": a.lrs, "patience": a.patience, "bs": a.bs, "eval_every": a.eval_every}}
         write_json(out / f"{name}.json", rec)
         summary[name] = {k: rec[k] for k in ("lr", "best_step", "best_early_kl", "init_early_kl", "overlap_with_init", "orth_err_final")}
         print(name, summary[name], flush=True)
