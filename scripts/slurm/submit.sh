@@ -1,0 +1,107 @@
+#!/bin/bash
+# Guarded Slurm submitter for LoopRank (the ONLY way this project submits jobs).
+#
+#   scripts/slurm/submit.sh [--cpu] [--wait-slot] [--dep JOBID] [--mem 96G] --name NAME --time HH:MM:SS -- script.py [args]
+#
+# Guards (checked under a single flock so two submitters can never race):
+#   1. Global GPU cap: sum of GPUs over ALL of this user's jobs in squeue (running + pending + array tasks,
+#      every project, interactive allocations included) + requested GPUs must be <= GPU_CAP (2).
+#      Pending jobs count, because they may start at any time.
+#   2. Pilot v1 GPU budget: consumed GPU-h of all lr-* jobs (sacct, every state incl. failed/cancelled)
+#      + conservative remaining of running/pending lr-* jobs (GPUs x (time limit - elapsed))
+#      + GPUs x time limit of the new job must be <= BUDGET_GPU_H (10).
+#   --wait-slot: wait (poll 60 s) while the GPU cap is reached. The budget guard never waits; it refuses.
+# Every submission is appended to results/pilot_v1/submissions.tsv (job id, command, git commit, config hash).
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+GPU_CAP=2
+BUDGET_GPU_H=10.0
+SINCE=2026-12-19T00:00
+LEDGER=results/pilot_v1/submissions.tsv
+LOCK=/tmp/looprank-submit-$USER.lock
+
+CPU=0; WAIT=0; DEP=""; NAME=""; TIME=""; MEM=""; STATUS=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --status) STATUS=1; shift ;;
+    --cpu) CPU=1; shift ;;
+    --wait-slot) WAIT=1; shift ;;
+    --dep) DEP="$2"; shift 2 ;;
+    --name) NAME="$2"; shift 2 ;;
+    --time) TIME="$2"; shift 2 ;;
+    --mem) MEM="$2"; shift 2 ;;
+    --) shift; break ;;
+    *) echo "unknown arg $1" >&2; exit 2 ;;
+  esac
+done
+if (( STATUS == 1 )); then :; else
+[[ -n "$NAME" && -n "$TIME" && $# -ge 1 ]] || { echo "usage: submit.sh [--cpu] --name N --time HH:MM:SS -- script.py args" >&2; exit 2; }
+fi
+NEED_GPU=$(( CPU == 1 ? 0 : 1 ))
+
+tsec() { awk -F: '{ if (NF==3) print $1*3600+$2*60+$3; else if (NF==2) print $1*60+$2; else print $1*60 }' <<<"$1"; }
+
+user_gpus() {   # GPUs held or requested by every live job of this user (all projects)
+  local total=0 j line st g
+  for j in $(squeue -u "$USER" -r -h -o %i); do
+    line=$(scontrol show job -o "$j" 2>/dev/null || true)
+    st=$(grep -oE 'JobState=[A-Z_]+' <<<"$line" | cut -d= -f2 || true)
+    case "$st" in COMPLETED|FAILED|CANCELLED|TIMEOUT|OUT_OF_MEMORY|NODE_FAIL|PREEMPTED|BOOT_FAIL|DEADLINE|"") continue ;; esac
+    g=$(grep -oE '(AllocTRES|ReqTRES)=[^ ]*' <<<"$line" | grep -oE 'gres/gpu=[0-9]+' | cut -d= -f2 | sort -n | tail -1 || true)
+    if [[ -z "$g" ]]; then   # fall back to TresPerNode x nodes
+      g=$(grep -oE 'TresPerNode=[^ ]*gpu[^ ]*' <<<"$line" | grep -oE '[0-9]+$' || echo 0)
+      [[ -z "$g" ]] && g=0
+    fi
+    total=$(( total + g ))
+  done
+  echo "$total"
+}
+
+budget_state() {   # prints: consumed_gpu_h remaining_reserved_gpu_h
+  sacct -u "$USER" -S "$SINCE" -X -n -P --format=JobName,State,ElapsedRaw,TimelimitRaw,AllocTRES,ReqTRES 2>/dev/null | awk -F'|' '
+    $1 ~ /^lr-/ {
+      g = 0
+      n = split($5 "," $6, kv, ",")
+      for (i = 1; i <= n; i++) if (kv[i] ~ /^gres\/gpu=/) { split(kv[i], a, "="); if (a[2] + 0 > g) g = a[2] + 0 }
+      used += g * $3 / 3600
+      if ($2 == "RUNNING" || $2 == "PENDING" || $2 == "REQUEUED" || $2 == "SUSPENDED") {
+        rem = $4 * 60 - $3; if (rem < 0) rem = 0; res += g * rem / 3600 }
+    }
+    END { printf "%.4f %.4f\n", used + 0, res + 0 }'
+}
+
+if (( STATUS == 1 )); then read -r U R <<<"$(budget_state)"; echo "consumed=${U} reserved=${R} user_gpus_all_projects=$(user_gpus) cap=${GPU_CAP} budget=${BUDGET_GPU_H}"; exit 0; fi
+exec 9>"$LOCK"
+flock -w 600 9 || { echo "could not acquire submit lock" >&2; exit 4; }
+
+NEW_GPU_H=$(awk -v s="$(tsec "$TIME")" -v g="$NEED_GPU" 'BEGIN{printf "%.4f", g*s/3600}')
+read -r USED RES <<<"$(budget_state)"
+PROJ=$(awk -v a="$USED" -v b="$RES" -v c="$NEW_GPU_H" 'BEGIN{printf "%.4f", a+b+c}')
+echo "[budget] consumed=${USED} GPU-h  reserved(running/pending)=${RES}  new(max)=${NEW_GPU_H}  projected=${PROJ} / ${BUDGET_GPU_H}"
+if awk -v p="$PROJ" -v b="$BUDGET_GPU_H" 'BEGIN{exit !(p > b)}'; then
+  echo "REFUSED: projected GPU-hours exceed the Pilot v1 budget" >&2; exit 3
+fi
+
+if (( NEED_GPU > 0 )); then
+  while true; do
+    UG=$(user_gpus)
+    echo "[gpu-cap] user GPUs (running+pending, all projects) = ${UG}; requested ${NEED_GPU}; cap ${GPU_CAP}"
+    if (( UG + NEED_GPU <= GPU_CAP )); then break; fi
+    if (( WAIT == 0 )); then echo "REFUSED: global GPU cap reached" >&2; exit 5; fi
+    sleep 60
+  done
+fi
+
+TEMPLATE=scripts/slurm/gpu_job.sbatch; (( CPU == 1 )) && TEMPLATE=scripts/slurm/cpu_job.sbatch
+ARGS=(--parsable --job-name="lr-${NAME}" --time="$TIME")
+[[ -n "$DEP" ]] && ARGS+=(--dependency="afterok:${DEP}")
+[[ -n "$MEM" ]] && ARGS+=(--mem="$MEM")
+mkdir -p logs results/pilot_v1
+JID=$(sbatch "${ARGS[@]}" "$TEMPLATE" "$@")
+JID=${JID%%;*}
+COMMIT=$(git rev-parse HEAD); DIRTY=$(git status --porcelain --untracked-files=no | wc -l)
+[[ -f "$LEDGER" ]] || printf "submitted\tjob_id\tname\tgpus\ttime_limit\tgit_commit\tdirty_files\tconfig_hash\tdependency\tcommand\tlog\n" > "$LEDGER"
+printf "%s\t%s\tlr-%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$(date -Is)" "$JID" "$NAME" "$NEED_GPU" "$TIME" "$COMMIT" "$DIRTY" \
+  "${LOOPRANK_CONFIG_HASH:-}" "${DEP:-}" "$*" "logs/slurm-lr-${NAME}-${JID}.out" >> "$LEDGER"
+echo "SUBMITTED ${JID} lr-${NAME} gpus=${NEED_GPU} time=${TIME}"
+echo "$JID" > /tmp/looprank-last-job-$USER
