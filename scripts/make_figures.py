@@ -207,7 +207,7 @@ def fig3(sets):
         r3 = s[s.cfg == "BASE|readout3"]
         if len(r3):
             ax.axhline(float(r3.dnll.iloc[0]), color=C["Readout3"], ls=":", lw=1)
-            ax.text(1024, float(r3.dnll.iloc[0]), "3 loops, full state ", va="bottom", ha="right", fontsize=7, color=INK2)
+            ax.text(8, float(r3.dnll.iloc[0]), " 3 loops, full state", va="bottom", ha="left", fontsize=7, color=INK2)
         ax.axhline(0, color=C["Full"], lw=0.9)
         ax.set_ylim(bottom=0)
         ax.set_xlabel("dynamic state dimension r (static anchor h₁ is d = 2048)")
@@ -423,7 +423,7 @@ def fig8():
         if len(stat):
             ax.axhline(float(stat.acc.iloc[0]), color=C["Static"], ls="--", lw=0.9)
             ax.text(1.0, float(stat.acc.iloc[0]), "static-only ", ha="right", va="top", fontsize=6.5, color=INK2, transform=ax.get_yaxis_transform())
-        rank_axis(ax, (64, 128, 256, 512))
+        rank_axis(ax, (32, 64, 128, 256, 512))
         n = int(q.n.iloc[0])
         fs = full_static = q[q.policy == "BASE|static"]
         rel = "" if not len(fs) else (" (full−static CI excludes 0)" if bool(fs.benefit_reliable.iloc[0]) else " (no reliable recurrent benefit)")
