@@ -49,19 +49,19 @@ def main():
     ap.add_argument("--model", default="ByteDance/Ouro-1.4B")
     ap.add_argument("--prefix", default="", help="e.g. ouro26_ (Stage 6): prefixes cache files, results go to stage6/")
     ap.add_argument("--sets", default=",".join(SETS))
-    a = ap.parse_args()
-    P = a.prefix
+    args = ap.parse_args()
+    P = args.prefix
     t0 = time.time()
     (CACHE / "moments").mkdir(parents=True, exist_ok=True)
     (CACHE / "stage1").mkdir(parents=True, exist_ok=True)
     out = RES / "stage1" if not P else RES / "stage6" / P.rstrip("_")
     out.mkdir(parents=True, exist_ok=True)
-    model = load_model(a.model)
+    model = load_model(args.model)
     fp0 = param_fingerprint(model)
     lm = OuroLoop(model)
     d = lm.d
     tok_summary = {}
-    for name in a.sets.split(","):
+    for name in args.sets.split(","):
         ss = SeqSet.load(DATA / f"{name}.npz")
         M = {k: LA.Moments(d, device="cuda") for k in OBJ}
         arrs = defaultdict(list)
@@ -120,7 +120,7 @@ def main():
             del traj, o
     pd.DataFrame(rows).to_parquet(out / "local_svd_wt_dev.parquet")
     fp1 = param_fingerprint(model)
-    write_json(out / "token_stats.json", {"model": a.model, "token_stats": tok_summary, "frozen_backbone_ok": fp0 == fp1,
+    write_json(out / "token_stats.json", {"model": args.model, "token_stats": tok_summary, "frozen_backbone_ok": fp0 == fp1,
                                           "param_fingerprint": fp0, "elapsed_s": time.time() - t0})
     job_info({"script": "stage1_moments"})
     print("done", time.time() - t0)
