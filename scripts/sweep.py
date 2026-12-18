@@ -100,6 +100,9 @@ def s4_policies(bank, ranks, methods, seeds=(0, 1, 2), extra_bases=None):
                 tr = None   # built per batch
             elif extra_bases and m in extra_bases:
                 Ub = extra_bases[m]
+                fixed_r = EXTRA_RANK.get(m)
+                if fixed_r is not None and fixed_r != r:
+                    continue   # learned bases are not nested: evaluate only at their own rank
                 if isinstance(Ub, dict):
                     tr = {k: Transition("bottleneck", U=Ub[k][:, :r]) for k in (1, 2)}
                 else:
@@ -130,6 +133,9 @@ def functional_policies(gbank, ranks, positions, s2_methods, s4_methods):
     return out
 
 
+EXTRA_RANK = {}
+
+
 def load_extra_bases(names):
     out = {}
     for n in names:
@@ -137,6 +143,8 @@ def load_extra_bases(names):
         if p.exists():
             obj = torch.load(p, weights_only=False)
             U = obj["U"]
+            if "rank" in obj:
+                EXTRA_RANK[n] = int(obj["rank"])
             out[n] = {k: v.float().cuda() for k, v in U.items()} if isinstance(U, dict) else U.float().cuda()
     return out
 

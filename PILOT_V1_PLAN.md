@@ -206,3 +206,16 @@ Bootstrap：以文档 / 题目为 cluster 的配对 cluster bootstrap，B = 2000
 * 2026-12-19（写计划时）：learned projector 的早停使用与 A 不相交的 WikiText train 文章集合 E，
   而不是 B（development）。原因：B 同时用于所有方法的 rank/方法选择，若再用于早停会使 learned 在 B 上的
   比较产生偏向；E 同样是不参与基底拟合的独立文档，C 仍完全不参与任何选择。
+* 2026-12-19 01:00（Stage 0 结果之后）：MODEL_AUDIT 中“数值 rank-d 投影”的容差由固定的 max-abs 0.5 改为
+  以测试 I 测得的 bf16 batch-composition 噪声底（相对 L2）为标准；图结构相同的比较仍要求完全相等（0）。
+  原因：固定阈值是拍脑袋的，fp32 投影回写 bf16 后经后续循环传播的差异与 batch 形状差异同量级。
+* 2026-12-19 01:05（第一次 dev sweep 之后）：sweep 中 `BASE|static` 漏写 `static_only=True`（与 full 相同）。
+  分析改用显式 rank-0 瓶颈 `S4|static|b12|r0`（与 static-only 逐位相同，MODEL_AUDIT F）；脚本已修复。
+  原始逐文档结果不受影响。
+* 2026-12-19 01:08（看到 P0 learned projector 的 E 集合曲线之后、冻结之前）：P0 设置（≤400 步、
+  LR 网格 {3e-4, 1e-3, 3e-3}）在两个 rank 上都选中网格上界 3e-3，r128 的最佳步数 375 接近 400 上限。
+  因此追加一个**探索性扩展族**：rank 32/64/128/256/512、≤1000 步、LR 网格 {1e-3, 3e-3, 1e-2}、patience 6，
+  选择仍只用 E。P0 与扩展族都在 dev 上评估；冻结时每个 rank 选 dev 最好的 learned 版本，确认集上
+  同时报告 P0 版本，以便区分“预注册设置”与“扩展设置”。
+* 2026-12-19（执行层面）：node01 上的作业无法启动 step（0 CPU、日志为空），本 Pilot 的作业固定在 node02
+  （B300q）运行；被卡住的两个 CPU 作业已取消，计入 RUN_LOG。

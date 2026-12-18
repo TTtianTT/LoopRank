@@ -113,6 +113,7 @@ def main():
     ap.add_argument("--bs", type=int, default=8)
     ap.add_argument("--eval-every", type=int, default=25)
     ap.add_argument("--patience", type=int, default=4)
+    ap.add_argument("--suffix", default="", help="appended to output names, e.g. _x for the extended family")
     a = ap.parse_args()
     t0 = time.time()
     model = load_model("ByteDance/Ouro-1.4B")
@@ -138,17 +139,18 @@ def main():
         lr_best = min(probes, key=lambda x: probes[x]["early_kl_end"])
         best, curve, ev0 = train(lm, U0, train_ss, early_ss, lr_best, a.steps, a.bs, a.eval_every, a.patience, seed,
                                  log=f"r{r}-{init}")
-        name = f"learned_r{r}_{init}"
+        name = f"learned_r{r}_{init}{a.suffix}"
         torch.save({"U": best["U"].cpu(), "rank": r, "init": init, "lr": lr_best, "best_step": best["step"]},
                    CACHE / "bases" / f"{name}.pt")
         rec = {"rank": r, "init": init, "lr_probe": probes, "lr": lr_best, "best_step": best["step"], "best_early_kl": best["kl"],
                "init_early_kl": ev0["kl"], "init_early_nll": ev0["nll"], "full_early_nll": ev0["nll_full"],
                "orth_err_final": LA.orth_error(best["U"].cpu()), "curve": curve,
-               "overlap_with_init": LA.subspace_overlap(best["U"].cpu(), U0.cpu()), "n_params": 2048 * r}
+               "overlap_with_init": LA.subspace_overlap(best["U"].cpu(), U0.cpu()), "n_params": 2048 * r,
+               "settings": {"steps": a.steps, "lrs": a.lrs, "patience": a.patience, "bs": a.bs, "eval_every": a.eval_every}}
         write_json(out / f"{name}.json", rec)
         summary[name] = {k: rec[k] for k in ("lr", "best_step", "best_early_kl", "init_early_kl", "overlap_with_init", "orth_err_final")}
         print(name, summary[name], flush=True)
-    write_json(out / f"learned_summary_{a.runs.replace(':', '-').replace(',', '_')}.json",
+    write_json(out / f"learned_summary_{a.runs.replace(':', '-').replace(',', '_')}{a.suffix}.json",
                {"summary": summary, "frozen_backbone_ok": fp0 == param_fingerprint(model), "elapsed_s": time.time() - t0})
     job_info({"script": "stage3_learn", "runs": a.runs})
 
