@@ -164,13 +164,14 @@ def main():
     ap.add_argument("--f-s2-methods", default=",".join(S2_FUNC))
     ap.add_argument("--f-s4-methods", default=",".join(S4_FUNC))
     ap.add_argument("--tag", default="")
+    ap.add_argument("--model", default="ByteDance/Ouro-1.4B")
     ap.add_argument("--bs", type=int, default=32)
     a = ap.parse_args()
     t0 = time.time()
     ranks = [int(x) for x in a.ranks.split(",") if x]
     out = RES / "explore" / f"sweep_{a.set}{('_' + a.tag) if a.tag else ''}"
     out.mkdir(parents=True, exist_ok=True)
-    model = load_model("ByteDance/Ouro-1.4B")
+    model = load_model(a.model)
     fp0 = param_fingerprint(model)
     lm = OuroLoop(model)
     bank = BasisBank(a.calib)
@@ -203,7 +204,7 @@ def main():
     df.to_parquet(out / "per_doc.parquet")
     dg.to_parquet(out / "diag.parquet")
     fp1 = param_fingerprint(model)
-    write_json(out / "meta.json", {"set": a.set, "calib": a.calib, "families": fams, "ranks": ranks, "n_policies": int(df.cfg.nunique()),
+    write_json(out / "meta.json", {"model": a.model, "set": a.set, "calib": a.calib, "families": fams, "ranks": ranks, "n_policies": int(df.cfg.nunique()),
                                    "extra_bases": list(extra), "git": git_commit(), "frozen_backbone_ok": fp0 == fp1,
                                    "elapsed_s": time.time() - t0})
     job_info({"script": "sweep", "set": a.set, "tag": a.tag})

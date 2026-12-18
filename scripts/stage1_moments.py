@@ -43,17 +43,25 @@ def objects(traj):
 
 
 def main():
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="ByteDance/Ouro-1.4B")
+    ap.add_argument("--prefix", default="", help="e.g. ouro26_ (Stage 6): prefixes cache files, results go to stage6/")
+    ap.add_argument("--sets", default=",".join(SETS))
+    a = ap.parse_args()
+    P = a.prefix
     t0 = time.time()
     (CACHE / "moments").mkdir(parents=True, exist_ok=True)
     (CACHE / "stage1").mkdir(parents=True, exist_ok=True)
-    out = RES / "stage1"
+    out = RES / "stage1" if not P else RES / "stage6" / P.rstrip("_")
     out.mkdir(parents=True, exist_ok=True)
-    model = load_model("ByteDance/Ouro-1.4B")
+    model = load_model(a.model)
     fp0 = param_fingerprint(model)
     lm = OuroLoop(model)
     d = lm.d
     tok_summary = {}
-    for name in SETS:
+    for name in a.sets.split(","):
         ss = SeqSet.load(DATA / f"{name}.npz")
         M = {k: LA.Moments(d, device="cuda") for k in OBJ}
         arrs = defaultdict(list)
@@ -79,15 +87,15 @@ def main():
                 arrs["cos_d1_d3"].append(torch.nn.functional.cosine_similarity(a, b, dim=-1).cpu())
                 arrs["cos_d0_d1"].append(torch.nn.functional.cosine_similarity(o["d0"][real], o["d1"][real], dim=-1).cpu())
                 del traj, o
-        torch.save({k: m.state() for k, m in M.items()}, CACHE / "moments" / f"{name}.pt")
+        torch.save({k: m.state() for k, m in M.items()}, CACHE / "moments" / f"{P}{name}.pt")
         arrs = {k: torch.cat(v).numpy() for k, v in arrs.items()}
-        np.savez_compressed(CACHE / "stage1" / f"token_arrays_{name}.npz", **arrs)
+        np.savez_compressed(CACHE / "stage1" / f"token_arrays_{P}{name}.npz", **arrs)
         tok_summary[name] = {k: {"mean": float(v.mean()), "median": float(np.median(v)), "q05": float(np.quantile(v, 0.05)),
                                  "q95": float(np.quantile(v, 0.95)), "n": int(v.size)} for k, v in arrs.items()}
         print(name, "moments done", f"{time.time() - t0:.1f}s", flush=True)
 
     # ---------------- local (per-sequence) SVD on the calibration set + energy captured by global bases
-    Mc = torch.load(CACHE / "moments" / "wt_calib.pt", weights_only=False)
+    Mc = torch.load(CACHE / "moments" / f"{P}wt_calib.pt", weights_only=False)
     glob = {}
     for k in LOCAL_OBJ:
         mm = LA.Moments.from_state(Mc[k])
@@ -112,7 +120,7 @@ def main():
             del traj, o
     pd.DataFrame(rows).to_parquet(out / "local_svd_wt_dev.parquet")
     fp1 = param_fingerprint(model)
-    write_json(out / "token_stats.json", {"token_stats": tok_summary, "frozen_backbone_ok": fp0 == fp1,
+    write_json(out / "token_stats.json", {"model": a.model, "token_stats": tok_summary, "frozen_backbone_ok": fp0 == fp1,
                                           "param_fingerprint": fp0, "elapsed_s": time.time() - t0})
     job_info({"script": "stage1_moments"})
     print("done", time.time() - t0)

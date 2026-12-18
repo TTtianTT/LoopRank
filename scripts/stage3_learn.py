@@ -114,15 +114,17 @@ def main():
     ap.add_argument("--eval-every", type=int, default=25)
     ap.add_argument("--patience", type=int, default=4)
     ap.add_argument("--suffix", default="", help="appended to output names, e.g. _x for the extended family")
+    ap.add_argument("--model", default="ByteDance/Ouro-1.4B")
+    ap.add_argument("--prefix", default="", help="e.g. ouro26_ for Stage 6 (calibration moments and output names)")
     a = ap.parse_args()
     t0 = time.time()
-    model = load_model("ByteDance/Ouro-1.4B")
+    model = load_model(a.model)
     fp0 = param_fingerprint(model)
     lm = OuroLoop(model)
-    bank = BasisBank("wt_calib")
+    bank = BasisBank(f"{a.prefix}wt_calib")
     train_ss = SeqSet.load(DATA / "wt_calib.npz")
     early_ss = SeqSet.load(DATA / "wt_early.npz")
-    out = RES / "explore" / "stage3"
+    out = RES / "explore" / "stage3" if not a.prefix else RES / "stage6" / a.prefix.rstrip("_")
     out.mkdir(parents=True, exist_ok=True)
     (CACHE / "bases").mkdir(parents=True, exist_ok=True)
     summary = {}
@@ -139,7 +141,7 @@ def main():
         lr_best = min(probes, key=lambda x: probes[x]["early_kl_end"])
         best, curve, ev0 = train(lm, U0, train_ss, early_ss, lr_best, a.steps, a.bs, a.eval_every, a.patience, seed,
                                  log=f"r{r}-{init}")
-        name = f"learned_r{r}_{init}{a.suffix}"
+        name = f"{a.prefix}learned_r{r}_{init}{a.suffix}"
         torch.save({"U": best["U"].cpu(), "rank": r, "init": init, "lr": lr_best, "best_step": best["step"]},
                    CACHE / "bases" / f"{name}.pt")
         rec = {"rank": r, "init": init, "lr_probe": probes, "lr": lr_best, "best_step": best["step"], "best_early_kl": best["kl"],

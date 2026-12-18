@@ -27,8 +27,15 @@ ZERO_TOL = 1e-10
 
 
 def main():
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="ByteDance/Ouro-1.4B")
+    ap.add_argument("--prefix", default="", help="e.g. ouro26_ for Stage 6")
+    a = ap.parse_args()
+    P = a.prefix
     t0 = time.time()
-    model = load_model("ByteDance/Ouro-1.4B")
+    model = load_model(a.model)
     fp0 = param_fingerprint(model)
     lm = OuroLoop(model)
     d = lm.d
@@ -69,8 +76,8 @@ def main():
     st = {k: m.state() for k, m in M.items()}
     st.update({"n" + k: m.state() for k, m in Mn.items()})     # normalised: keys 'ng_k1_t0.5', 'nf_k1'
     (CACHE / "moments").mkdir(parents=True, exist_ok=True)
-    torch.save(st, CACHE / "moments" / "grads_wt_calib.pt")
-    out = RES / "explore" / "stage3"
+    torch.save(st, CACHE / "moments" / f"{P}grads_wt_calib.pt")
+    out = RES / "explore" / "stage3" if not P else RES / "stage6" / P.rstrip("_")
     out.mkdir(parents=True, exist_ok=True)
     summ = {}
     for k in keys:
@@ -80,8 +87,8 @@ def main():
                    "norm_mean": float(v.mean()), "norm_median": float(np.median(v)), "norm_q05": float(np.quantile(v, 0.05)),
                    "norm_q95": float(np.quantile(v, 0.95)), "norm_max": float(v.max()),
                    "seconds_fwd_bwd_total": cost[k], "spectrum": LA.spectrum_stats(w.cpu().numpy())}
-        np.save(CACHE / "moments" / f"gradnorm_{k}.npy", v)
-    write_json(out / "grad_stats.json", {"stats": summ, "n_seqs": len(ss.lengths), "tokens": int(ss.lengths.sum()),
+        np.save(CACHE / "moments" / f"{P}gradnorm_{k}.npy", v)
+    write_json(out / "grad_stats.json", {"model": a.model, "stats": summ, "n_seqs": len(ss.lengths), "tokens": int(ss.lengths.sum()),
                                          "frozen_backbone_ok": fp0 == param_fingerprint(model), "elapsed_s": time.time() - t0})
     job_info({"script": "stage3_grads"})
     print("done", time.time() - t0)
