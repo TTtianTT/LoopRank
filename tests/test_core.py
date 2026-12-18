@@ -365,6 +365,7 @@ def test_config_hash_verification(tmp_path, monkeypatch):
     from looprank import freeze
 
     monkeypatch.setattr(freeze, "git_commit", lambda: {"commit": "abc", "dirty_files": []})
+    monkeypatch.setattr(freeze, "code_dirty", lambda: [])
     cfg = {"ranks": [32, 64], "seed": 1}
     p = tmp_path / "c.json"
     freeze.write_frozen(cfg, p)
@@ -375,7 +376,7 @@ def test_config_hash_verification(tmp_path, monkeypatch):
     p.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n")
     with pytest.raises(RuntimeError):
         freeze.verify_frozen(p)
-    monkeypatch.setattr(freeze, "git_commit", lambda: {"commit": "abc", "dirty_files": ["M x.py"]})
+    monkeypatch.setattr(freeze, "code_dirty", lambda: [" M src/x.py"])
     freeze.write_frozen(cfg, p)
     with pytest.raises(RuntimeError):
         freeze.verify_frozen(p)

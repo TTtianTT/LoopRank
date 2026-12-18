@@ -35,9 +35,23 @@ def verify_frozen(path, require_clean=True) -> dict:
     if canonical_hash(cfg) != cfg["freeze"]["config_sha256"]:
         raise RuntimeError("frozen config canonical hash mismatch (config edited after freezing)")
     g = git_commit()
-    if require_clean and g.get("dirty_files"):
-        raise RuntimeError(f"refusing to run confirmation on a dirty tree: {g['dirty_files']}")
-    return {"config": cfg, "file_sha256": got_file, "run_commit": g.get("commit")}
+    dirty = code_dirty()
+    if require_clean and dirty:
+        raise RuntimeError(f"refusing to run confirmation with uncommitted code/config changes: {dirty}")
+    return {"config": cfg, "file_sha256": got_file, "run_commit": g.get("commit"), "code_dirty": dirty}
+
+
+CODE_PATHS = ("src", "scripts", "configs", "tests", "requirements.txt")
+
+
+def code_dirty() -> list:
+    """Uncommitted (modified or untracked) files under the code/config paths. Logs and results are excluded:
+    they legitimately change while jobs run and do not affect what the confirmation code computes."""
+    import subprocess
+
+    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", *CODE_PATHS], cwd=ROOT,
+                         capture_output=True, text=True).stdout
+    return [x for x in out.splitlines() if x.strip()]
 
 
 def rel(path) -> str:
