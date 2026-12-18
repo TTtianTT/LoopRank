@@ -1,0 +1,14 @@
+{
+ "summary": {
+  "ouro26_learned_r128_cpca": {
+   "lr": 0.001,
+   "best_step": 350,
+   "best_early_kl": 0.07108485302113274,
+   "init_early_kl": 0.1579517431688402,
+   "overlap_with_init": 0.7951879257710862,
+   "orth_err_final": 3.6931042435295325e-07
+  }
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 370.00215435028076
+}

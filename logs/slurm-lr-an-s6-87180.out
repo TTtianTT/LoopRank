@@ -1,0 +1,5 @@
+JOB 87180 lr-an-s6 on node02 start 2026-12-19T02:17:33+08:00 (CPU only)
+GIT b236fdb2842f0734fae5e03f3013d24c8326f643 dirty=3
+CMD: scripts/analyze_sweep.py results/pilot_v1/stage6/ouro26/sweep_wt_confirm
+results/pilot_v1/stage6/ouro26/sweep_wt_confirm 161 configs
+END 2026-12-19T02:17:37+08:00

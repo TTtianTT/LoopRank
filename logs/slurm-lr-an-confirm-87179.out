@@ -1,0 +1,30 @@
+JOB 87179 lr-an-confirm on node02 start 2026-12-19T02:17:33+08:00 (CPU only)
+GIT b236fdb2842f0734fae5e03f3013d24c8326f643 dirty=3
+CMD: scripts/analyze_confirm.py
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/LoopRank/scripts/analyze_confirm.py", line 223, in <module>
+    main()
+  File "/dataset1/zailong/workspace/LoopRank/scripts/analyze_confirm.py", line 101, in main
+    mc, items = mc_tables(cfg)
+                ^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/scripts/analyze_confirm.py", line 54, in mc_tables
+    piv = {m: df.pivot(index="item", columns="policy", values=m) for m in ("acc", "acc_norm")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/pandas/core/frame.py", line 10988, in pivot
+    return pivot(self, index=index, columns=columns, values=values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/pandas/core/reshape/pivot.py", line 910, in pivot
+    result = cast("DataFrame", indexed.unstack(columns_listlike))  # type: ignore[arg-type]
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/pandas/core/series.py", line 4501, in unstack
+    return unstack(self, level, fill_value, sort)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/pandas/core/reshape/reshape.py", line 596, in unstack
+    unstacker = _Unstacker(
+                ^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/pandas/core/reshape/reshape.py", line 176, in __init__
+    self._make_selectors()
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/pandas/core/reshape/reshape.py", line 232, in _make_selectors
+    raise ValueError("Index contains duplicate entries, cannot reshape")
+ValueError: Index contains duplicate entries, cannot reshape
+srun: error: node02: task 0: Exited with exit code 1

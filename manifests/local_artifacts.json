@@ -1,0 +1,384 @@
+{
+ "note": "not committed (size / benchmark text); regenerate with the listed command via scripts/slurm/submit.sh",
+ "total_bytes": 7141947522,
+ "files": [
+  {
+   "path": "data/processed/c4_calib.npz",
+   "bytes": 405994,
+   "sha256": "e07d4bf7c915b22f81c834d9717921ac35817fa8874e50cfc1b5298a9e340b33",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/c4_confirm.npz",
+   "bytes": 271090,
+   "sha256": "b702fb3ec9f74ae097fb80616c96487406d0580150322726bda9c1408f8a9f9b",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/c4_dev.npz",
+   "bytes": 136162,
+   "sha256": "e339eb594f10b483df456980158a496479def33e6ca5fef2de1c7dd5342b6ea8",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/mc_arc_easy.jsonl.gz",
+   "bytes": 516957,
+   "sha256": "813790534be1956d786ffbc2e6762973ab5ca6bdaf9eeb729788bf22c26d1426",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/mc_hellaswag.jsonl.gz",
+   "bytes": 6756055,
+   "sha256": "2435ded5aa052d4dbc9e319c3d2e8ea6838af6076fa37b35d721407bef59d785",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/mc_piqa.jsonl.gz",
+   "bytes": 332548,
+   "sha256": "3149d7e85cad3a17a5b9085fd4786aa0f5417446092c1fa6e074729445a31ad9",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/qwen_wt_calib.npz",
+   "bytes": 545022,
+   "sha256": "2e2950508f432195a33992e35fe72ee8a079212981ed60af0e48238de63d9790",
+   "generated_by": "scripts/prep_qwen.py"
+  },
+  {
+   "path": "data/processed/qwen_wt_confirm.npz",
+   "bytes": 258950,
+   "sha256": "7e4f56fddd67fd9c60d0bcf762db97c9bfc5e34e2e96eb1094307f596bb8d6ba",
+   "generated_by": "scripts/prep_qwen.py"
+  },
+  {
+   "path": "data/processed/qwen_wt_dev.npz",
+   "bytes": 127750,
+   "sha256": "b0d75f487108c8f75807476cfee9a0e9d219f9d9c65addac5485e220e920c341",
+   "generated_by": "scripts/prep_qwen.py"
+  },
+  {
+   "path": "data/processed/wt_calib.npz",
+   "bytes": 545002,
+   "sha256": "7ce638145cbd571f7b68e4ce8aea19dab499f71ca6ac2e52f03f9a85845a5e18",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/wt_calib_big.npz",
+   "bytes": 4351226,
+   "sha256": "d62d977679807c7f46ef0f4ad7c5738e0d094debf201c78ce9902e5b80201e3b",
+   "generated_by": "scripts/prep_calib_big.py"
+  },
+  {
+   "path": "data/processed/wt_confirm.npz",
+   "bytes": 258930,
+   "sha256": "6d86e982c8335f73f153ed5dd49758305783975520213e95bf04fed8632546a5",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/wt_dev.npz",
+   "bytes": 127730,
+   "sha256": "c3005d3e13d65968b657f287f70d00401e847c5dc4bb4d5552f27f93a99038d4",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "data/processed/wt_early.npz",
+   "bytes": 69226,
+   "sha256": "3443a5e7f94206fb227c2ea589c19d0a8dea56a4a6e0ae3a54dc3689e128b555",
+   "generated_by": "scripts/prep_data.py"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r128_cpca.pt",
+   "bytes": 1050351,
+   "sha256": "3e9c572cbd5db22a1cdb6bc77d8fd6e791bf97b1a0da1e3c7e6e372bbbbeebef",
+   "generated_by": "scripts/stage3_learn.py (P0: --runs 64:cpca,128:cpca,64:rand,128:rand)"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r128_cpca_big.pt",
+   "bytes": 1050379,
+   "sha256": "162d3c2d27840627e6b582c0cd9552aa4a841cc78061acd19ba2a9c09ff9f418",
+   "generated_by": "scripts/stage3_learn.py --runs 64:cpca,128:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _big --train-set wt_calib_big"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r128_cpca_x.pt",
+   "bytes": 1050365,
+   "sha256": "85f5efe447147fe7d70717420d6396f6a92184f9116050bbf7c71433a887ea39",
+   "generated_by": "scripts/stage3_learn.py --runs 32:cpca,64:cpca,128:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _x"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r128_rand.pt",
+   "bytes": 1050351,
+   "sha256": "a90a795c493f3ae22e9ce92259e1fb577a60605c7d57c830dd598e60a5f3ba7a",
+   "generated_by": "scripts/stage3_learn.py (P0: --runs 64:cpca,128:cpca,64:rand,128:rand)"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r256_cpca_x.pt",
+   "bytes": 2098941,
+   "sha256": "f94b5e74e1c4fc142dd8078ed14578877aeb63dbcfad56df25f4504d99a4fb43",
+   "generated_by": "scripts/stage3_learn.py --runs 256:cpca,512:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _x"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r32_cpca_x.pt",
+   "bytes": 263926,
+   "sha256": "32cbbf526dc74531756e9ee938307c4afc70aafb7f61d93628e2b8ce9886f0ef",
+   "generated_by": "scripts/stage3_learn.py --runs 32:cpca,64:cpca,128:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _x"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r512_cpca_x.pt",
+   "bytes": 4196093,
+   "sha256": "779e7e91148bcef8197bed9b2ce4ab1e87490dd3b295be7eeadc16dfd78d9234",
+   "generated_by": "scripts/stage3_learn.py --runs 256:cpca,512:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _x"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r64_cpca.pt",
+   "bytes": 526056,
+   "sha256": "388ece2f827a564c397540df79464afd4a8fc01515669d3135c9cd1aed592a1e",
+   "generated_by": "scripts/stage3_learn.py (P0: --runs 64:cpca,128:cpca,64:rand,128:rand)"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r64_cpca_big.pt",
+   "bytes": 526084,
+   "sha256": "b8e232b6210f21629ce1d97b8cbc70c0a36b2f69685e9cd83aa6065a57b1f25c",
+   "generated_by": "scripts/stage3_learn.py --runs 64:cpca,128:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _big --train-set wt_calib_big"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r64_cpca_x.pt",
+   "bytes": 526070,
+   "sha256": "e50d7162a17461f5479fe0fcc644c8124f9470b81040e29344652e468d654b31",
+   "generated_by": "scripts/stage3_learn.py --runs 32:cpca,64:cpca,128:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _x"
+  },
+  {
+   "path": "cache/pilot_v1/bases/learned_r64_rand.pt",
+   "bytes": 526056,
+   "sha256": "5d9b90d76948680414b05713f9f7fd224c8f57d5890b2585ffa0f16e34b9855d",
+   "generated_by": "scripts/stage3_learn.py (P0: --runs 64:cpca,128:cpca,64:rand,128:rand)"
+  },
+  {
+   "path": "cache/pilot_v1/bases/ouro26_learned_r128_cpca.pt",
+   "bytes": 1050464,
+   "sha256": "f184397eafe851cb1050e46c7239d6db8c2242744201f115f032a1bcfc98ee0d",
+   "generated_by": "scripts/stage3_learn.py --model ByteDance/Ouro-2.6B --prefix ouro26_ --runs 128:cpca"
+  },
+  {
+   "path": "cache/pilot_v1/moments/c4_calib.pt",
+   "bytes": 868960179,
+   "sha256": "cafe0ebf6e12c4c9485a2027350dcf7aab6d555c7e2085f7862bd96e71cee1c4",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/c4_dev.pt",
+   "bytes": 856685351,
+   "sha256": "77c774e221e43b05297beabcf313d58d8dd511ecac67d2aee7103a68da8c6298",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_f_k1.npy",
+   "bytes": 524416,
+   "sha256": "94885841faa689b61c82baceb1c5503f1b9aa5f113a19e1b60a2e12d26ce4ad4",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_f_k2.npy",
+   "bytes": 524416,
+   "sha256": "4a18146f3ce23dd11a7c1b1064b40aabcdd601a083e1b3395aeb27568c8be688",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_f_k3.npy",
+   "bytes": 524416,
+   "sha256": "704d45180c264b4e3de2fcd4c9030f9578031a5ab75dbd8af2e7925245f8990a",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k1_t0.0.npy",
+   "bytes": 524416,
+   "sha256": "bf110a5d575cb9e0d66175a41cd05cd72ef3b6def6086da4f536683f286842d4",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k1_t0.5.npy",
+   "bytes": 524416,
+   "sha256": "0bcc0fee255c7920e0bedc9b34301f2e015db4c181d7be21aed9d73a0010d346",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k1_t1.0.npy",
+   "bytes": 524416,
+   "sha256": "e33fb8f4b717d394b49301cf89a8d9b93f4013d86150d04fbc0efe4d023c25f2",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k2_t0.0.npy",
+   "bytes": 524416,
+   "sha256": "e1d1b56fd42545a27f6769ff0b90b8b2ac30fea16dc5f51d6579be1c4fb90ea2",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k2_t0.5.npy",
+   "bytes": 524416,
+   "sha256": "6f1a22bc0b2658f89813ee4edb3069f535340e788b110494c1e88adc24fffdeb",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k2_t1.0.npy",
+   "bytes": 524416,
+   "sha256": "90b7485240b4aae52be9d9e833cbd04ca97eb200d58707bd5851122d147fc30e",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k3_t0.0.npy",
+   "bytes": 524416,
+   "sha256": "c3453ee8ad3ad6d9c32229871ac62bada4b90aeb6b85057a1f1e6c2909acabad",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k3_t0.5.npy",
+   "bytes": 524416,
+   "sha256": "b894346cf271b47c82dbed601d042d9330cc8785a29f0249bbbf29ede5991490",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/gradnorm_g_k3_t1.0.npy",
+   "bytes": 524416,
+   "sha256": "610f520ca47fca2b024841908848b574e9a2c1df0d9f07eab132c5ee4808425b",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/grads_wt_calib.pt",
+   "bytes": 1212081111,
+   "sha256": "9efbc19f8a7ba710a08a6369b7f8bdf10e4bec6b11917c291d5474306bdeba09",
+   "generated_by": "scripts/stage3_grads.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_f_k1.npy",
+   "bytes": 524416,
+   "sha256": "fdb86219ac48e98fee6f1ac73797812997798acb49a4669aca10bcdddd4850e5",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_f_k2.npy",
+   "bytes": 524416,
+   "sha256": "3419048daac8fb30a7c55595a11e3328189a2f843d1a5797516767eac7d9136b",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_f_k3.npy",
+   "bytes": 524416,
+   "sha256": "c5ac1bac83e0cc7976096259dfb835844398213729d1f54412eb9cf9155dfb55",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k1_t0.0.npy",
+   "bytes": 524416,
+   "sha256": "bde67c8649b2d318d236b06d4d05872da0682cc222d2f5ef30faf982dce881aa",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k1_t0.5.npy",
+   "bytes": 524416,
+   "sha256": "8cade59a9d5370669d9a50c4e13a14941cbd8339d8b22cacf6ff8f4cb8d0177f",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k1_t1.0.npy",
+   "bytes": 524416,
+   "sha256": "4d426df1c79ab9d7677619fc50176a5222cb44d05ad58fe6b888e0556a89a9d6",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k2_t0.0.npy",
+   "bytes": 524416,
+   "sha256": "dd222ca3fca50f1bcb47e904345f5a6d069e7c2347eb550fc69007f0b0534a0d",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k2_t0.5.npy",
+   "bytes": 524416,
+   "sha256": "14f78ee6d140f5aa107d2ad6915feebea967592c063de7d5e959763cab649bb0",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k2_t1.0.npy",
+   "bytes": 524416,
+   "sha256": "d3c6d40ade507bd7e06d762a0324337f6ea4b737d092ba6a71528013c9b4f9be",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k3_t0.0.npy",
+   "bytes": 524416,
+   "sha256": "4fc4d89831d0315b538ddb2b7920f672014ac79aa1593dd6df39c4208b360a8d",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k3_t0.5.npy",
+   "bytes": 524416,
+   "sha256": "40964a936dca97a803670cfe93cf322c7c6c8ae78613ed283e6b6f8afbaf4563",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_gradnorm_g_k3_t1.0.npy",
+   "bytes": 524416,
+   "sha256": "a6220331d8a70cf596b8d35500e9e3fa899fd779c0ab4f4b7e89225b2e588e44",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_grads_wt_calib.pt",
+   "bytes": 1218328641,
+   "sha256": "a814d05064cbb0082abaf18f27465e6ed323634bc477a54629c73bf433667ad6",
+   "generated_by": "scripts/stage3_grads.py --model ByteDance/Ouro-2.6B --prefix ouro26_"
+  },
+  {
+   "path": "cache/pilot_v1/moments/ouro26_wt_calib.pt",
+   "bytes": 871699997,
+   "sha256": "6d55ecebf3b30f0eb0700235ef93a8ad75af9b19dc5dc3a7df313ce5bc8bc8e5",
+   "generated_by": "scripts/stage1_moments.py --model ByteDance/Ouro-2.6B --prefix ouro26_ --sets wt_calib"
+  },
+  {
+   "path": "cache/pilot_v1/moments/qwen_wt_calib.pt",
+   "bytes": 318759505,
+   "sha256": "bc900605fe29301250f208a63ae16741497f19f3c761519c6c0c9e4e89279daf",
+   "generated_by": "scripts/stage6_dense.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/wt_calib.pt",
+   "bytes": 871882995,
+   "sha256": "fe7f51fd979d5eeef33479f3edf11ec6487fb283e2bc18c11d756e3c9408bcbf",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/moments/wt_dev.pt",
+   "bytes": 858555559,
+   "sha256": "c4c49152e02314633081d671fccbe2bb6630bbf27fa8afb6e413aaa0a09dc827",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/stage1/token_arrays_c4_calib.npz",
+   "bytes": 5082147,
+   "sha256": "d7d870775774754d9493cf5d99f07c31d5bb5704716dc37843c5968cbfe1d3e3",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/stage1/token_arrays_c4_dev.npz",
+   "bytes": 1683913,
+   "sha256": "5eebc1dc2179251bcf2065ddbba2bd9e50832a4054f610f0ee522173a8aeddc0",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/stage1/token_arrays_ouro26_wt_calib.npz",
+   "bytes": 7607791,
+   "sha256": "d96a3304c6630464d44a2690c423e2058760232691c20df6cf18a0c2c8220d73",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/stage1/token_arrays_wt_calib.npz",
+   "bytes": 7626309,
+   "sha256": "602a06c1538a3280ae7bc5f89e6469e26f08f162927040ddee8af8532022be25",
+   "generated_by": "scripts/stage1_moments.py"
+  },
+  {
+   "path": "cache/pilot_v1/stage1/token_arrays_wt_dev.npz",
+   "bytes": 1790262,
+   "sha256": "9483b198d2adcb8b0791f7e1c4eaf43e1a8ffa0eae7f34aac4f6837a082810a6",
+   "generated_by": "scripts/stage1_moments.py"
+  }
+ ]
+}

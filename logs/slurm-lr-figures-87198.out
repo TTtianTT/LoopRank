@@ -1,0 +1,6 @@
+JOB 87198 lr-figures on node02 start 2026-12-19T02:30:20+08:00 (CPU only)
+GIT ef304a328e28eeb9efaeabe2db5b5c054e925efe dirty=6
+CMD: scripts/make_figures.py
+made ['fig1_update_spectrum', 'fig2_energy_vs_function', 'fig4_single_vs_consecutive', 'fig3_rank_performance', 'fig6_benefit_retained', 'fig5_bottleneck_vs_static', 'fig7_transfer', 'fig8_downstream', 'figS1_stage6_models']
+skipped []
+END 2026-12-19T02:30:35+08:00

@@ -14,6 +14,13 @@ separated from the dimension of the *dynamic* state it carries across loops. Mai
 * Run log and GPU ledger: `results/pilot_v1/RUN_LOG.md`, `results/pilot_v1/budget.json`, `results/pilot_v1/submissions.tsv`
 * Results: `results/pilot_v1/{explore,confirm}/` · Figures: `figures/v1/` (PDF + PNG)
 
+**Outcome (frozen confirmation on held-out WikiText-test, D = 0.324 nats; 2.24 GPU-h used).**
+Pre-registered rules: A Strong Go ✗, B Go ✗ (best: learned r128, +6.0 % PPL, R = 0.82), C Functional low rank ✓
+(only via the learned projector, −58–76 % loss vs PCA; gradient bases ✗), D Shared subspace ✓, E Accumulated error ✓
+(super-additive, ×2.4–4.7), F Weak frozen compressibility ✓, G Inconclusive ✗. A 3-loop full-width readout
+(R = 0.947) beats every compressed 4-loop configuration. Details, the 15 questions, NOT RUN items and limitations:
+[`PILOT_V1_REPORT.md`](PILOT_V1_REPORT.md).
+
 ## Layout
 
 ```

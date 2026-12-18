@@ -1,0 +1,6 @@
+JOB 87183 lr-an-qwen on node02 start 2026-12-19T02:20:01+08:00 (CPU only)
+GIT 5618ab5126d3731c7859d21a5d4b30c90fcd39ad dirty=5
+CMD: scripts/analyze_sweep.py results/pilot_v1/stage6/qwen/sweep_qwen_wt_dev results/pilot_v1/stage6/qwen/sweep_qwen_wt_confirm
+results/pilot_v1/stage6/qwen/sweep_qwen_wt_dev 97 configs
+results/pilot_v1/stage6/qwen/sweep_qwen_wt_confirm 97 configs
+END 2026-12-19T02:20:05+08:00

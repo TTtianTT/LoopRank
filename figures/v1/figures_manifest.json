@@ -1,0 +1,14 @@
+{
+ "made": [
+  "fig1_update_spectrum",
+  "fig2_energy_vs_function",
+  "fig4_single_vs_consecutive",
+  "fig3_rank_performance",
+  "fig6_benefit_retained",
+  "fig5_bottleneck_vs_static",
+  "fig7_transfer",
+  "fig8_downstream",
+  "figS1_stage6_models"
+ ],
+ "skipped": []
+}

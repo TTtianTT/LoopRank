@@ -1,0 +1,5 @@
+JOB 87189 lr-manifest on node02 start 2026-12-19T02:22:21+08:00 (CPU only)
+GIT 7c9dc1b171ec7d11976c4c5717e4afa0250e8a2a dirty=5
+CMD: scripts/artifact_manifest.py
+63 files 6.651456953957677 GiB
+END 2026-12-19T02:22:28+08:00

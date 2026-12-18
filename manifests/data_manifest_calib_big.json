@@ -1,0 +1,8 @@
+{
+ "rule": "wt_calib + next 1792 qualifying articles after wt_early in the same permutation",
+ "n_seqs": 2048,
+ "n_docs": 2048,
+ "n_valid_tokens": 1046528,
+ "sha256": "d62d977679807c7f46ef0f4ad7c5738e0d094debf201c78ce9902e5b80201e3b",
+ "doc_ids_sha256": "d09af6276241473a11b2dcddbc58dafd027a2111a9d76772a070a402f9da2cc5"
+}

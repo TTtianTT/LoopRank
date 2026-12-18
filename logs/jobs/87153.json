@@ -1,0 +1,27 @@
+{
+ "env": {
+  "time": "2026-12-19 02:11:01",
+  "host": "node02",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87153",
+  "slurm_job_name": "lr-s6-sweep",
+  "git": {
+   "commit": "b236fdb2842f0734fae5e03f3013d24c8326f643",
+   "dirty_files": [
+    "M logs/slurm-lr-s6-sweep-87153.out"
+   ]
+  },
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "cudnn": 91900,
+  "driver": "615.71.09"
+ },
+ "peak_mem_gb": 22.02683734893799,
+ "script": "sweep",
+ "set": "wt_dev",
+ "tag": ""
+}
