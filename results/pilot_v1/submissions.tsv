@@ -7,3 +7,16 @@ submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	depende
 2026-12-19T00:49:33+08:00	87050	lr-prep	0	00:40:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	2			scripts/prep_data.py	logs/slurm-lr-prep-87050.out
 2026-12-19T00:50:42+08:00	87051	lr-tests	0	00:20:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	2			-m pytest -q tests	logs/slurm-lr-tests-87051.out
 2026-12-19T00:52:19+08:00	87052	lr-stage0	1	00:30:00	24a7d6e4bb8da3273aacbdf432a782418c60102f	2			scripts/stage0_audit.py	logs/slurm-lr-stage0-87052.out
+2026-12-19T00:54:48+08:00	87059	lr-stage1	1	00:40:00	653003a6417304e5bb1e6f26c8d38ab3b71e92b9	0			scripts/stage1_moments.py	logs/slurm-lr-stage1-87059.out
+2026-12-19T00:54:59+08:00	87060	lr-audit-md	0	00:05:00	653003a6417304e5bb1e6f26c8d38ab3b71e92b9	2			scripts/write_model_audit.py	logs/slurm-lr-audit-md-87060.out
+2026-12-19T00:57:26+08:00	87061	lr-sweep-wtdev	1	00:40:00	db292932702f21cbf6349c3a8413a1c275a3f68f	1			scripts/sweep.py --set wt_dev --families s2,s4	logs/slurm-lr-sweep-wtdev-87061.out
+2026-12-19T00:57:26+08:00	87062	lr-stage3-grads	1	00:30:00	db292932702f21cbf6349c3a8413a1c275a3f68f	1			scripts/stage3_grads.py	logs/slurm-lr-stage3-grads-87062.out
+2026-12-19T00:58:01+08:00	87063	lr-an-stage1	0	00:20:00	db292932702f21cbf6349c3a8413a1c275a3f68f	1			scripts/analyze_stage1.py	logs/slurm-lr-an-stage1-87063.out
+2026-12-19T00:59:42+08:00	87064	lr-stage3-grads	1	00:20:00	5588e16250d6fca2fe221b8721691780eca00d74	1			scripts/stage3_grads.py	logs/slurm-lr-stage3-grads-87064.out
+2026-12-19T01:03:15+08:00	87065	lr-stage3-learn	1	00:45:00	5588e16250d6fca2fe221b8721691780eca00d74	1			scripts/stage3_learn.py --runs 64:cpca,128:cpca,64:rand,128:rand	logs/slurm-lr-stage3-learn-87065.out
+2026-12-19T01:03:15+08:00	87066	lr-sweep-func	1	00:30:00	5588e16250d6fca2fe221b8721691780eca00d74	1			scripts/sweep.py --set wt_dev --families none --gbank grads_wt_calib --tag func --ranks 8,16,32,64,128,256,512,1024	logs/slurm-lr-sweep-func-87066.out
+2026-12-19T01:03:15+08:00	87067	lr-an-sweep	0	00:20:00	5588e16250d6fca2fe221b8721691780eca00d74	1			scripts/analyze_sweep.py results/pilot_v1/explore/sweep_wt_dev	logs/slurm-lr-an-sweep-87067.out
+2026-12-19T01:07:09+08:00	87068	lr-an-sweep	0	00:20:00	a021554c2e22e682ffcb284a978842555df22534	1			scripts/analyze_sweep.py results/pilot_v1/explore/sweep_wt_dev	logs/slurm-lr-an-sweep-87068.out
+2026-12-19T01:09:34+08:00	87069	lr-sweep-c4dev	1	00:30:00	a021554c2e22e682ffcb284a978842555df22534	1			scripts/sweep.py --set c4_dev --families s2,s4 --s2-methods dpca,rand,shared,scal_fix,affine --s2-positions b1,b2,b12,b123 --s4-methods bn_rand,bn_cpca,bn_dpca,bn_cpca_ls,bn_hpca,noanchor,meananchor,shuffle --gbank grads_wt_calib --f-positions b12 --f-s2-methods ng_clean --f-s4-methods bn_ngclean,bn_nfisher,bn_gclean,bn_fisher	logs/slurm-lr-sweep-c4dev-87069.out
+2026-12-19T01:14:59+08:00	87070	lr-learn-xA	1	00:50:00	371f892480e0818a052805fe43c394c268b3f572	1			scripts/stage3_learn.py --runs 32:cpca,64:cpca,128:cpca --lrs 1e-3,3e-3,1e-2 --steps 1000 --patience 6 --suffix _x	logs/slurm-lr-learn-xA-87070.out
+2026-12-19T01:15:04+08:00	87071	lr-an-c4	0	00:15:00	371f892480e0818a052805fe43c394c268b3f572	1			scripts/analyze_sweep.py results/pilot_v1/explore/sweep_c4_dev	logs/slurm-lr-an-c4-87071.out

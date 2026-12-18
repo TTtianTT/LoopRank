@@ -1,0 +1,10 @@
+JOB 87059 lr-stage1 on node02 start 2026-12-19T00:54:49+08:00
+GIT 653003a6417304e5bb1e6f26c8d38ab3b71e92b9 dirty=1
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/stage1_moments.py
+wt_calib moments done 51.2s
+wt_dev moments done 61.4s
+c4_calib moments done 72.3s
+c4_dev moments done 82.4s
+done 105.3501615524292
+END 2026-12-19T00:56:42+08:00

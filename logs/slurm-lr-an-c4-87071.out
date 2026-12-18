@@ -1,0 +1,5 @@
+JOB 87071 lr-an-c4 on node02 start 2026-12-19T01:15:05+08:00 (CPU only)
+GIT 371f892480e0818a052805fe43c394c268b3f572 dirty=1
+CMD: scripts/analyze_sweep.py results/pilot_v1/explore/sweep_c4_dev
+results/pilot_v1/explore/sweep_c4_dev 374 configs
+END 2026-12-19T01:15:10+08:00

@@ -1,0 +1,9 @@
+JOB 87067 lr-an-sweep on node02 start 2026-12-19T01:03:16+08:00 (CPU only)
+GIT 5588e16250d6fca2fe221b8721691780eca00d74 dirty=1
+CMD: scripts/analyze_sweep.py results/pilot_v1/explore/sweep_wt_dev
+/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/pandas/core/nanops.py:1028: RuntimeWarning: invalid value encountered in subtract
+  sqr = _ensure_numeric((avg - values) ** 2)
+/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/numpy/_core/_methods.py:51: RuntimeWarning: invalid value encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+results/pilot_v1/explore/sweep_wt_dev 613 configs
+END 2026-12-19T01:03:22+08:00

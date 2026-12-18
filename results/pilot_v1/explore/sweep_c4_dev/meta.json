@@ -1,0 +1,30 @@
+{
+ "set": "c4_dev",
+ "calib": "wt_calib",
+ "families": [
+  "s2",
+  "s4"
+ ],
+ "ranks": [
+  8,
+  16,
+  32,
+  64,
+  128,
+  256,
+  512,
+  1024,
+  2048
+ ],
+ "n_policies": 375,
+ "extra_bases": [],
+ "git": {
+  "commit": "a021554c2e22e682ffcb284a978842555df22534",
+  "dirty_files": [
+   "M PILOT_V1_PLAN.md",
+   " M results/pilot_v1/submissions.tsv"
+  ]
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 204.69240546226501
+}

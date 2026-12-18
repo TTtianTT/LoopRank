@@ -1,0 +1,12 @@
+JOB 87062 lr-stage3-grads on node02 start 2026-12-19T00:57:27+08:00
+GIT db292932702f21cbf6349c3a8413a1c275a3f68f dirty=1
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/stage3_grads.py
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/LoopRank/scripts/stage3_grads.py", line 91, in <module>
+    main()
+  File "/dataset1/zailong/workspace/LoopRank/scripts/stage3_grads.py", line 82, in main
+    "seconds_fwd_bwd_total": cost[k], "spectrum": LA.spectrum_stats(w.numpy())}
+                                                                    ^^^^^^^^^
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+srun: error: node02: task 0: Exited with exit code 1

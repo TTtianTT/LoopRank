@@ -1,0 +1,23 @@
+{
+ "env": {
+  "time": "2026-12-19 00:53:26",
+  "host": "node02",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87052",
+  "slurm_job_name": "lr-stage0",
+  "git": {
+   "commit": "653003a6417304e5bb1e6f26c8d38ab3b71e92b9",
+   "dirty_files": []
+  },
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "cudnn": 91900,
+  "driver": "615.71.09"
+ },
+ "peak_mem_gb": 25.371920108795166,
+ "script": "stage0_audit"
+}

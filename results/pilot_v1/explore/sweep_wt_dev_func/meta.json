@@ -1,0 +1,29 @@
+{
+ "set": "wt_dev",
+ "calib": "wt_calib",
+ "families": [
+  "none"
+ ],
+ "ranks": [
+  8,
+  16,
+  32,
+  64,
+  128,
+  256,
+  512,
+  1024
+ ],
+ "n_policies": 324,
+ "extra_bases": [],
+ "git": {
+  "commit": "5588e16250d6fca2fe221b8721691780eca00d74",
+  "dirty_files": [
+   "M results/pilot_v1/submissions.tsv",
+   " M scripts/analyze_sweep.py",
+   " M scripts/sweep.py"
+  ]
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 161.83586812019348
+}
