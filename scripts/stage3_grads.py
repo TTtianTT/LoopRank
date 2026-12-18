@@ -79,7 +79,7 @@ def main():
         summ[k] = {"n_states": zero[k][1], "zero_grad_rate": zero[k][0] / max(zero[k][1], 1),
                    "norm_mean": float(v.mean()), "norm_median": float(np.median(v)), "norm_q05": float(np.quantile(v, 0.05)),
                    "norm_q95": float(np.quantile(v, 0.95)), "norm_max": float(v.max()),
-                   "seconds_fwd_bwd_total": cost[k], "spectrum": LA.spectrum_stats(w.numpy())}
+                   "seconds_fwd_bwd_total": cost[k], "spectrum": LA.spectrum_stats(w.cpu().numpy())}
         np.save(CACHE / "moments" / f"gradnorm_{k}.npy", v)
     write_json(out / "grad_stats.json", {"stats": summ, "n_seqs": len(ss.lengths), "tokens": int(ss.lengths.sum()),
                                          "frozen_backbone_ok": fp0 == param_fingerprint(model), "elapsed_s": time.time() - t0})
