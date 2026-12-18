@@ -51,6 +51,12 @@ def main():
 
     lm = [{"name": "BASE|full", "kind": "full"}, {"name": "BASE|static", "kind": "static"},
           {"name": "BASE|readout1", "kind": "readout", "t": 1}, {"name": "BASE|readout3", "kind": "readout", "t": 3}]
+    for r in (1024,):   # full-curve endpoint + makes decision E testable (single-boundary relPPL <= 2% only at high rank on dev)
+        lm.append({"name": f"S4|bn_cpca|b12|r{r}", "kind": "bottleneck", "basis": "pca", "key": "cpool23", "rank": r})
+        lm.append({"name": f"S4|bn_dpca|b12|r{r}", "kind": "bottleneck", "basis": "pca", "key": "dpool12", "rank": r})
+        lm.append({"name": f"S4|{best_func}|b12|r{r}", "kind": "bottleneck", "basis": "grad", "key": FUNC[best_func], "rank": r})
+        for pos, bnds in (("b1", [1]), ("b2", [2]), ("b12", [1, 2])):
+            lm.append({"name": f"S2|dpca|{pos}|r{r}", "kind": "proj", "basis": "pca", "key": "d{k}", "boundaries": bnds, "rank": r})
     for r in RANKS:
         for sd in range(5):
             lm.append({"name": f"S4|bn_rand|b12|r{r}|s{sd}", "kind": "bottleneck", "basis": "random", "seed": sd, "rank": r})
