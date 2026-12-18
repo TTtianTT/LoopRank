@@ -1,0 +1,24 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# large / regenerable artefacts (sha256 + generation commands are committed in manifests)
+cache/
+data/raw/
+data/processed/*.npy
+*.npy
+*.npz
+*.pt
+*.safetensors
+*.bin
+results/**/per_doc_*.parquet
+results/**/*.big.parquet
+
+# logs from interactive helpers
+logs/srun_*.log
+
+# credentials (never commit)
+.env
+*.pem
