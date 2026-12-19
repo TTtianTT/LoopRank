@@ -14,18 +14,28 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from looprank.pretrain.stats3 import RES3, boot_weights, ci, dump, mean_nll, paired, residual_reduction  # noqa: E402
+from looprank.pretrain.stats3 import RES3, boot_weights, ci, dump, mean_nll, paired, r_depth, residual_reduction  # noqa: E402
 
 AN = RES3 / "analysis"
 SEEDS = (0, 1, 2)
-SETS = ("confirm3", "cross3")
+SETS = ("confirm3", "cross3")                 # confirmatory sets: the only ones used by Decisions A–F
+TABLE_SETS = ("dev3",) + SETS                # dev3 = selection set (Stage 18 runs), tables / comparisons only, exploratory
+# code-path test only (--test): decisions computed on dev3 with the screening-stage interventions; outputs go to
+# analysis/test_dev3_*.json and are never used for any decision
+TEST = "--test" in sys.argv
+if TEST:
+    SETS, TABLE_SETS = ("dev3",), ("dev3",)
+IV_DIR, IV_SET = (RES3 / "screen" / "interventions", "dev3") if TEST else (RES3 / "confirm" / "interventions", "confirm3")
+OUT_PREFIX = "test_dev3_" if TEST else ""
+DS_STAGE = "screen" if TEST else "confirm"
+PRIM, CROSS = SETS[0], SETS[-1]               # confirm3 (primary), cross3 (cross-corpus)
 CFGS = ["A4", "A3", "A3-FM", "A2", "B16", "B64", "B256", "C64", "D64", "P1-r64", "P2-r64", "P5-B64"]
 FZ = json.loads((ROOT / "configs" / "pilot_v3" / "confirm.json").read_text())
 CHANCE = {"blimp": 0.5, "piqa": 0.5, "arc_easy": 0.25, "hellaswag": 0.25, "lambada": 0.01}
 
 
 def load(name, set_):
-    p = RES3 / "confirm" / name / f"perdoc_{set_}_final.npz"
+    p = (RES3 / "s18" / name / "perdoc_dev3_final.npz") if set_ == "dev3" else (RES3 / "confirm" / name / f"perdoc_{set_}_final.npz")
     if not p.exists():
         return None
     z = np.load(p)
@@ -63,8 +73,8 @@ def cmp(ref, x, set_, W):
             "n_x_worse": int((d > 0).sum())}
 
 
-def interv(name, set_="confirm3"):
-    p = RES3 / "confirm" / "interventions" / f"{name}__{set_}.json"
+def interv(name, set_=None):
+    p = IV_DIR / f"{name}__{set_ or IV_SET}.json"
     return json.loads(p.read_text()) if p.exists() else None
 
 
@@ -102,10 +112,12 @@ def e_class(summ):
 
 
 def main():
-    nd = {s: len(load("A4-s0", s)[1]) for s in SETS}
-    W = {s: boot_weights(nd[s]) for s in SETS}
+    avail = [s for s in TABLE_SETS if load("A4-s0", s) is not None]
+    nd = {s: len(load("A4-s0", s)[1]) for s in avail}
+    W = {s: boot_weights(nd[s]) for s in avail}
+    print("sets with data:", avail, flush=True)
     table, comps = {}, {}
-    for set_ in SETS:
+    for set_ in avail:
         for c in CFGS + ["A4lr6e-4", "B64lr6e-4"]:
             d = per_seed(c, set_)
             if not d:
@@ -157,8 +169,8 @@ def main():
     for r in (16, 64):
         cfg = f"B{r}"
         su = state_used(cfg)
-        rc, rx = comps.get(f"confirm3|{cfg}_vs_A4"), comps.get(f"cross3|{cfg}_vs_A4")
-        v3 = comps.get(f"confirm3|{cfg}_vs_A3")
+        rc, rx = comps.get(f"{PRIM}|{cfg}_vs_A4"), comps.get(f"{CROSS}|{cfg}_vs_A4")
+        v3 = comps.get(f"{PRIM}|{cfg}_vs_A3")
         if not (rc and rx and v3):
             continue
 
@@ -180,6 +192,24 @@ def main():
                   "state_used": su,
                   "verdict": ("STRONG_GO_CONFIRMED" if strong_conf else "STRONG_GO_POINT_LEVEL" if strong_pt else
                               "GO_CONFIRMED" if go_conf else "GO_POINT_LEVEL" if go_pt else "NO_GO")}
+    # R_depth = (L3 − Lr) / (L3 − L4), only interpretable when the L3 − L4 CI lower bound > 0 (§14); Gap3 = Lr − L3
+    depth = {}
+    for set_ in SETS:
+        d4, d3 = per_seed("A4", set_), per_seed("A3", set_)
+        for cfg in ("B16", "B64", "B256", "C64", "D64"):
+            dr = per_seed(cfg, set_)
+            common = sorted(set(d4) & set(d3) & set(dr))
+            if not common:
+                continue
+            a4, nt = seedavg({s: d4[s] for s in common})
+            a3, _ = seedavg({s: d3[s] for s in common})
+            ar, _ = seedavg({s: dr[s] for s in common})
+            rd = r_depth(a4, a3, ar, nt, W[set_])
+            g3 = paired(a3, ar, nt, W[set_])
+            depth[f"{set_}|{cfg}"] = {"R_depth": rd, "R_depth_note": None if rd["interpretable"] else
+                                      "L3 - L4 CI lower bound <= 0: not stably interpretable (§14)",
+                                      "Gap3_Lr_minus_L3": {"dnll": g3["dnll"], "ci": g3["dnll_ci"]}}
+    B["R_depth_Gap3"] = depth
     dec["B"] = B
     # ---------------------------------------------------------------- C: adaptive gating (C64 vs B64)
     C = {}
@@ -190,7 +220,7 @@ def main():
             C[set_] = {"dnll_C_minus_B": c["seedavg"]["dnll"], "ci": c["seedavg"]["dnll_ci"], "rel_ppl": c["seedavg"]["rel_ppl"],
                        "n_C_better": c["n_x_better"], "per_seed": c["per_seed"], "C_better_than_B": ok}
     C["C64_vs_C64const"] = "not in Stage 18 (R3 rule); screening only (exploratory): see analysis/screen.json pairs"
-    C["verdict"] = "PARTIAL_AT_MOST" if C.get("confirm3", {}).get("C_better_than_B") else "NOT_SUPPORTED"
+    C["verdict"] = "PARTIAL_AT_MOST" if C.get(PRIM, {}).get("C_better_than_B") else "NOT_SUPPORTED"
     dec["C"] = C
     # ---------------------------------------------------------------- D: learned subspace (D64 vs B64)
     D = {}
@@ -242,11 +272,11 @@ def main():
     eff = RES3 / "confirm" / "efficiency.json"
     F["benchmark"] = json.loads(eff.read_text()) if eff.exists() else None
     F["verdict_equal_flops"] = any(v["advantage"] for k, v in F["equal_flops_vs_A3FM"].items()
-                                   if k.startswith("confirm3|") and not k.endswith("|A4"))
+                                   if k.startswith(f"{PRIM}|") and not k.endswith("|A4"))
     dec["F"] = F
     # ---------------------------------------------------------------- downstream
     ds = {}
-    dd = RES3 / "confirm" / "downstream"
+    dd = RES3 / DS_STAGE / "downstream"
     cache = ROOT / "cache" / "pilot_v3" / "downstream"
     for cfg in ("A4", "A3", "A3-FM", "A2", "B16", "B64", "B256", "C64", "D64"):
         per = {}
@@ -262,7 +292,7 @@ def main():
             vals = [per[s][task][key] for s in per if task in per[s]]
             items = []
             for s in per:
-                z = cache / f"confirm__{cfg}-s{s}.npz"
+                z = cache / f"{DS_STAGE}__{cfg}-s{s}.npz"
                 if z.exists():
                     a = np.load(z)[task]
                     items.append(a[:, 1] if key == "acc_norm" else a[:, 0])
@@ -281,7 +311,7 @@ def main():
             key_i = 1 if task in ("piqa", "arc_easy", "hellaswag") else 0
             ia, ib = [], []
             for s in SEEDS:
-                za, zb = cache / f"confirm__{a}-s{s}.npz", cache / f"confirm__{b}-s{s}.npz"
+                za, zb = cache / f"{DS_STAGE}__{a}-s{s}.npz", cache / f"{DS_STAGE}__{b}-s{s}.npz"
                 if za.exists() and zb.exists():
                     ia.append(np.load(za)[task][:, key_i])
                     ib.append(np.load(zb)[task][:, key_i])
@@ -290,9 +320,9 @@ def main():
                 Wi = boot_weights(len(dlt))
                 pairs[f"{task}|{b}_minus_{a}"] = {"delta": float(dlt.mean()), "ci": ci((Wi @ dlt) / Wi.sum(1)), "n_seeds": len(ia)}
     ds["_pairs"] = pairs
-    dump({"table": table, "comparisons": comps, "n_docs": nd, "downstream": ds}, AN / "confirm.json")
-    dump(dec, AN / "decisions.json")
-    with open(AN / "confirm_table.csv", "w") as f:
+    dump({"table": table, "comparisons": comps, "n_docs": nd, "downstream": ds}, AN / f"{OUT_PREFIX}confirm.json")
+    dump(dec, AN / f"{OUT_PREFIX}decisions.json")
+    with open(AN / f"{OUT_PREFIX}confirm_table.csv", "w") as f:
         f.write("config,set,n_seeds,seedavg_nll,seedavg_ppl,seed_mean_nll,seed_sd_nll,relppl_vs_A4,relppl_lo,relppl_hi,"
                 "n_better_than_A4,dnll_vs_A3,dnll_vs_A3_lo,dnll_vs_A3_hi,n_better_than_A3\n")
         for c, sets in table.items():
@@ -305,7 +335,7 @@ def main():
                            if v4 else ",,,,")
                         + (f"{v3['seedavg']['dnll']:.5f},{v3['seedavg']['dnll_ci'][0]:.5f},{v3['seedavg']['dnll_ci'][1]:.5f},{v3['n_x_better']}"
                            if v3 else ",,,") + "\n")
-    print(open(AN / "confirm_table.csv").read())
+    print(open(AN / f"{OUT_PREFIX}confirm_table.csv").read())
     print(json.dumps({k: (v.get("verdict") if isinstance(v, dict) and "verdict" in v else
                           {kk: (vv.get("verdict") if isinstance(vv, dict) else vv) for kk, vv in v.items()} if isinstance(v, dict) else v)
                       for k, v in dec.items() if k != "F"}, indent=1, default=str))

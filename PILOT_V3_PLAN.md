@@ -676,3 +676,21 @@ teacher-forced 前向不等同于自回归解码速度。
     - 合计约 14 GPU-h，预留约 6。
     - Stage 18 超出最初建议的 7.0 GPU-h 分配。差额来自 R1 加入的 A2、A3-FM、D64、B16 以及本次的探索性配置，由预留和其他 stage 的结余覆盖，总预算 20 GPU-h 不变。
   - **确认冻结**：Stage 18 与 Stage 17 全部完成后，先写入 `configs/pilot_v3/confirm.json`（包含每个 checkpoint 的 sha256），提交并推送，然后才运行任何 confirm3 或 cross3 评测。
+- **R4（2026-12-20 05:30，Stage 18 与 Stage 17 全部完成，确认冻结之前）**：
+  - **修订时已看到的数据**：Stage 18 全部 29 个运行与 Stage 17（3 个种子）在 **dev3** 上的结果（`results/pilot_v3/RUN_LOG.md`）。**仍未看到 confirm3 或 cross3 上的任何结果。**
+  - **dev3 上已观察到、在确认前如实披露的现象**（selection 集，探索性）：
+    - 三种子平均的排序：B256（3.044）≈ A3-FM（3.046）< C64（3.054）≈ B64（3.054）< D64（3.057）< A4（3.059）< B16（3.067）< A3（3.072）< A2（3.092）。
+    - B64 相对 A4 的优势从 100M token 的 −4.5% 缩小到 1B token 的约 −0.5%；A4 在 1B 时已优于 A3（screening 中相反）。
+    - 等 FLOPs 的 A3-FM 在 dev3 上优于 A4、B64、C64、D64，与 B256 相差约 0.002 nat（B256 略好，未检验）。
+    - P2（learned post-hoc）3.243–3.250，P1 3.362–3.391，远差于联合训练的 B64。
+  - **决策规则不变**（§13–§14，R0）。以下是在看到确认数据之前固定的**解释细节**，与 `scripts/v3_analyze_confirm.py` 一致：
+    1. Decision A：“确认”= 剩余损失降低的 bootstrap CI 下界 ≥ 30%，且 Lp − Lr 的 CI 下界 > 0，且 3/3 种子的逐种子降低 ≥ 30%；“点估计层面”= 点估计降低 ≥ 30% + Lp − Lr 的 CI 下界 > 0 + 3/3 种子。Lr < L4 时降低 > 100%，同时报告 L4 − Lr 绝对值。
+    2. Decision B：“明显优于 A3”= Lr − L3 的 95% CI 上界 < 0 且 3/3 种子 Lr < L3。“动态状态确实被使用”按 §14，取 confirm3 上 Stage 19 的 D_state，要求 3 个种子都满足。
+    3. R_depth 与 Gap3 按 §14 定义计算；L3 − L4 的 CI 下界 ≤ 0 时 R_depth 标注“不可稳定解释”。
+    4. dev3 上的表格与配对比较也会输出（`analysis/confirm.json` 的 `dev3|…` 键），只作为探索性结果，不参与任何判定。
+    5. `v3_analyze_confirm.py --test` 用 dev3 与 screening 的 Stage 19 输出检查代码路径，结果写到 `analysis/test_dev3_*.json`，不用于任何判定。
+  - **确认阶段的执行清单**（写入 `configs/pilot_v3/confirm.json`）：
+    - `v3_confirm_eval.py`：所有冻结模型在 confirm3、cross3 上的最终 checkpoint 评测，先校验 sha256。另对 P1-r64-s0、P2-r64-s0、B64-s0 重算 dev3，检查与训练时评测一致（只作复现检查）。
+    - `v3_interventions.py --set confirm3 --cross cross3 --stage confirm`：B16、B64、B256、C64、D64 × 3 个种子；统计量（均值、donor bank）来自 stat3。Decision E 只用 B64、C64（§14），其余为探索性。
+    - `v3_downstream.py --stage confirm`：A4、A3、A3-FM、A2、B16、B64、B256、C64、D64 × 3 个种子。
+  - **预算**：已用 12.84 GPU-h；确认阶段估计约 1.5 GPU-h；剩余预留约 5.6 GPU-h，不再新增训练。

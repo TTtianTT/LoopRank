@@ -3,7 +3,8 @@ confirm3 / cross3, every checkpoint / frame file with its sha256, the per-run tr
 reference (PILOT_V3_PLAN.md §13–§14, unchanged) and the analyses to run. Must be committed and pushed BEFORE any
 confirm3 / cross3 evaluation.
 
-    scripts/v3_freeze.py
+    scripts/v3_freeze.py            # write the freeze
+    scripts/v3_freeze.py --verify   # re-hash every frozen file
 """
 import hashlib
 import json
@@ -33,7 +34,23 @@ def status(name):
     return json.loads(p.read_text())["status"] if p.exists() else "MISSING"
 
 
+def verify():
+    """Re-hash every frozen file and compare with configs/pilot_v3/confirm.json (run at the start of each confirmation job)."""
+    fz = json.loads((ROOT / "configs" / "pilot_v3" / "confirm.json").read_text())
+    bad, n = [], 0
+    for m in fz["models"]:
+        for key in ("ckpt", "frame"):
+            if m.get(key):
+                n += 1
+                if sha(m[key]) != m[key + "_sha256"]:
+                    bad.append((m["name"], key))
+    print(f"verified {n} files; mismatches: {bad}")
+    return 1 if bad else 0
+
+
 def main():
+    if "--verify" in sys.argv:
+        return verify()
     models, problems = [], []
     for s in SEEDS:
         for a in MAIN + EXPLORATORY:
@@ -86,6 +103,14 @@ def main():
         "downstream_models": [m["name"] for m in models if m["config"] in ("A4", "A3", "A3-FM", "A2", "B64", "C64", "D64", "B16", "B256")],
         "statistics": "paired document bootstrap B=2000 (looprank.stats.boot_weights seed), seed-averaged per-doc NLL; "
                       "per-seed point estimates + 3/3 direction rule",
+        "commands": [
+            "scripts/v3_freeze.py --verify   (start of every confirmation job)",
+            "scripts/v3_confirm_eval.py   (all models, confirm3 + cross3, sha256 checked per model)",
+            "scripts/v3_confirm_eval.py --only P1-r64-s0,P2-r64-s0,B64-s0 --sets dev3   (reproduction check only)",
+            "scripts/v3_interventions.py --ckpts <stage19_models final.pt> --set confirm3 --cross cross3 --stage confirm",
+            "scripts/v3_downstream.py --ckpts <downstream_models final.pt> --stage confirm",
+            "scripts/v3_analyze_confirm.py ; scripts/v3_figures.py",
+        ],
         "models": models,
         "problems": problems,
     }

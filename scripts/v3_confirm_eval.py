@@ -91,7 +91,8 @@ def main():
             summ[f"{n}_nll"] = r["nll"]
             summ[f"{n}_top1"] = r["top1"]
         summ["eval_s"] = time.time() - t0
-        (out / "summary.json").write_text(json.dumps(summ, indent=1))
+        sfx = "" if sorted(sets) == ["confirm3", "cross3"] else "_" + "_".join(sets)   # e.g. the dev3 reproduction check
+        (out / f"summary{sfx}.json").write_text(json.dumps(summ, indent=1))
         print(e["name"], {k: v for k, v in summ.items() if k.endswith(("_nll", "_top1"))}, f"{summ['eval_s']:.0f}s", flush=True)
         del m
         torch.cuda.empty_cache()
