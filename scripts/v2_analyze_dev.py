@@ -177,6 +177,23 @@ def stage9(S):
             if k in rec:
                 d = rec[k]
                 rec[f"specific_vs_{ctl}"] = bool(d["lo"] > 0 and d["diff"] >= 0.2 * rec["I"]["I"])
+        # secondary (A5): v1's update-projection definition of the single-b2 condition; L11 is the same closed loop
+        if S.has(f"ACC|{m}|b2upd"):
+            tu = (f"ACC|{m}|b12", f"ACC|{m}|b1", f"ACC|{m}|b2upd")
+            u = {"I": S.interaction(*tu), "b12upd_minus_b12": S.diff(f"ACC|{m}|b12upd", f"ACC|{m}|b12"),
+                 "I_minus_I_zero": S.interaction_diff(tu, ("ACC|zero|b12", "ACC|zero|b1", "ACC|zero|b2"))}
+            for ctl in ("GM", "NM", "LM", "KM"):
+                ct = (f"ACC|{ctl}({m})|b12", f"ACC|{ctl}({m})|b1", f"ACC|{ctl}({m})|b2upd")
+                if ctl in ("LM", "KM"):
+                    ct = (f"ACC|{ctl}({m})|b12upd", f"ACC|{ctl}({m})|b1", f"ACC|{ctl}({m})|b2upd")
+                if all(S.has(x) for x in ct):
+                    u[f"I_{ctl}"] = S.interaction(*ct)
+                    u[f"I_minus_I_{ctl}"] = S.interaction_diff(tu, ct)
+            for ctl in ("GM", "LM"):
+                k = f"I_minus_I_{ctl}"
+                if k in u:
+                    u[f"specific_vs_{ctl}"] = bool(u[k]["lo"] > 0 and u[k]["diff"] >= 0.2 * u["I"]["I"])
+            rec["upd"] = u
         out["methods"][m] = rec
     return out
 
@@ -197,7 +214,7 @@ def main():
             write_json(OUT / "stage8.json", r8)
             pd.DataFrame(r8["table"]).drop(columns=["per_seed"]).to_csv(OUT / "stage8_b1_table.csv", index=False)
     if "9" in st:
-        S9 = sweep_of("s9", "s9cal")
+        S9 = sweep_of("s9", "s9upd", "s9cal")
         write_json(OUT / "stage9.json", stage9(S9))
     print("done")
 

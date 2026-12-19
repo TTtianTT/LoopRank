@@ -8,7 +8,9 @@ Families (policy names FAMILY|method|position|r<rank>|variant):
   s8b2    Stage 8 at b2 (rank subset) + grid (one η seed)        s8b12   Stage 8 at b1 and b2 (rank subset)
   s8twin  geometric twins of Δ-PCA (d1) and v1 learned r128 at b1 (G2, G3, G4, G5, G5r, G7, G9)
   s9      Stage 9 methods at b1 / b2 / b12 + GM and NM matched controls + BETA calibration lines at b1, b2
-  s9cal   loss- and KL-matched BETA controls (needs --calib <dir of a previous s9 sweep>)
+  s9upd   v1's update-projection definition of the single-b2 condition (x3 = x + P(y3 − x)), its GM / NM controls,
+          and the b1+b2 update-projection identity check (PILOT_V2_PLAN.md §13 A5; secondary analysis)
+  s9cal   loss- and KL-matched BETA controls (needs --calib <dirs of previous s9 / s9upd sweeps, comma-separated>)
   if      trained interfaces (--ifaces names; KL- and NLL-selected checkpoints) at b12 (and b1/b2 with --if-single)
 Noise draws: one generator seed per (batch, condition seed): seed_for('geo', seed, first doc index of the batch).
 """
@@ -111,9 +113,27 @@ def s9_policies(idx, methods, with_controls=True):
     return out
 
 
+def s9upd_policies(idx, methods):
+    """Update-projection variants for methods with a fixed basis (bottleneck transitions with a .U)."""
+    out = []
+    for nm, (r, mk) in methods.items():
+        t2 = mk(2)
+        if nm.startswith("scal") or getattr(t2, "kind", None) != "bottleneck":
+            continue
+        U = t2.U
+        out.append(Policy(f"ACC|{nm}|b2upd", {2: Transition("proj", U=U)}))
+        out.append(Policy(f"ACC|{nm}|b12upd", {k: Transition("proj", U=U) for k in (1, 2)}))
+        for mode in ("GM", "NM"):
+            out.append(Policy(f"ACC|{mode}({nm})|b2upd",
+                              {2: MatchedTransition(mode, inner=Transition("proj", U=U), seed=nseed((mode, nm, 2), idx))}))
+    return out
+
+
 def calib_betas(calib_dir, methods):
-    """Monotone interpolation of the BETA lines (b1, b2) to match each method's single-boundary ΔNLL and KL."""
-    df = pd.read_parquet(Path(calib_dir) / "per_doc.parquet")
+    """Monotone interpolation of the BETA lines (b1, b2) to match each method's single-boundary ΔNLL and KL.
+    calib_dir may list several sweep directories (comma-separated); duplicated (cfg, doc) rows are counted once."""
+    df = pd.concat([pd.read_parquet(Path(d) / "per_doc.parquet") for d in str(calib_dir).split(",") if d])
+    df = df.drop_duplicates(["cfg", "doc"])
     g = df.groupby("cfg").sum(numeric_only=True)
     nll = g["nll"] / g["n_tok"]
     kl = g["kl"] / g["n_tok"]
@@ -131,6 +151,10 @@ def calib_betas(calib_dir, methods):
             tgt_k = kl[f"ACC|{nm}|{p}"]
             out[(nm, p, "LM")] = float(np.interp(tgt_n, dn, bs)) if tgt_n <= dn[-1] else None
             out[(nm, p, "KM")] = float(np.interp(tgt_k, kk, bs)) if tgt_k <= kk[-1] else None
+            if p == "b2" and f"ACC|{nm}|b2upd" in nll.index:     # update-projection single-b2 targets (A5)
+                tn, tk = nll[f"ACC|{nm}|b2upd"] - base, kl[f"ACC|{nm}|b2upd"]
+                out[(nm, "b2upd", "LM")] = float(np.interp(tn, dn, bs)) if tn <= dn[-1] else None
+                out[(nm, "b2upd", "KM")] = float(np.interp(tk, kk, bs)) if tk <= kk[-1] else None
     return out
 
 
@@ -143,7 +167,11 @@ def s9cal_policies(idx, betas, methods):
             b1, b2 = betas.get((nm, "b1", crit)), betas.get((nm, "b2", crit))
             if b1 is None or b2 is None:
                 continue
-            for p, bb in (("b1", {1: b1}), ("b2", {2: b2}), ("b12", {1: b1, 2: b2})):
+            pos = [("b1", {1: b1}), ("b2", {2: b2}), ("b12", {1: b1, 2: b2})]
+            b2u = betas.get((nm, "b2upd", crit))
+            if b2u is not None:
+                pos += [("b2upd", {2: b2u}), ("b12upd", {1: b1, 2: b2u})]
+            for p, bb in pos:
                 out.append(Policy(f"ACC|{crit}({nm})|{p}", {k: MatchedTransition("BETA", beta=v, seed=nseed(("beta", k), idx))
                                                            for k, v in bb.items()}))
     return out
@@ -203,7 +231,7 @@ def main():
         for w in a.if_which.split(","):
             ifaces[(n, w)] = load_interface(CACHE2 / "ifaces" / f"{n}.pt", which=w)[0].eval()
     s9if = {n: load_interface(CACHE2 / "ifaces" / f"{n}.pt", which="best_kl")[0].eval() for n in a.s9_ifaces.split(",") if n}
-    methods = s9_methods(bank, v1l, s9if) if ("s9" in fams or "s9cal" in fams) else {}
+    methods = s9_methods(bank, v1l, s9if) if ({"s9", "s9cal", "s9upd"} & set(fams)) else {}
     betas = calib_betas(a.calib, methods) if "s9cal" in fams else {}
     meta = {"set": a.set, "families": fams, "git": git_commit()}
     if "s7" in fams:
@@ -230,6 +258,8 @@ def main():
             ps += s8_policies(idx, "b1", [], (), [], (), extra_bases=twins)
         if "s9" in fams:
             ps += s9_policies(idx, methods)
+        if "s9upd" in fams:
+            ps += s9upd_policies(idx, methods)
         if "s9cal" in fams:
             ps += s9cal_policies(idx, betas, methods)
         if "if" in fams:
