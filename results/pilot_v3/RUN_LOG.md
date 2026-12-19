@@ -46,6 +46,28 @@ RUNNING because it recorded itself; sacct: COMPLETED in 3 s. The v2 report is le
 | 87637 | Stage 17 screen | **FAILED**: checkpoints contained duplicate `stack_fn._orig_mod.*` keys (compiled alias registered as a submodule) → strict load failed in `v3_posthoc.py` |
 | 87638 / 87639 | CPU tests (61/61) + checkpoint key check | fix: `stack_fn` kept out of `_modules`; old checkpoints load (duplicates identical, filtered) |
 | 87641 | Stage 17 screen (P1, P2 LR check, P2, P1@75M, P5) | P1 3.7776, P2 3.7096 (lr 3e-3, grid edge), P5 3.6067 vs A4 3.5884 / B64 3.5424 (dev3) |
-| 87640 / 87642 | screening analysis (CPU) | `results/pilot_v3/analysis/{screen,selection,lrsweep}.json`, `screen_table.csv` |
+| 87640 / 87645 | screening analysis (CPU) | `results/pilot_v3/analysis/{screen,selection,lrsweep}.json`, `screen_table.csv` |
 
 The Stage 18 queue (`scripts/slurm/v3_s18_queue.sh`, login-node loop) only calls the guarded submitter with `--wait-slot`; no computation runs outside Slurm.
+
+## Stage 18 (1B tokens, 3 seeds) and Stage 17 at 1B
+
+All jobs were submitted by `scripts/slurm/v3_s18_queue.sh` through `submit_v3.sh --wait-slot` (cap 2 GPUs, account-wide).
+Each lane is one single-GPU chain job (`v3_train.py --skip-done --continue-on-error`).
+
+| job | what | wall | result |
+|---|---|---|---|
+| 87643 / 87672 / 87690 | L1-s{0,1,2}: A4, B64, C64, D64 (15,360 steps each) | 1:37 | all COMPLETED, no divergence / plateau |
+| 87644 / 87674 / 87692 | L2-s{0,1,2}: A3-FM (19,417 steps), A3, A2, B16, B256 | 1:49 | all COMPLETED |
+| 87689 / 87704 / 87706 | Stage 17 on A4-s{0,1,2}: P1 (PCA), P2 (learned frame, lr 3e-3 fixed by R3), P1 on the 75 % checkpoint, P5 (B64 from the A4 75 % checkpoint) | 0:10 | all COMPLETED |
+| 87705 | LR robustness: A4 and B64 at lr 6e-4, seed 0 | 0:49 | COMPLETED |
+| 87669 | Stage 19/20 script test on screening checkpoints (dev3) + downstream test + throughput bench | 0:05 | COMPLETED (`results/pilot_v3/screen/interventions`, `confirm/efficiency.json`) |
+| 87677 / 87678 | figures 2, 3, 5 from partial data (CPU) | 0:00 | 87677 failed (ragged arrays from running runs); fixed with a COMPLETED-only filter |
+
+dev3 finals (nats; seed 0 / 1 / 2): A4 3.0564 / 3.0618 / 3.0578; A3 3.0700 / 3.0751 / 3.0697; A3-FM 3.0439 / 3.0473 / 3.0460;
+A2 3.0907 / 3.0928 / 3.0920; B16 3.0647 / 3.0691 / 3.0682; B64 3.0502 / 3.0577 / 3.0538; B256 3.0412 / 3.0453 / 3.0440;
+C64 3.0534 / 3.0537 / 3.0544; D64 3.0536 / 3.0593 / 3.0587; P5-B64 3.0710 / 3.0763 / 3.0727; A4 lr 6e-4 3.0817; B64 lr 6e-4 3.0733.
+Stage 17 (dev3, s0 / s1 / s2): P1 3.3913 / 3.3740 / 3.3620, P2 3.2497 / 3.2451 / 3.2432 (KL to A4 0.195 / 0.185 / 0.186),
+P1 on the 75 % checkpoint 3.5361 / 3.5098 / 3.5125. dev3 was used for selection: these are not confirmatory.
+
+GPU-h after Stage 18: 12.84 / 20 (sacct, all `l3-` jobs incl. failed). Disk: 45 GB / 60 GB under `/export/home4/zailong/looprank_v3`.

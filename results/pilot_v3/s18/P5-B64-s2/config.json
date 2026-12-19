@@ -1,0 +1,36 @@
+{
+ "name": "P5-B64-s2",
+ "stage": "s18",
+ "arch": {
+  "kind": "B",
+  "loops": 4,
+  "r": 64
+ },
+ "lm": {},
+ "seed": 2,
+ "lr": 0.001,
+ "steps": 15360,
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "eval_tokens_m": [],
+ "save_tokens_m": [],
+ "compile": true,
+ "eval_sets": [
+  "dev3"
+ ],
+ "eval_bs": 64,
+ "log_every": 50,
+ "init_from": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A4-s2/tok754.97472M.pt",
+ "init_U": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/U_pca_r64_A4-s2_tok754.97472M.npy",
+ "resume_step": 11520,
+ "profile_steps": 0,
+ "max_steps_this_job": 0,
+ "keep_final_optimizer": false
+}

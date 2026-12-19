@@ -1,0 +1,64 @@
+{
+ "name": "B64lr6e-4-s0",
+ "stage": "s18",
+ "status": "COMPLETED",
+ "steps_done": 15360,
+ "tokens_seen": 1006632960,
+ "unique_tokens": 1006632960,
+ "epochs": 0.5890426349447458,
+ "train_s": 1452.0695643424988,
+ "eval_s": 5.7553863525390625,
+ "ckpt_s": 1.6385791301727295,
+ "wall_s": 1460.313142299652,
+ "first_step_s": 2.1154236793518066,
+ "tokens_per_s_train": 693240.1757596278,
+ "peak_mem_gb": 53.563857078552246,
+ "params": {
+  "embedding": 16384000,
+  "per_layer": 3212288,
+  "shared_stack": 19274240,
+  "non_embedding": 19307008,
+  "interface_U": 32768,
+  "gate": 0,
+  "total": 35691008,
+  "trainable": 35691008,
+  "effective_depth_layers": 24
+ },
+ "flops": {
+  "fwd": 199778304.0,
+  "fwd_backbone": 199516160.0,
+  "fwd_interface": 262144,
+  "fwd_gate": 0,
+  "train": 599335168.0,
+  "qr_per_step": 16777216
+ },
+ "train_flops_total": 6.033105341959373e+17,
+ "meta": {
+  "params": {
+   "embedding": 16384000,
+   "per_layer": 3212288,
+   "shared_stack": 19274240,
+   "non_embedding": 19307008,
+   "interface_U": 32768,
+   "gate": 0,
+   "total": 35691008,
+   "trainable": 35691008,
+   "effective_depth_layers": 24
+  },
+  "flops": {
+   "fwd": 199778304.0,
+   "fwd_backbone": 199516160.0,
+   "fwd_interface": 262144,
+   "fwd_gate": 0,
+   "train": 599335168.0,
+   "qr_per_step": 16777216
+  },
+  "n_train_windows": 3337755,
+  "steps_per_epoch": 26076,
+  "device": "NVIDIA B300 SXM6 AC",
+  "torch": "2.11.0+cu128",
+  "slurm_job": "87705",
+  "start_step": 0,
+  "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082"
+ }
+}

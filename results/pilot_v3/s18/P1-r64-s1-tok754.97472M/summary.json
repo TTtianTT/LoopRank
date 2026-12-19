@@ -1,0 +1,29 @@
+{
+ "mode": "pca",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A4-s1/tok754.97472M.pt",
+ "r": 64,
+ "a4_cfg_name": "A4-s1",
+ "pca": {
+  "energy_frac_top_r": 0.518808688706863,
+  "n_vectors": 3932096,
+  "eig_top10": [
+   121.6766817337787,
+   65.48225203733222,
+   25.636030988934056,
+   15.38354613434724,
+   10.72297939519742,
+   10.283872803081845,
+   8.739561930072364,
+   8.159965759667072,
+   7.56321316499644,
+   6.344143519766583
+  ],
+  "eig_sum": 832.7738118364344
+ },
+ "U_pca_path": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/U_pca_r64_A4-s1_tok754.97472M.npy",
+ "teacher_forwards_tokens": 0,
+ "iface_train_tokens": 0,
+ "dev3_nll": 3.5097892174356944,
+ "dev3_kl": 0.2776683047359254,
+ "wall_s": 14.919582605361938
+}

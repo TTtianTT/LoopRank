@@ -1,0 +1,259 @@
+{
+ "budget_gpu_h": 20.0,
+ "consumed_gpu_h": 12.8397,
+ "remaining_gpu_h": 7.1603,
+ "by_stage_gpu_h": {
+  "S14": 0.0828,
+  "S15": 0.2097,
+  "S16": 0.6703,
+  "S17": 0.6483,
+  "S18": 11.1447,
+  "S19": 0.0839
+ },
+ "n_jobs": 36,
+ "n_gpu_jobs": 21,
+ "n_cpu_jobs": 15,
+ "by_state_gpu_h": {
+  "COMPLETED": 12.7997,
+  "FAILED": 0.04
+ },
+ "failed_or_cancelled": [
+  {
+   "job_id": "87597",
+   "name": "l3-pytest",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "87600",
+   "name": "l3-gpu-audit",
+   "state": "FAILED",
+   "gpu_h": 0.012777777777777779
+  },
+  {
+   "job_id": "87601",
+   "name": "l3-gpu-audit",
+   "state": "FAILED",
+   "gpu_h": 0.024166666666666666
+  },
+  {
+   "job_id": "87637",
+   "name": "l3-s17-screen",
+   "state": "FAILED",
+   "gpu_h": 0.0030555555555555557
+  },
+  {
+   "job_id": "87677",
+   "name": "l3-figs",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  }
+ ],
+ "peak_concurrent_gpus_this_pilot": 2,
+ "peak_concurrent_gpus_account_all_projects_since_start": 2,
+ "max_concurrent_gpus_note": "enforced at submission by scripts/slurm/submit.sh (all projects, running+pending <= 2)",
+ "partitions": [
+  "B300q"
+ ],
+ "disk_bytes": {
+  "cache_pilot_v3": 43441273638,
+  "raw_fineweb_edu": 4305041546,
+  "raw_lambada": 1819752,
+  "raw_blimp": 3895588,
+  "raw_tokenizer": 2343680,
+  "results_pilot_v3": 6212558
+ },
+ "disk_total_gb": 47.76,
+ "disk_cap_gb": 60,
+ "gpu_jobs": [
+  {
+   "job_id": "87600",
+   "name": "l3-gpu-audit",
+   "stage": "S14",
+   "state": "FAILED",
+   "elapsed_s": 46,
+   "gpus": 1,
+   "gpu_h": 0.0128
+  },
+  {
+   "job_id": "87601",
+   "name": "l3-gpu-audit",
+   "stage": "S14",
+   "state": "FAILED",
+   "elapsed_s": 87,
+   "gpus": 1,
+   "gpu_h": 0.0242
+  },
+  {
+   "job_id": "87604",
+   "name": "l3-gpu-audit",
+   "stage": "S14",
+   "state": "COMPLETED",
+   "elapsed_s": 165,
+   "gpus": 1,
+   "gpu_h": 0.0458
+  },
+  {
+   "job_id": "87606",
+   "name": "l3-smoke",
+   "stage": "S15",
+   "state": "COMPLETED",
+   "elapsed_s": 76,
+   "gpus": 1,
+   "gpu_h": 0.0211
+  },
+  {
+   "job_id": "87619",
+   "name": "l3-lrsweep-A4",
+   "stage": "S15",
+   "state": "COMPLETED",
+   "elapsed_s": 337,
+   "gpus": 1,
+   "gpu_h": 0.0936
+  },
+  {
+   "job_id": "87620",
+   "name": "l3-lrsweep-B64",
+   "stage": "S15",
+   "state": "COMPLETED",
+   "elapsed_s": 342,
+   "gpus": 1,
+   "gpu_h": 0.095
+  },
+  {
+   "job_id": "87621",
+   "name": "l3-screen-1",
+   "stage": "S16",
+   "state": "COMPLETED",
+   "elapsed_s": 1165,
+   "gpus": 1,
+   "gpu_h": 0.3236
+  },
+  {
+   "job_id": "87622",
+   "name": "l3-screen-2",
+   "stage": "S16",
+   "state": "COMPLETED",
+   "elapsed_s": 1248,
+   "gpus": 1,
+   "gpu_h": 0.3467
+  },
+  {
+   "job_id": "87637",
+   "name": "l3-s17-screen",
+   "stage": "S17",
+   "state": "FAILED",
+   "elapsed_s": 11,
+   "gpus": 1,
+   "gpu_h": 0.0031
+  },
+  {
+   "job_id": "87641",
+   "name": "l3-s17-screen",
+   "stage": "S17",
+   "state": "COMPLETED",
+   "elapsed_s": 465,
+   "gpus": 1,
+   "gpu_h": 0.1292
+  },
+  {
+   "job_id": "87643",
+   "name": "l3-s18-L1-s0",
+   "stage": "S18",
+   "state": "COMPLETED",
+   "elapsed_s": 5841,
+   "gpus": 1,
+   "gpu_h": 1.6225
+  },
+  {
+   "job_id": "87644",
+   "name": "l3-s18-L2-s0",
+   "stage": "S18",
+   "state": "COMPLETED",
+   "elapsed_s": 6562,
+   "gpus": 1,
+   "gpu_h": 1.8228
+  },
+  {
+   "job_id": "87669",
+   "name": "l3-s19-screen",
+   "stage": "S19",
+   "state": "COMPLETED",
+   "elapsed_s": 302,
+   "gpus": 1,
+   "gpu_h": 0.0839
+  },
+  {
+   "job_id": "87672",
+   "name": "l3-s18-L1-s1",
+   "stage": "S18",
+   "state": "COMPLETED",
+   "elapsed_s": 5855,
+   "gpus": 1,
+   "gpu_h": 1.6264
+  },
+  {
+   "job_id": "87674",
+   "name": "l3-s18-L2-s1",
+   "stage": "S18",
+   "state": "COMPLETED",
+   "elapsed_s": 6549,
+   "gpus": 1,
+   "gpu_h": 1.8192
+  },
+  {
+   "job_id": "87689",
+   "name": "l3-s17-s18-s0",
+   "stage": "S17",
+   "state": "COMPLETED",
+   "elapsed_s": 617,
+   "gpus": 1,
+   "gpu_h": 0.1714
+  },
+  {
+   "job_id": "87690",
+   "name": "l3-s18-L1-s2",
+   "stage": "S18",
+   "state": "COMPLETED",
+   "elapsed_s": 5844,
+   "gpus": 1,
+   "gpu_h": 1.6233
+  },
+  {
+   "job_id": "87692",
+   "name": "l3-s18-L2-s2",
+   "stage": "S18",
+   "state": "COMPLETED",
+   "elapsed_s": 6550,
+   "gpus": 1,
+   "gpu_h": 1.8194
+  },
+  {
+   "job_id": "87704",
+   "name": "l3-s17-s18-s1",
+   "stage": "S17",
+   "state": "COMPLETED",
+   "elapsed_s": 620,
+   "gpus": 1,
+   "gpu_h": 0.1722
+  },
+  {
+   "job_id": "87705",
+   "name": "l3-s18-lr",
+   "stage": "S18",
+   "state": "COMPLETED",
+   "elapsed_s": 2920,
+   "gpus": 1,
+   "gpu_h": 0.8111
+  },
+  {
+   "job_id": "87706",
+   "name": "l3-s17-s18-s2",
+   "stage": "S17",
+   "state": "COMPLETED",
+   "elapsed_s": 621,
+   "gpus": 1,
+   "gpu_h": 0.1725
+  }
+ ]
+}
