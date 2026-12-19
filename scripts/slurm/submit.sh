@@ -25,7 +25,7 @@ GPU_CAP=2
 LOCK=/tmp/looprank-submit-$USER.lock
 PILOT=v1; PART=""
 
-CPU=0; WAIT=0; DEP=""; NAME=""; TIME=""; MEM=""; STATUS=0; EXCL=""; NODES=""
+CPU=0; WAIT=0; DEP=""; NAME=""; TIME=""; MEM=""; STATUS=0; EXCL=""; NODES=""; CPUS=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --pilot) PILOT="$2"; shift 2 ;;
@@ -37,6 +37,7 @@ while [[ $# -gt 0 ]]; do
     --name) NAME="$2"; shift 2 ;;
     --time) TIME="$2"; shift 2 ;;
     --mem) MEM="$2"; shift 2 ;;
+    --cpus) CPUS="$2"; shift 2 ;;
     --exclude) EXCL="$2"; shift 2 ;;
     --nodelist) NODES="$2"; shift 2 ;;
     --) shift; break ;;
@@ -113,6 +114,7 @@ TEMPLATE=scripts/slurm/gpu_job.sbatch; (( CPU == 1 )) && TEMPLATE=scripts/slurm/
 ARGS=(--parsable --job-name="${PREFIX}${NAME}" --time="$TIME" --partition="$PART")
 [[ -n "$DEP" ]] && ARGS+=(--dependency="afterok:${DEP}")
 [[ -n "$MEM" ]] && ARGS+=(--mem="$MEM")
+[[ -n "$CPUS" ]] && ARGS+=(--cpus-per-task="$CPUS")
 [[ -n "$EXCL" ]] && ARGS+=(--exclude="$EXCL")
 [[ -n "$NODES" ]] && ARGS+=(--nodelist="$NODES")
 mkdir -p logs "$(dirname "$LEDGER")"

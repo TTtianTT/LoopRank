@@ -1,0 +1,6 @@
+JOB 87599 l3-pytest on node03 start 2026-12-19T22:02:22+08:00 (CPU only)
+GIT ce1feb282d5b91acaea440e66c7fdd699da6150f dirty=2
+CMD: scripts/v3_pytest.py
+............................................................             [100%]
+60 passed in 20.39s
+END 2026-12-19T22:02:46+08:00

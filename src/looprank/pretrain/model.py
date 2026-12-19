@@ -81,9 +81,14 @@ class RMSNorm(nn.Module):
         self.weight = nn.Parameter(torch.ones(d))
 
     def forward(self, x):
-        xf = x.float()
+        xf = _hi(x)
         y = xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + self.eps)
-        return (y * self.weight.float()).to(x.dtype)
+        return (y * self.weight.to(xf.dtype)).to(x.dtype)
+
+
+def _hi(x):
+    """float32 for half/bf16 tensors, unchanged for float32/float64 (fp64 unit tests stay fp64)."""
+    return x.float() if x.dtype in (torch.float16, torch.bfloat16) else x
 
 
 def rope_cache(cfg: LMConfig, device, dtype=torch.float32):
@@ -144,7 +149,7 @@ class Stack(nn.Module):
 # ------------------------------------------------------------------------------------------------ orthonormal frames
 def orth(W: torch.Tensor) -> torch.Tensor:
     """Sign-fixed thin QR (diag(R) ≥ 0): a smooth map onto column-orthonormal frames, float32."""
-    Q, R = torch.linalg.qr(W.float())
+    Q, R = torch.linalg.qr(_hi(W) if W.dtype == torch.float64 else W.float())
     s = torch.sign(torch.diagonal(R))
     s = torch.where(s == 0, torch.ones_like(s), s)
     return Q * s
@@ -229,12 +234,12 @@ class LoopLM(nn.Module):
     def _gate(self, z, u):
         a = self.arch
         if a.gate == "token":
-            g = torch.sigmoid(torch.cat([z, u], -1) @ self.Wg.float().t() + self.cg.float())
+            g = torch.sigmoid(torch.cat([z, u], -1) @ self.Wg.to(u.dtype).t() + self.cg.to(u.dtype))
             return (1 - g) * z + g * u, g
         if a.gate == "const":
-            g = torch.sigmoid(self.cg.float()).expand_as(u)
+            g = torch.sigmoid(self.cg.to(u.dtype)).expand_as(u)
             return (1 - g) * z + g * u, g
-        s = 2 * torch.sigmoid(u @ self.Ag.float().t() + self.cg.float())
+        s = 2 * torch.sigmoid(u @ self.Ag.to(u.dtype).t() + self.cg.to(u.dtype))
         return s * u, s
 
     def hidden(self, ids, z_hook=None, trace=False):
@@ -274,7 +279,8 @@ class LoopLM(nn.Module):
                 x = b                                   # static-only (== 2-loop model)
                 continue
             with torch.autocast("cuda", enabled=False):
-                bf, yf = b.float(), y.float()
+                bf, yf = _hi(b), _hi(y)
+                U = U.to(bf.dtype)
                 u = (yf @ U) if a.kind == "D1" else ((yf - bf) @ U)
                 info = {"u": u}
                 if a.kind == "C":
@@ -304,7 +310,7 @@ class LoopLM(nn.Module):
         lg = self.logits(h)
         if labels is None:
             return lg, tr
-        loss = Fn.cross_entropy(lg.float().view(-1, lg.shape[-1]), labels.view(-1), ignore_index=-100, reduction=reduction)
+        loss = Fn.cross_entropy(_hi(lg).view(-1, lg.shape[-1]), labels.view(-1), ignore_index=-100, reduction=reduction)
         return loss, lg, tr
 
     def describe(self):
