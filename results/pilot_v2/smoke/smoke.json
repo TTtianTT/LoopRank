@@ -1,0 +1,79 @@
+{
+ "fingerprint": "6845136ef2f584ea77722d5e6b1b89ed1ae5b9999d32650e79362bd5ef224540",
+ "fingerprint_matches_v1_prefix": true,
+ "gpu": "NVIDIA B200",
+ "forward": {
+  "8": {
+   "full4_s": 0.1047228177388509,
+   "tok_per_s": 39112.77492756417,
+   "loop_s": 0.026180704434712727
+  },
+  "16": {
+   "full4_s": 0.20194244384765625,
+   "tok_per_s": 40566.013978616495,
+   "loop_s": 0.05048561096191406
+  },
+  "32": {
+   "full4_s": 0.4141096274058024,
+   "tok_per_s": 39564.40255358919,
+   "loop_s": 0.1035274068514506
+  }
+ },
+ "equivalence": {
+  "M1iface_vs_v1_transition_logit_maxabs": 1.375,
+  "M1iface_vs_v1_transition_rel_l2": 0.009175528772175312,
+  "M1_pca_init_vs_M1_maxabs": 0.0,
+  "M2g_pca_init_vs_M1_maxabs": 0.0,
+  "M2d_pca_init_vs_M1_maxabs": 0.0,
+  "M3a_pca_init_vs_M1_maxabs": 0.0,
+  "M3_pca_init_vs_M1_maxabs": 0.0,
+  "zero_b1_vs_full3_maxabs": 0.0,
+  "zero_b2_vs_full3_maxabs": 0.0,
+  "grouped4_vs_single_logp_maxabs": 0.0,
+  "grouped4_rows_identical_across_runs": 0.0,
+  "grouped_vs_single_KL": [
+   0.07984799146652222,
+   0.07984799146652222
+  ]
+ },
+ "train_bench_12steps_incl_2_tiny_evals": {
+  "K1_G1": {
+   "s_per_step": 0.33014462391535443,
+   "peak_mem_gb": 46.038060665130615,
+   "s_per_run_step": 0.33014462391535443
+  },
+  "K2_G2": {
+   "s_per_step": 0.4097864627838135,
+   "peak_mem_gb": 63.72995901107788,
+   "s_per_run_step": 0.20489323139190674
+  },
+  "K4_G4": {
+   "s_per_step": 0.7022091746330261,
+   "peak_mem_gb": 99.10655498504639,
+   "s_per_run_step": 0.17555229365825653
+  },
+  "K4_G2": {
+   "s_per_step": 0.6920119921366373,
+   "peak_mem_gb": 63.738749504089355,
+   "s_per_run_step": 0.17300299803415933
+  },
+  "K6_G6": {
+   "s_per_step": 0.9822631080945333,
+   "peak_mem_gb": 134.5034146308899,
+   "s_per_run_step": 0.16371051801575556
+  },
+  "K6_G3": {
+   "s_per_step": 0.9970084627469381,
+   "peak_mem_gb": 81.43046617507935,
+   "s_per_run_step": 0.1661680771244897
+  }
+ },
+ "es2_eval_4runs_s": 2.721008062362671,
+ "v1_learned_r128_big_wt_dev_dnll_B200": 0.04746813789661308,
+ "m1iface_wt_dev_dnll_B200": 0.04748980278915926,
+ "v1_learned_r128_big_wt_dev_dnll_B300_v1": 0.047468137896613,
+ "full_wt_dev_nll_B200": 1.9982633407801798,
+ "full_wt_dev_nll_B300_v1": 1.9983,
+ "frozen_backbone_ok": true,
+ "elapsed_s": 100.7987859249115
+}
