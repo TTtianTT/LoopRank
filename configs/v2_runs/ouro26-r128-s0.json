@@ -1,0 +1,38 @@
+{
+ "job": "ouro26-r128-s0",
+ "model": "ByteDance/Ouro-2.6B",
+ "calib": "ouro26_wt_calib",
+ "streams": [
+  {
+   "key": "B",
+   "dataset": "train2",
+   "seed": 0,
+   "bs": 8
+  }
+ ],
+ "runs": [
+  {
+   "name": "ouro26-M1-r128-T2-s0",
+   "family": "M1",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003
+  },
+  {
+   "name": "ouro26-M3-r128-T2-s0",
+   "family": "M3",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.001,
+   "lr_core": 0.003
+  }
+ ],
+ "es_set": "es2",
+ "eval_every": 50,
+ "patience": 8,
+ "group": 2
+}

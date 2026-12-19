@@ -63,10 +63,11 @@ def main():
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text())
     t0 = time.time()
-    model = load_model("ByteDance/Ouro-1.4B")
+    model_id = cfg.get("model", "ByteDance/Ouro-1.4B")      # Ouro-2.6B: P1 replication (same tokenizer, v1 Stage 6)
+    model = load_model(model_id)
     fp0 = param_fingerprint(model)
     lm = OuroLoop(model)
-    U_pca = BasisBank("wt_calib").top("cpool23", 512)
+    U_pca = BasisBank(cfg.get("calib", "wt_calib")).top("cpool23", 512)   # v1 moments of that model
     streams = {}
     for s in cfg["streams"]:
         assert s["dataset"] not in FORBIDDEN, s
@@ -95,6 +96,8 @@ def main():
         rec = recs[r.name]
         rec["frozen_backbone_ok"] = fp0 == fp1
         rec["job"] = cfg["job"]
+        rec["model"] = model_id
+        rec["backbone_fingerprint"] = fp0
         path = CACHE2 / "ifaces" / f"{r.name}.pt"
         torch.save({"spec": r.iface.spec.__dict__, "best_kl": bests[r.name]["kl"]["state"],
                     "best_nll": bests[r.name]["nll"]["state"],
