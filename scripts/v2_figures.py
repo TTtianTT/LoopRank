@@ -265,8 +265,11 @@ def fig6():
     lm = None
     if src == "confirm2" and (CONF / "lm_confirm2.csv").exists():
         lm = pd.read_csv(CONF / "lm_confirm2.csv").set_index("policy")
-    elif (AN / "../analysis/stage10.json").exists():
-        lm = None
+    elif jload(AN / "stage10.json"):          # dev2: references from the Stage 10 analysis
+        st = jload(AN / "stage10.json")
+        ref = {k.replace("BN|pca|b12|r", "PCA|r").replace("IF|v1_r", "V1|r").split("_cpca")[0]: v for k, v in st["refs"].items()}
+        ref["BASE|full3"] = st["base"]["full3"]
+        lm = pd.DataFrame(ref).T
     series = []
     if lm is not None:
         series += [("PCA (frozen)", S[0], [(r, lm.loc[f"PCA|r{r}"]) for r in (32, 64, 128) if f"PCA|r{r}" in lm.index]),
