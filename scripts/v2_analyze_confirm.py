@@ -214,6 +214,14 @@ def main():
             if m3a in arms:
                 c["M3a"] = compare(S, cfg, m1, m3a)
             dec["C"][f"r{r}"] = c
+        # main pair at the T* budget (plan §8: M1 vs the dev2-best untied interface re-trained at T*)
+        tstar = sel["T_star_r128_any"]
+        bud = tstar.split("-")[2]
+        m3t = f"M3-r128-{bud}"
+        if bud != "T2" and m3t in arms:
+            rec = compare(S, cfg, tstar, m3t)
+            rec["grade"] = grade_reduction(rec)
+            dec["B"]["r128_Tstar"] = rec
         if "M1-r128-T2" in arms and "M3-r64-T2" in arms:
             dec["B"]["param_matched_M1r128_vs_M3r64"] = compare(S, cfg, "M1-r128-T2", "M3-r64-T2")
         # near-duplicate sensitivity (A6)
@@ -256,6 +264,26 @@ def main():
             rec["worse_than_full3"] = bool(row.dnll_vs3_lo > 0)
             F[arm] = rec
         dec["F"] = F
+    # P1: Ouro-2.6B replication of M1 vs M3 (r128, T2, 1 seed; downgraded)
+    if cfg.get("ouro26"):
+        o = {}
+        oc = cfg["ouro26"]
+        for name in oc["lm_sets"]:
+            d = CONF / f"ouro26_lm_{name}"
+            if not (d / "per_doc.parquet").exists():
+                continue
+            df, dg = load_sweep(d)
+            So = Sweep([df], [dg])
+            rows = [{"policy": c, **lm_row(So, c)} for c in So.piv["nll"].columns if c != FULL]
+            pd.DataFrame(rows).to_csv(OUT / f"ouro26_lm_{name}.csv", index=False)
+            m1 = [k for k in oc["ifaces"] if "-M1-" in k]
+            m3 = [k for k in oc["ifaces"] if "-M3-" in k]
+            rec = {"rows": {r["policy"]: {k: r[k] for k in ("dnll", "rel_ppl", "R", "R_lo", "R_hi", "dnll_vs3")} for r in rows}}
+            if m1 and m3:
+                rr = reduction(So, [f"IF|{m1[0]}"], [f"IF|{m3[0]}"])
+                rec["M3_vs_M1"] = {**rr, "grade": "single seed, single model: descriptive only"}
+            o[name] = rec
+        dec["ouro26"] = o
     # D recheck on confirm2 and E (dev2) are copied from their analyses
     d9 = CONF / "analysis_s9.json"
     if d9.exists():
