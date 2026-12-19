@@ -377,14 +377,24 @@ def fig8():
     l2 = pd.read_csv(CONF / "lm_confirm2.csv").set_index("policy")
     lx = pd.read_csv(CONF / "lm_cross2.csv").set_index("policy")
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.8))
-    pts = [(p, l2.loc[p, "R"], lx.loc[p, "R"], INK2) for p in ("BASE|full3", "PCA|r128", "V1|r128") if p in l2.index and p in lx.index]
+    pts = [(p, l2.loc[p, "R"], lx.loc[p, "R"], INK2) for p in ("BASE|full3", "V1|r128") if p in l2.index and p in lx.index]
     pts += [(a, a2.loc[a, "R"], x2.loc[a, "R"], FAM.get(a.split("-")[0], INK2)) for a in a2.index if a in x2.index]
+    label = {"BASE|full3": "full 3 loops", "V1|r128": "v1 learned r128", "M1-r128-T0-v1lr": "M1 r128 T0 (v1 recipe)",
+             "M1-r128-T3-v1lr": "M1 r128 T* (4000 steps)", "M3-r128-T3": "M3 r128 4000 steps", "M1-r32-T2": "M1 r32",
+             "M1-r64-T2": "M1 r64"}
+    off = {"BASE|full3": (-10, 6), "V1|r128": (6, -10), "M1-r128-T0-v1lr": (6, -12), "M1-r128-T3-v1lr": (6, -10),
+           "M3-r128-T3": (-30, 8), "M1-r32-T2": (6, -4), "M1-r64-T2": (-40, 6)}
     for lab, rx, ry, c in pts:
-        ax.plot(rx, ry, "o", color=c, ms=4.5)
-        if lab in ("BASE|full3", "PCA|r128", "V1|r128") or "r128-T2" in lab:
-            ax.annotate(lab.replace("BASE|", ""), (rx, ry), xytext=(3, 3), textcoords="offset points", fontsize=6.5)
-    lim = [min(p[1] for p in pts + [("", 0, 0, "")]) - 0.05, 1.0]
+        ax.plot(rx, ry, "o", color=c, ms=4.5, mec="white", mew=0.6)
+        if lab in label:
+            ax.annotate(label[lab], (rx, ry), xytext=off[lab], textcoords="offset points", fontsize=6.5, color=INK)
+    lim = [0.74, 0.95]
     ax.plot(lim, lim, ":", color=INK2, lw=0.8)
+    ax.set_xlim(*lim)
+    ax.set_ylim(*lim)
+    if "PCA|r128" in l2.index:
+        ax.text(0.745, 0.94, f"off scale: PCA r128 ({l2.loc['PCA|r128', 'R']:.2f}, {lx.loc['PCA|r128', 'R']:.2f})",
+                fontsize=6.5, color=INK2, va="top")
     ax.set_xlabel("R on confirm2 (WikiText, held out)")
     ax.set_ylabel("R on cross2 (C4)")
     ax.set_title("a  cross-corpus replication of retention", loc="left", fontsize=9)
