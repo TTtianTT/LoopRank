@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--archs", default=None)
     ap.add_argument("--stage", default=None)
     ap.add_argument("--save-tokens", default="")
+    ap.add_argument("--suffix", default="")
+    ap.add_argument("--no-p5-save", action="store_true")
     a = ap.parse_args()
     out = []
     if a.what == "smoke":
@@ -80,8 +82,8 @@ def main():
             arch_key, steps, evn = n, 15360, ev
             if n == "A3-FM":
                 arch_key, steps, evn = "A3", 19417, ev + [1000]
-            save = [11520 * 65536 / 1e6] if n == "A4" else []      # 75 % stable checkpoint for P5
-            out.append(write("s18", f"{n}-s{a.seed}", base(arch=ARCH[arch_key], lr=a.lr, steps=steps, seed=a.seed,
+            save = [11520 * 65536 / 1e6] if n == "A4" and not a.no_p5_save else []      # 75 % stable checkpoint for P5
+            out.append(write("s18", f"{n}{a.suffix}-s{a.seed}", base(arch=ARCH[arch_key], lr=a.lr, steps=steps, seed=a.seed,
                                                             compile=True, eval_tokens_m=evn, save_tokens_m=save,
                                                             log_every=50)))
     else:

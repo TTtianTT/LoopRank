@@ -35,4 +35,4 @@ RUNNING because it recorded itself; sacct: COMPLETED in 3 s. The v2 report is le
 | 87601 | GPU audit | B0-vs-A2 gradient not bitwise equal on GPU (flash backward nondeterministic) + label `.view` bug in overfit → check changed to "within rerun noise", `.reshape` |
 | 87604 | GPU audit | **all checks pass** (resume check ran against the debug-prep train3/dev3, which existed at the time; it is a code check) |
 | 87606 | smoke A4/B64/C64 × eager/compile, 40 steps | compile 2.33–2.36× faster, equivalent (rel 0.007): **compile for all**. A4 715k tok/s (428 TFLOPs), 53 GB peak |
-| 87607 | smoke analysis (CPU) | `results/pilot_v3/smoke/smoke_analysis.json` |
+| 87610 | smoke analysis (CPU) | `results/pilot_v3/smoke/smoke_analysis.json` |
