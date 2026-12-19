@@ -1,0 +1,16 @@
+{
+ "name": "B64-s0",
+ "entry": {
+  "name": "B64-s0",
+  "config": "B64",
+  "seed": 0,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B64-s0/final.pt",
+  "ckpt_sha256": "bd2a88194df35fa5e7f2cd36685a1ade21be1c681faa20a0b168c6602a553bf4",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "dev3_nll": 3.0502233773260405,
+ "dev3_top1": 0.42359368183985474,
+ "eval_s": 8.8620445728302
+}

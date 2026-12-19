@@ -1,0 +1,18 @@
+{
+ "name": "B16-s0",
+ "entry": {
+  "name": "B16-s0",
+  "config": "B16",
+  "seed": 0,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B16-s0/final.pt",
+  "ckpt_sha256": "e48d20b09ba5c3c4e9de13c58f9b08fea65a44350861ac231c7d7ba07a03e32a",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.0536897244211993,
+ "confirm3_top1": 0.42125320072906997,
+ "cross3_nll": 3.4891135460894107,
+ "cross3_top1": 0.3715501993584555,
+ "eval_s": 3.2931981086730957
+}

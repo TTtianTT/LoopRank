@@ -1,0 +1,18 @@
+{
+ "name": "A3-FM-s2",
+ "entry": {
+  "name": "A3-FM-s2",
+  "config": "A3-FM",
+  "seed": 2,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A3-FM-s2/final.pt",
+  "ckpt_sha256": "9a83405f6b4e8d1970d622b0135dfbd8b4d42928615fbc049676bd8754d9ae13",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.035988815942205,
+ "confirm3_top1": 0.42289807871468277,
+ "cross3_nll": 3.476328751893887,
+ "cross3_top1": 0.37275234583445754,
+ "eval_s": 2.476203441619873
+}

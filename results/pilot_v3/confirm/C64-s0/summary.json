@@ -1,0 +1,18 @@
+{
+ "name": "C64-s0",
+ "entry": {
+  "name": "C64-s0",
+  "config": "C64",
+  "seed": 0,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/C64-s0/final.pt",
+  "ckpt_sha256": "157e1ed3666c75bbf955a5558c54ef4de6814afd1c93e7249f01e3a4b7f0b03b",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.0412746817483596,
+ "confirm3_top1": 0.42286776075118665,
+ "cross3_nll": 3.477085632663257,
+ "cross3_top1": 0.37304713653306154,
+ "eval_s": 2.942169427871704
+}

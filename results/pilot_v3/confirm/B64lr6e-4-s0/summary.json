@@ -1,0 +1,18 @@
+{
+ "name": "B64lr6e-4-s0",
+ "entry": {
+  "name": "B64lr6e-4-s0",
+  "config": "B64lr6e-4",
+  "seed": 0,
+  "role": "exploratory_lr",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B64lr6e-4-s0/final.pt",
+  "ckpt_sha256": "9c771b2dd20d6b8fe444c41b2ed03cd1256b2de602dd3e421247f16fecc35f95",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.0620584685097505,
+ "confirm3_top1": 0.42023420883732665,
+ "cross3_nll": 3.498058579047647,
+ "cross3_top1": 0.3709865995143448,
+ "eval_s": 2.871952772140503
+}

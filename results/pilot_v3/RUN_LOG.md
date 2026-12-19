@@ -71,3 +71,18 @@ Stage 17 (dev3, s0 / s1 / s2): P1 3.3913 / 3.3740 / 3.3620, P2 3.2497 / 3.2451 /
 P1 on the 75 % checkpoint 3.5361 / 3.5098 / 3.5125. dev3 was used for selection: these are not confirmatory.
 
 GPU-h after Stage 18: 12.84 / 20 (sacct, all `l3-` jobs incl. failed). Disk: 45 GB / 60 GB under `/export/home4/zailong/looprank_v3`.
+
+## Confirmation freeze and Stage 19–20 (confirm3 / cross3)
+
+| job | what | result |
+|---|---|---|
+| 87709 | budget (CPU) | 12.84 GPU-h after Stage 18 |
+| — | R4 appended to the plan (no rule changes; interpretation details fixed), analysis adds R_depth / Gap3 / dev3 table / `--test`; commit `84d2417` pushed | |
+| 87710 | `v3_freeze.py` + `v3_analyze_confirm.py --test` (CPU) | 38 models frozen, no problems. Code-path test on dev3 found two reporting bugs (F counted exploratory B256; E label for < 3 seeds), fixed before any confirmation data |
+| — | **freeze commit `06269ac` pushed** (`configs/pilot_v3/confirm.json`) before any confirm3 / cross3 evaluation | |
+| 87711 | `freeze --verify` (44 files, no mismatch) + `v3_confirm_eval.py` (38 models × confirm3 + cross3) + dev3 reproduction check (B64-s0 3.0502, P1 3.3913, P2 3.2497: identical to training-time values) + downstream (27 models) | COMPLETED, 17 min |
+| 87712 | `freeze --verify` + Stage 19 interventions, B16/B64/B256/C64/D64 × 3 seeds on confirm3 (stats from stat3), structure on confirm3 + cross3 | COMPLETED, 19 min |
+| 87717 | `v3_analyze_confirm.py` + figures 2–10 + budget (CPU) | COMPLETED |
+| 87718 | figures re-rendered after layout fixes (label collisions, clipped titles, log-axis minor ticks) | COMPLETED |
+
+Final GPU-h: 13.44 / 20 (all `l3-` jobs, sacct, failed included). Peak account-wide concurrent GPUs: 2. Disk 47.8 / 60 GB.

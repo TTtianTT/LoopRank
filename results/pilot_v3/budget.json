@@ -1,20 +1,21 @@
 {
  "budget_gpu_h": 20.0,
- "consumed_gpu_h": 12.8397,
- "remaining_gpu_h": 7.1603,
+ "consumed_gpu_h": 13.4425,
+ "remaining_gpu_h": 6.5575,
  "by_stage_gpu_h": {
   "S14": 0.0828,
   "S15": 0.2097,
   "S16": 0.6703,
   "S17": 0.6483,
   "S18": 11.1447,
-  "S19": 0.0839
+  "S19": 0.4003,
+  "other": 0.2864
  },
- "n_jobs": 36,
- "n_gpu_jobs": 21,
- "n_cpu_jobs": 15,
+ "n_jobs": 42,
+ "n_gpu_jobs": 23,
+ "n_cpu_jobs": 19,
  "by_state_gpu_h": {
-  "COMPLETED": 12.7997,
+  "COMPLETED": 13.4025,
   "FAILED": 0.04
  },
  "failed_or_cancelled": [
@@ -56,14 +57,14 @@
   "B300q"
  ],
  "disk_bytes": {
-  "cache_pilot_v3": 43441273638,
+  "cache_pilot_v3": 43469242986,
   "raw_fineweb_edu": 4305041546,
   "raw_lambada": 1819752,
   "raw_blimp": 3895588,
   "raw_tokenizer": 2343680,
-  "results_pilot_v3": 6212558
+  "results_pilot_v3": 10418660
  },
- "disk_total_gb": 47.76,
+ "disk_total_gb": 47.79,
  "disk_cap_gb": 60,
  "gpu_jobs": [
   {
@@ -254,6 +255,24 @@
    "elapsed_s": 621,
    "gpus": 1,
    "gpu_h": 0.1725
+  },
+  {
+   "job_id": "87711",
+   "name": "l3-confirm-eval",
+   "stage": "other",
+   "state": "COMPLETED",
+   "elapsed_s": 1031,
+   "gpus": 1,
+   "gpu_h": 0.2864
+  },
+  {
+   "job_id": "87712",
+   "name": "l3-s19-confirm",
+   "stage": "S19",
+   "state": "COMPLETED",
+   "elapsed_s": 1139,
+   "gpus": 1,
+   "gpu_h": 0.3164
   }
  ]
 }

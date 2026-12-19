@@ -1,0 +1,20 @@
+{
+ "name": "P2-r64-s2",
+ "entry": {
+  "name": "P2-r64-s2",
+  "config": "P2",
+  "seed": 2,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A4-s2/final.pt",
+  "ckpt_sha256": "0c9225f5b3f13e9214276b6042fbefe91c8ddb2172b6e5b1e70df1cbf01217a9",
+  "frame": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/P2-r64-s2_U.pt",
+  "frame_sha256": "e107e9de0a951986bea2987a79b8ace13ea0aabd1a5cc290549ebf3e31089285",
+  "r": 64
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.2313765078282057,
+ "confirm3_top1": 0.39679893691859525,
+ "cross3_nll": 3.6674965139722913,
+ "cross3_top1": 0.34885431343745943,
+ "eval_s": 2.891620397567749
+}

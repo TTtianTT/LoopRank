@@ -1,0 +1,20 @@
+{
+ "name": "P1-r64-s1",
+ "entry": {
+  "name": "P1-r64-s1",
+  "config": "P1",
+  "seed": 1,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A4-s1/final.pt",
+  "ckpt_sha256": "61fce30c59388959288ac3779a8ad4990d8b270e7254f7e10cc352a182ab440d",
+  "frame": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/U_pca_r64_A4-s1_final.npy",
+  "frame_sha256": "d7a20adcbe204d8d0fc82791b0a9feb9ba42d29c6a2a3f50b6ce16a45e79a062",
+  "r": 64
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.3610791392295973,
+ "confirm3_top1": 0.3779380804412651,
+ "cross3_nll": 3.790486434665548,
+ "cross3_top1": 0.33246994633809995,
+ "eval_s": 2.896777629852295
+}

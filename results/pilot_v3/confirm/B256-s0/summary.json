@@ -1,0 +1,18 @@
+{
+ "name": "B256-s0",
+ "entry": {
+  "name": "B256-s0",
+  "config": "B256",
+  "seed": 0,
+  "role": "exploratory",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B256-s0/final.pt",
+  "ckpt_sha256": "3a7e18712894066098d7f4b9b89c2caa95e0fc434776ca6113ef5be8af93e641",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.027946740528583,
+ "confirm3_top1": 0.4243898252914507,
+ "cross3_nll": 3.4665651222042064,
+ "cross3_top1": 0.37412537098659954,
+ "eval_s": 3.3543667793273926
+}

@@ -1,0 +1,18 @@
+{
+ "name": "P5-B64-s1",
+ "entry": {
+  "name": "P5-B64-s1",
+  "config": "P5",
+  "seed": 1,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/P5-B64-s1/final.pt",
+  "ckpt_sha256": "3880d424a11599b5dd4255f4d9b143a9d7204217e155557f7fc7c6c098a88454",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.0647023844542183,
+ "confirm3_top1": 0.41955745022843816,
+ "cross3_nll": 3.5003205432959126,
+ "cross3_top1": 0.3697184998650958,
+ "eval_s": 2.8913538455963135
+}

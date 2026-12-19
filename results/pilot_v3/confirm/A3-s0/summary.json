@@ -1,0 +1,18 @@
+{
+ "name": "A3-s0",
+ "entry": {
+  "name": "A3-s0",
+  "config": "A3",
+  "seed": 0,
+  "role": "main",
+  "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A3-s0/final.pt",
+  "ckpt_sha256": "390cb3468d3d4317378536faed8b473d60220aaa907fb0e87b9a413c3d8bb412",
+  "train_status": "COMPLETED"
+ },
+ "hash_verified": true,
+ "confirm3_nll": 3.058183186877924,
+ "confirm3_top1": 0.42032413500023896,
+ "cross3_nll": 3.4953397761928326,
+ "cross3_top1": 0.37044198618980523,
+ "eval_s": 2.4627928733825684
+}

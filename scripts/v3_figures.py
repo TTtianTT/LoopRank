@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -32,6 +33,16 @@ plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans", "axes.edgecol
                      "xtick.color": INK2, "ytick.color": INK2, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
                      "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "pdf.fonttype": 42,
                      "lines.linewidth": 2.0, "lines.markersize": 6})
+
+
+# label offsets (points) for crowded scatter panels: name -> (dx, dy, ha)
+OFF_COST = {"A4": (-6, 3, "right"), "D64": (6, -2, "left"), "B64": (-6, -9, "right"), "C64": (6, 3, "left")}
+OFF_TPUT = {"A4": (6, 3, "left"), "D64": (-6, 3, "right"), "B64": (6, -9, "left"), "C64": (-6, 3, "right")}
+
+
+def lab(ax, c, x, y, off):
+    dx, dy, ha = off.get(c, (5, 2, "left"))
+    ax.annotate(c, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=7, color=INK, ha=ha)
 
 
 def save(fig, name):
@@ -161,7 +172,7 @@ def fig3():
     ax[0].set_xlabel("recurrent rank r (d = 512)")
     ax[0].set_ylabel("relPPL vs A4 (%)")
     ax[0].set_title("(a) Stage 18: 1B tokens, 3 seeds", fontsize=9, loc="left")
-    ax[0].legend(fontsize=7, loc="upper right")
+    ax[0].legend(fontsize=7, loc="upper right", bbox_to_anchor=(1.0, 0.9))
     if SCR:
         t = SCR["vs_refs"]
         for fam, rs in (("B", (16, 32, 64, 128, 256)), ("C", (32, 64, 128))):
@@ -218,8 +229,8 @@ def fig4():
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
     for j, set_ in enumerate(("confirm3", "cross3")):
         dotrow(ax[j], cfgs, set_)
-        ax[j].set_xlabel(f"{set_} NLL (nats/token)  —  filled: seed-averaged model, open: seeds")
-        ax[j].set_title(f"({'ab'[j]}) r = 64 interface: when is the bottleneck introduced? ({set_})", fontsize=9, loc="left")
+        ax[j].set_xlabel(f"{set_} NLL (nats/token); filled: seed-avg, open: seeds")
+        ax[j].set_title(f"({'ab'[j]}) r = 64: joint vs post-hoc vs late, {set_}", fontsize=9, loc="left")
     save(fig, "fig4_joint_vs_posthoc")
 
 
@@ -296,7 +307,7 @@ def cost_fig(xkey, xlabel, name, title):
         ax[0].scatter([p[0] for p in pts], [p[1] for p in pts], s=16, facecolor="white", edgecolor=COL[c], lw=1.2, zorder=3)
         mx = np.mean([p[0] for p in pts])
         ax[0].scatter([mx], [row["seedavg_nll"]], s=46, color=COL[c], marker="s" if c.startswith("A") else "o", zorder=4)
-        ax[0].annotate(c, (mx, row["seedavg_nll"]), xytext=(5, 2), textcoords="offset points", fontsize=7, color=INK)
+        lab(ax[0], c, mx, row["seedavg_nll"], OFF_COST)
     ax[0].set_xlabel(xlabel)
     ax[0].set_ylabel("confirm3 NLL (final checkpoint)")
     ax[0].set_title(f"(a) {title}: final models, 3 seeds (open) + seed-avg (filled)", fontsize=9, loc="left")
@@ -313,6 +324,7 @@ def cost_fig(xkey, xlabel, name, title):
         n = min(len(y) for y in Y)
         ax[1].plot(T[:n], np.mean([y[:n] for y in Y], 0), color=COL[c], ls=LS.get(c, "-"), marker="o", ms=3, label=c)
     ax[1].set_xscale("log")
+    ax[1].xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax[1].set_xlabel(xlabel + " (log)")
     ax[1].set_ylabel("dev3 NLL, stable phase (before decay), seed mean")
     ax[1].set_title("(b) stable-phase learning curves (exploratory)", fontsize=9, loc="left")
@@ -350,7 +362,7 @@ def fig8():
     ax[0].axvline(0, color=INK, lw=0.8)
     ax[0].set_xlabel("ΔNLL vs original (nats), both boundaries, confirm3")
     ax[0].set_title("(a) state interventions (filled: seed mean; open: seeds)", fontsize=9, loc="left")
-    ax[0].legend(fontsize=7, loc="lower right")
+    ax[0].legend(fontsize=7, loc="center right")
     ax[1].set_yticks([2, 1, 0], ["R_shuffle", "Rec_max (S2/S3/S4)", "R_same_token"])
     for v, t in ((0.5, "0.5"), (0.8, "0.8")):
         ax[1].axvline(v, color=INK2, ls="--", lw=0.8)
@@ -374,7 +386,7 @@ def fig9():
             H = np.mean([r["structure"][t]["hist"] for r in recs["C64"]], 0)
             H = H / H.sum()
             edges = np.linspace(0, 1, len(H) + 1)
-            ax[0].step(edges[:-1], H, where="post", color=COL["C64"], ls=ls,
+            ax[0].step(edges, np.append(H, H[-1]), where="post", color=COL["C64"], ls=ls,
                        label=f"C64 gate at boundary {t[1]} (mean {np.mean([r['structure'][t]['mean'] for r in recs['C64']]):.2f}, "
                              f"sat {100 * np.mean([r['structure'][t]['sat_lt05_gt95'] for r in recs['C64']]):.0f}%)")
         ax[0].set_xlabel("gate value g (per channel and token)")
@@ -391,7 +403,7 @@ def fig9():
                           label=f"{c}" if j == 0 else None)
     xx = np.array([12, 300])
     ax[1].plot(xx, xx, color=INK2, ls=":", lw=1)
-    ax[1].text(150, 160, "eff. rank = r", color=INK2, fontsize=8)
+    ax[1].text(150, 100, "eff. rank = r", color=INK2, fontsize=8)
     ax[1].set_xscale("log", base=2)
     ax[1].set_yscale("log", base=2)
     ax[1].set_xticks([16, 64, 256], ["16", "64", "256"])
@@ -422,7 +434,7 @@ def fig10():
             pts.append((np.mean(gh), row["seedavg_nll"], c))
     for x, y, c in pts:
         ax[0].scatter([x], [y], color=COL[c], s=44, marker="s" if c.startswith("A") else "o", zorder=4)
-        ax[0].annotate(c, (x, y), xytext=(5, 2), textcoords="offset points", fontsize=7)
+        lab(ax[0], c, x, y, OFF_COST)
     fr = sorted(pts)
     front, best = [], np.inf
     for x, y, c in fr:
@@ -441,7 +453,7 @@ def fig10():
                 pts2.append((eff["archs"][key]["fwd_bs64"]["tokens_per_s"] / 1e6, y, c))
         for x, y, c in pts2:
             ax[1].scatter([x], [y], color=COL[c], s=44, marker="s" if c.startswith("A") else "o", zorder=4)
-            ax[1].annotate(c, (x, y), xytext=(5, 2), textcoords="offset points", fontsize=7)
+            lab(ax[1], c, x, y, OFF_TPUT)
         fr = sorted(pts2, key=lambda p: -p[0])
         front, best = [], np.inf
         for x, y, c in fr:
@@ -449,7 +461,7 @@ def fig10():
                 front.append((x, y))
                 best = y
         ax[1].plot([p[0] for p in front], [p[1] for p in front], color=INK2, ls="--", lw=1)
-        ax[1].set_xlabel("teacher-forced forward throughput, batch 64 × 512 (M tokens/s) — not decoding speed")
+        ax[1].set_xlabel("teacher-forced forward, batch 64 × 512 (M tokens/s; not decoding speed)")
         ax[1].set_ylabel("confirm3 NLL")
         ax[1].set_title("(b) inference throughput vs quality", fontsize=9, loc="left")
     save(fig, "fig10_pareto")

@@ -1,0 +1,31 @@
+{
+ "ckpt": "cache/pilot_v3/ckpt/s18/A3-FM-s2/final.pt",
+ "name": "A3-FM-s2",
+ "results": {
+  "hellaswag": {
+   "acc": 0.251,
+   "acc_norm": 0.266,
+   "n": 3000
+  },
+  "piqa": {
+   "acc": 0.592,
+   "acc_norm": 0.5765,
+   "n": 2000
+  },
+  "arc_easy": {
+   "acc": 0.4246186590989713,
+   "acc_norm": 0.3799219581411848,
+   "n": 2819
+  },
+  "blimp": {
+   "acc": 0.7869701492537313,
+   "n": 67000
+  },
+  "lambada": {
+   "acc": 0.19192703279642925,
+   "target_nll_per_token": 3.3489696081948943,
+   "n": 5153
+  },
+  "_elapsed_s": 29.14802074432373
+ }
+}
