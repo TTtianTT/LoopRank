@@ -148,7 +148,23 @@ def stage8(S):
             rec[f"{c}_minus_G2"] = S.diff(f"GEO|{c}|b1|r{r}|{nm}", g)
         # Haar projection at the same rank for comparison
         rec["haar_G2"] = S.diff([f"GEO|G2|b1|r{r}|s{s}" for s in (0, 1, 2)], full)
+        rec["structured_minus_haar_G2"] = S.diff(g, [f"GEO|G2|b1|r{r}|s{s}" for s in (0, 1, 2)])
+        # what a random direction would cost at this projection's own (a, ‖ε‖) per the held-out grid surface
+        if rec["a"] is not None:
+            from scipy.interpolate import RegularGridInterpolator as RGI
+            Z = np.array([[out["E"]["grid_dnll"][f"a{al}_b{be}"] for be in BETAS] for al in ALPHAS])
+            rec["grid_pred_at_own_coords"] = float(RGI((ALPHAS, BETAS), Z)([[rec["a"], np.sqrt(rec["eps_rel2"])]])[0])
         out["twins"][nm] = rec
+    # b2 and b1+b2 rank curves (P1): seed-averaged ΔNLL per condition
+    for pos in ("b2", "b12"):
+        rows = []
+        for r in (32, 128, 512, 1024, 1536, 2016):
+            for c in ("G2", "G3", "G4", "G5", "G7"):
+                cf = [f"GEO|{c}|{pos}|r{r}|s{s}" for s in (0, 1, 2)]
+                if S.has(cf[0]):
+                    d = S.diff(cf, full)
+                    rows.append({"rank": r, "cond": c, "dnll": d["diff"], "lo": d["lo"], "hi": d["hi"]})
+        out[f"table_{pos}"] = rows
     return out
 
 
@@ -221,7 +237,7 @@ def main():
         if "7" in st:
             write_json(OUT / "stage7.json", stage7(S))
         if "8" in st:
-            S8 = sweep_of("s78", "s8twin", "s8b2")
+            S8 = sweep_of("s78", "s8x")
             r8 = stage8(S8)
             write_json(OUT / "stage8.json", r8)
             pd.DataFrame(r8["table"]).drop(columns=["per_seed"]).to_csv(OUT / "stage8_b1_table.csv", index=False)
