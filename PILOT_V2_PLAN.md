@@ -502,3 +502,14 @@ dev2 完成全部选择之后，写入 `configs/pilot_v2_confirm.json`，记录�
   - zero(b1)/zero(b2) ≡ full3 逐位一致。
 - 训练吞吐：单模型 0.33 s/步；4–6 个模型同批 0.16–0.18 s/(模型·步)。
 
+
+**A7（P1 额外变体与 Ouro-2.6B 进入确认的规则，写于任何 P1 / 2.6B 结果产生之前）**
+- P1 变体（M4、M5、M6、M1+const/loop/tok 门控、M3 warm start、M1-continued）都只有 seed 0、T2 预算。
+- 进入确认的条件：dev2 ΔNLL 低于同预算、同种子的 M3-r128-T2-s0，且配对 95% CI 排除 0。满足的变体全部进入确认，标注“单种子，降级”。
+- warm start 只与 M1-continued 按累计步数比较（§8）。
+- Ouro-2.6B：
+  - M1 与 M3 r128 各只有 seed 0、T2 预算，学习率沿用 1.4B 探针选出的值，以 es2 KL 选择 checkpoint；
+  - 冻结配置中单列一个 `ouro26` 块，只在 confirm2 与 cross2 上评估：Full 4/3/2、static、PCA r128（2.6B 自己的 v1 moments）以及两个接口；
+  - 结果只作描述（单模型、单种子），不参与决策 A–C。
+- 因为 T* = T3（§7 的 dev2 规则），决策 B 在确认集上同时报告 r128 的 T* 主比较对：M1-T3（dev2 最优 M1 臂）vs M3-T3，各 3 个种子。
+  预注册的 B 判定仍为“r64 或 r128 至少一个 rank 成立”，T2 与 T* 两个预算分别报告。
