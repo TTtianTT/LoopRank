@@ -1,0 +1,106 @@
+{
+ "job": "p1-r128-s0",
+ "streams": [
+  {
+   "key": "B",
+   "dataset": "train2",
+   "seed": 0,
+   "bs": 8
+  },
+  {
+   "key": "Bc",
+   "dataset": "train2",
+   "seed": 0,
+   "bs": 8,
+   "skip": 1000
+  }
+ ],
+ "es_set": "es2",
+ "eval_every": 50,
+ "patience": 8,
+ "group": 4,
+ "runs": [
+  {
+   "name": "M4-r128-T2-s0",
+   "family": "M4",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.001,
+   "lr_core": 0.003
+  },
+  {
+   "name": "M5-r128-T2-s0",
+   "family": "M5",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.001,
+   "lr_core": 0.003
+  },
+  {
+   "name": "M6-r128-T2-s0",
+   "family": "M6",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.001,
+   "lr_core": 0.003
+  },
+  {
+   "name": "M1const-r128-T2-s0",
+   "family": "M1",
+   "gate": "const",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003,
+   "lr_gate": 0.01
+  },
+  {
+   "name": "M1loop-r128-T2-s0",
+   "family": "M1",
+   "gate": "loop",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003,
+   "lr_gate": 0.01
+  },
+  {
+   "name": "M1tok-r128-T2-s0",
+   "family": "M1",
+   "gate": "tok",
+   "r": 128,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003,
+   "lr_gate": 0.01
+  },
+  {
+   "name": "M3-r128-T2-s0-fromM1",
+   "family": "M3",
+   "r": 128,
+   "init": "m1:M1-r128-T2-s0",
+   "stream": "Bc",
+   "max_steps": 1000,
+   "lr_frame": 0.001,
+   "lr_core": 0.003
+  },
+  {
+   "name": "M1-r128-T2-s0-cont",
+   "family": "M1",
+   "r": 128,
+   "init": "cont:M1-r128-T2-s0",
+   "stream": "Bc",
+   "max_steps": 1000,
+   "lr_frame": 0.003
+  }
+ ]
+}
