@@ -32,6 +32,13 @@ Branch `cc/pilot-v2` (from v1 final `0be3afe`).
 | 13:36 | 87350 prep (CPU) | re-run with vectorised overlap; existing splits verified byte-identical instead of rewritten | done (4 min) |
 | 13:42 | 87357 budget (CPU) | ledger | ok |
 | 13:44 | 87358 pytest (CPU) | 37 tests (+ Stream.skip) | 37 passed |
+| 13:36 | 87356 chainA (GPU) | dev2: IF sweep of r128 seed-0 arms; Stage 9 secondary (s9upd); calibrated controls (s9cal); trajectories; HellaSwag diagnostics; harness check | all steps ok except the harness check: **failed** (Ouro's KV-cache class is incompatible with transformers 4.54 when `use_cache` defaults to True). Fixed by setting `use_cache=False`, as in every project evaluation; re-run in chainC |
+| 14:12 | 87360 chainB (GPU) | IF sweep of T3 arms; Stage 8 twins + b2/b12 curves (s8x); r64/r32 seed-0 training (s11) | done |
+| 14:16–14:28 | 87361–87364, 87366–87368 (CPU) | Stage 9/10/11/8 analyses, HellaSwag + trajectory analyses, figures | done. 87362's T* "any arm" treated the T0/T1 runs (no `-v1lr` suffix) as tuned-LR arms; corrected in 87364 |
+| 14:24 | 87365 multi-s1 (GPU) | seed 1: r128 + r64 T2 screen (10 runs), M1-T3-v1lr / M1-T3 / M3-T3, M1-T0-v1lr | done (3875 s) |
+| 14:50 | 87369 multi-s2 (GPU) | seed 2: same as seed 1 | |
+| 14:50 | 87370 chk26 (CPU) | one-off check that the v1 Ouro-2.6B moments contain c2/c3 and give an orthonormal PCA basis (temporary script, not kept) | ok |
+| 15:57 | 87372 chainC (GPU) | IF sweep of all seed 0/1/2 checkpoints; harness check; Stage 9 on v2 interfaces (s9if, s9ifcal); Ouro-2.6B M1/M3 training; P1 training; IF sweep of P1 | |
 
 ## Protocol deviations and incidents (also in PILOT_V2_PLAN.md §13)
 
