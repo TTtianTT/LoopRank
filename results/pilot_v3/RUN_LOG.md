@@ -36,3 +36,16 @@ RUNNING because it recorded itself; sacct: COMPLETED in 3 s. The v2 report is le
 | 87604 | GPU audit | **all checks pass** (resume check ran against the debug-prep train3/dev3, which existed at the time; it is a code check) |
 | 87606 | smoke A4/B64/C64 × eager/compile, 40 steps | compile 2.33–2.36× faster, equivalent (rel 0.007): **compile for all**. A4 715k tok/s (428 TFLOPs), 53 GB peak |
 | 87610 | smoke analysis (CPU) | `results/pilot_v3/smoke/smoke_analysis.json` |
+
+## Stage 15–17 (screening scale)
+
+| job | what | result |
+|---|---|---|
+| 87619 / 87620 | LR sweep A4 / B64 × {3e-4, 6e-4, 1e-3, 2e-3}, 50M tok, seed 100 | lr* = 1e-3; **A4 @ 2e-3 stuck on the unigram plateau (loss ≈ 7.4)**, B64 @ 2e-3 fine (R2) |
+| 87621 / 87622 | screening, 16 runs × 100M tok, seed 0 (two chains of 8) | all COMPLETED, no divergence / plateau; 124–166 s per run |
+| 87637 | Stage 17 screen | **FAILED**: checkpoints contained duplicate `stack_fn._orig_mod.*` keys (compiled alias registered as a submodule) → strict load failed in `v3_posthoc.py` |
+| 87638 / 87639 | CPU tests (61/61) + checkpoint key check | fix: `stack_fn` kept out of `_modules`; old checkpoints load (duplicates identical, filtered) |
+| 87641 | Stage 17 screen (P1, P2 LR check, P2, P1@75M, P5) | P1 3.7776, P2 3.7096 (lr 3e-3, grid edge), P5 3.6067 vs A4 3.5884 / B64 3.5424 (dev3) |
+| 87640 / 87642 | screening analysis (CPU) | `results/pilot_v3/analysis/{screen,selection,lrsweep}.json`, `screen_table.csv` |
+
+The Stage 18 queue (`scripts/slurm/v3_s18_queue.sh`, login-node loop) only calls the guarded submitter with `--wait-slot`; no computation runs outside Slurm.
