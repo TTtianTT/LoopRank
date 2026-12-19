@@ -485,6 +485,15 @@ dev2 完成全部选择之后，写入 `configs/pilot_v2_confirm.json`，记录�
   - 补充 `ACC|m|b2upd` 及其 GM/NM/LM/KM 对照，作为次要分析单独报告，用于和 v1 的数字对齐；
   - 同时数值核对 b1+b2 下两种定义的等价性（`b12upd − b12`）。
 
+**A6（confirm2 的近重复敏感性分析，在任何确认运行之前写入）**
+- 数据审计（`manifests/data_manifest_v2.json`）：
+  - confirm2 与 train2 无完全重复序列；
+  - 13-gram 重叠占 3.7%（WikiText 模板化文本）；
+  - 384 条中有 4 条 ≥ 50% 的 13-gram 出现在 train2。
+- 训练目标是对 full 模型分布的 KL，不使用标签，但仍补充一个敏感性分析：
+  主分析用全部 confirm2；同时报告剔除这 4 条后的 ΔNLL / R，不改变任何判定。
+- cross2（C4）与所有 WikiText 集合几乎无重叠（< 0.01%）。
+
 **A4（硬件与吞吐）**
 - 全部 GPU 作业在 B200q（node04）。B300 节点处于 drain 状态。
 - smoke 结果：
