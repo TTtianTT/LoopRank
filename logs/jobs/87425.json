@@ -1,6 +1,6 @@
 {
  "env": {
-  "time": "2026-12-19 17:12:25",
+  "time": "2026-12-19 17:23:21",
   "host": "node04",
   "python": "3.12.3",
   "numpy": "2.3.5",
@@ -9,7 +9,7 @@
   "slurm_job_id": "87425",
   "slurm_job_name": "l2-c2-mc-s9",
   "git": {
-   "commit": "54a8b532a6674413622c36bf32191c8e42310694",
+   "commit": "555c26c191df7f8bc01f6fdea74a8a5ca11d3174",
    "dirty_files": [
     "M figures/v2/fig1_random_rank_damage.pdf",
     " M figures/v2/fig1_random_rank_damage.png",
@@ -24,7 +24,7 @@
     " M figures/v2/fig6_performance_vs_dimension.png",
     " M figures/v2/fig7_performance_vs_parameters.pdf",
     " M figures/v2/fig7_performance_vs_parameters.png",
-    " M results/pilot_v2/submissions.tsv"
+    " M logs/slurm-l2-c2-mc-s9-87425.out"
    ]
   },
   "transformers": "4.54.1",
@@ -33,8 +33,8 @@
   "cudnn": 91900,
   "driver": "615.71.09"
  },
- "peak_mem_gb": 9.595560073852539,
- "script": "v2_confirm",
- "lm": false,
- "mc": true
+ "peak_mem_gb": 58.512661933898926,
+ "script": "v2_sweep",
+ "set": "confirm2",
+ "tag": "s9"
 }

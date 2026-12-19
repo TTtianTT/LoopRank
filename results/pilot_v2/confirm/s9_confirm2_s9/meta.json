@@ -1,0 +1,37 @@
+{
+ "set": "confirm2",
+ "families": [
+  "s7",
+  "s9",
+  "s9upd",
+  "s9cal"
+ ],
+ "git": {
+  "commit": "54a8b532a6674413622c36bf32191c8e42310694",
+  "dirty_files": [
+   "M figures/v2/fig1_random_rank_damage.pdf",
+   " M figures/v2/fig1_random_rank_damage.png",
+   " M figures/v2/fig2_parallel_orthogonal_heatmap.pdf",
+   " M figures/v2/fig2_parallel_orthogonal_heatmap.png",
+   " M figures/v2/fig3_depth_nonadditivity.pdf",
+   " M figures/v2/fig4_training_scaling.pdf",
+   " M figures/v2/fig4_training_scaling.png",
+   " M figures/v2/fig5_orthogonal_scaled_untied.pdf",
+   " M figures/v2/fig5_orthogonal_scaled_untied.png",
+   " M figures/v2/fig6_performance_vs_dimension.pdf",
+   " M figures/v2/fig6_performance_vs_dimension.png",
+   " M figures/v2/fig7_performance_vs_parameters.pdf",
+   " M figures/v2/fig7_performance_vs_parameters.png",
+   " M results/pilot_v2/submissions.tsv"
+  ]
+ },
+ "frozen_config_sha256": "a21b9d7ea487112eb07c757f2ae4c5aae7dca8fa3316148e462857e0db4b6446",
+ "n_policies": 278,
+ "frozen_backbone_ok": true,
+ "ifaces": [],
+ "s9_ifaces": [
+  "M3-r128-T3-s0",
+  "M1-r128-T3-s0"
+ ],
+ "elapsed_s": 652.7321944236755
+}

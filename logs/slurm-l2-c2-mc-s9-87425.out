@@ -15,3 +15,14 @@ done 416.036386013031 frozen backbone ok True
 [s9] batch 3 157.7s
 [s9] batch 4 210.3s
 [s9] batch 5 262.7s
+[s9] batch 6 315.2s
+[s9] batch 7 367.6s
+[s9] batch 8 420.1s
+[s9] batch 9 472.5s
+[s9] batch 10 524.9s
+[s9] batch 11 577.4s
+[s9] batch 12 629.8s
+done 652.9385814666748 frozen ok True
+=== END rc=0 656s
+[{"step": "scripts/v2_confirm.py --mc", "rc": 0, "seconds": 419.60287523269653}, {"step": "scripts/v2_sweep.py --set confirm2 --families s7,s9,s9upd,s9cal --confirm --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd,results/pilot_v2/explore/sweep_dev2_s9if --tag s9", "rc": 0, "seconds": 656.1410653591156}]
+END 2026-12-19T17:23:22+08:00

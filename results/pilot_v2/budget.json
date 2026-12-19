@@ -1,13 +1,12 @@
 {
  "budget_gpu_h": 8.0,
- "consumed_gpu_h": 1.16,
- "remaining_gpu_h": 6.84,
- "n_jobs": 22,
- "n_gpu_jobs": 9,
- "n_cpu_jobs": 13,
+ "consumed_gpu_h": 5.5494,
+ "remaining_gpu_h": 2.4506,
+ "n_jobs": 45,
+ "n_gpu_jobs": 17,
+ "n_cpu_jobs": 28,
  "by_state_gpu_h": {
-  "COMPLETED": 0.9944,
-  "RUNNING": 0.1656
+  "COMPLETED": 5.5494
  },
  "failed_or_cancelled": [
   {
@@ -95,10 +94,74 @@
   {
    "job_id": "87348",
    "name": "l2-s10C-r128-s0",
-   "state": "RUNNING",
-   "elapsed_s": 596,
+   "state": "COMPLETED",
+   "elapsed_s": 2234,
    "gpus": 1,
-   "gpu_h": 0.1656
+   "gpu_h": 0.6206
+  },
+  {
+   "job_id": "87356",
+   "name": "l2-chainA",
+   "state": "COMPLETED",
+   "elapsed_s": 461,
+   "gpus": 1,
+   "gpu_h": 0.1281
+  },
+  {
+   "job_id": "87360",
+   "name": "l2-chainB",
+   "state": "COMPLETED",
+   "elapsed_s": 1865,
+   "gpus": 1,
+   "gpu_h": 0.5181
+  },
+  {
+   "job_id": "87365",
+   "name": "l2-multi-s1",
+   "state": "COMPLETED",
+   "elapsed_s": 3881,
+   "gpus": 1,
+   "gpu_h": 1.0781
+  },
+  {
+   "job_id": "87369",
+   "name": "l2-multi-s2",
+   "state": "COMPLETED",
+   "elapsed_s": 3865,
+   "gpus": 1,
+   "gpu_h": 1.0736
+  },
+  {
+   "job_id": "87372",
+   "name": "l2-chainC",
+   "state": "COMPLETED",
+   "elapsed_s": 2325,
+   "gpus": 1,
+   "gpu_h": 0.6458
+  },
+  {
+   "job_id": "87419",
+   "name": "l2-if-seeds",
+   "state": "COMPLETED",
+   "elapsed_s": 141,
+   "gpus": 1,
+   "gpu_h": 0.0392
+  },
+  {
+   "job_id": "87424",
+   "name": "l2-c2-lm",
+   "state": "COMPLETED",
+   "elapsed_s": 549,
+   "gpus": 1,
+   "gpu_h": 0.1525
+  },
+  {
+   "job_id": "87425",
+   "name": "l2-c2-mc-s9",
+   "state": "COMPLETED",
+   "elapsed_s": 1077,
+   "gpus": 1,
+   "gpu_h": 0.2992
   }
  ],
  "peak_concurrent_gpus_this_pilot": 2

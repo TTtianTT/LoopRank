@@ -9,7 +9,7 @@ Branch `cc/pilot-v2` (from v1 final `0be3afe`).
 
 ## Chronology (2026-12-19, Asia/Shanghai)
 
-| time | job | what | outcome |
+| submitted | job | what | outcome |
 |---|---|---|---|
 | 12:46 | 87313 prep (CPU) | v2 data splits + overlap audit | splits written. **Cancelled by me** at 13:20: the 13-gram audit re-sorted the 12.5 M-gram train2 reference once per sequence and would have exceeded the 1 h limit. |
 | 12:54 | 87317 pytest (CPU) | unit tests | **failed** (1/36): the tracer downcast float64 toy states to float32 (2e-6 error vs 1e-9 tolerance). Fixed (`traj.py` keeps float64). |
@@ -36,9 +36,16 @@ Branch `cc/pilot-v2` (from v1 final `0be3afe`).
 | 14:12 | 87360 chainB (GPU) | IF sweep of T3 arms; Stage 8 twins + b2/b12 curves (s8x); r64/r32 seed-0 training (s11) | done |
 | 14:16–14:28 | 87361–87364, 87366–87368 (CPU) | Stage 9/10/11/8 analyses, HellaSwag + trajectory analyses, figures | done. 87362's T* "any arm" treated the T0/T1 runs (no `-v1lr` suffix) as tuned-LR arms; corrected in 87364 |
 | 14:24 | 87365 multi-s1 (GPU) | seed 1: r128 + r64 T2 screen (10 runs), M1-T3-v1lr / M1-T3 / M3-T3, M1-T0-v1lr | done (3875 s) |
-| 14:50 | 87369 multi-s2 (GPU) | seed 2: same as seed 1 | |
+| 14:50 | 87369 multi-s2 (GPU) | seed 2: same as seed 1 | done (3865 s) |
 | 14:50 | 87370 chk26 (CPU) | one-off check that the v1 Ouro-2.6B moments contain c2/c3 and give an orthonormal PCA basis (temporary script, not kept) | ok |
-| 15:57 | 87372 chainC (GPU) | IF sweep of all seed 0/1/2 checkpoints; harness check; Stage 9 on v2 interfaces (s9if, s9ifcal); Ouro-2.6B M1/M3 training; P1 training; IF sweep of P1 | |
+| 15:57 | 87372 chainC (GPU) | IF sweep of all seed 0/1/2 checkpoints; harness check; Stage 9 on v2 interfaces (s9if, s9ifcal); Ouro-2.6B M1/M3 training; P1 training; IF sweep of P1 | A second B200 freed up, so chainC started at 16:03 **in parallel with multi-s2** (2 GPUs, within the cap). Its first step therefore **failed** (`FileNotFoundError` for the seed-2 checkpoints, which did not exist yet). All other steps were independent and completed. |
+| 16:58 | 87419 if-seeds (GPU) | re-run of the failed chainC step (dev2 IF sweep of 37 seed checkpoints) | done |
+| 17:00–17:02 | 87420–87422 (CPU) | Stage 9 analysis (with v2 interfaces), training analysis (3 seeds, P1 eligibility) | done |
+| 17:03 | 87423 freeze (CPU) | `configs/pilot_v2_confirm.json` (sha256 d6a32e66…), committed and pushed as `a770c8a` **before** any confirmation job | done |
+| 17:05 | 87424 c2-lm (GPU) | confirmation LM (confirm2, cross2, wt_confirm, c4_confirm; 60 policies) + Ouro-2.6B block | done; hashes, fingerprint and clean tree verified at start |
+| 17:05 | 87425 c2-mc-s9 (GPU) | confirmation MC (mc2 HellaSwag / PIQA / ARC-E; 21 policies) + Stage 7/9 recheck on confirm2 | done |
+| 17:14–17:30 | 87426–87430 (CPU) | confirmation analyses, set sanity check (`v2_check_sets.py`), budget ledger, figures | done |
+
 
 ## Protocol deviations and incidents (also in PILOT_V2_PLAN.md §13)
 
@@ -56,3 +63,20 @@ Branch `cc/pilot-v2` (from v1 final `0be3afe`).
 - One trivial numpy check of the vectorised overlap lookup (300 random integers, < 1 ms) was run on the login node.
   It was the only non-Slurm computation; everything else ran under Slurm.
 - Wheels for lm-eval-harness were downloaded on the login node (network I/O only); installation ran in a Slurm CPU job.
+- chainC ran in parallel with multi-s2 because a second GPU became free; see the 87372 row. Peak concurrency over the
+  pilot was 2 GPUs (also 12:58–13:10 and 17:05–17:14); the submitter never allowed more than 2 running + pending.
+- `M1-r128-T2-s0-cont` (the matched control of the M3 warm start) early-stopped at step 400 with its best checkpoint at
+  step 0. The cosine schedule restarts at the full LR, and the pre-registered patience of 8 evaluations ended the run
+  before it recovered. The warm-start comparison is therefore confounded by this restart (reported as such).
+- Ouro-2.6B interfaces use the LRs selected on Ouro-1.4B (no 2.6B probe).
+- Small JSON/CSV result files were viewed on the login node (`jq`, short `python3 -c` prints of finished results).
+  All computation, statistics and plotting ran in Slurm jobs.
+
+## Not run (budget or priority)
+
+- P1 variants (M4–M6, gates, warm start): seed 0 only. There are no seeds 1–2, so they are downgraded in every decision.
+- M2g/M2d/M3a at the T3 budget. The T* main pair (M1 vs M3, 3 seeds) was run, so decision C is judged at T2 only.
+- Random (Haar) initialisation of M3, and M3 r32 seeds 1–2.
+- Ouro-2.6B: only M1 vs M3 at r128 / T2 / seed 0 (plan §10.4). No Stage 7–9 on 2.6B, and no 2.6B downstream evaluation.
+- Qwen2.5-1.5B and any other cross-model work.
+- 2.45 of the 8 GPU-h were left unused.

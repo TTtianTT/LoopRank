@@ -1,0 +1,12 @@
+[
+ {
+  "step": "scripts/v2_confirm.py --mc",
+  "rc": 0,
+  "seconds": 419.60287523269653
+ },
+ {
+  "step": "scripts/v2_sweep.py --set confirm2 --families s7,s9,s9upd,s9cal --confirm --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd,results/pilot_v2/explore/sweep_dev2_s9if --tag s9",
+  "rc": 0,
+  "seconds": 656.1410653591156
+ }
+]

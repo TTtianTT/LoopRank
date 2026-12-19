@@ -43,3 +43,6 @@ submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	depende
 2026-12-19T17:05:28+08:00	87426	l2-figs	0	00:10:00	a770c8ad615b9714eeb3164e7a0daf8cfa5e9d07	1			scripts/v2_figures.py	logs/slurm-l2-figs-87426.out
 2026-12-19T17:14:55+08:00	87427	l2-an-confirm	0	00:20:00	54a8b532a6674413622c36bf32191c8e42310694	14			scripts/v2_analyze_confirm.py	logs/slurm-l2-an-confirm-87427.out
 2026-12-19T17:17:11+08:00	87428	l2-chk-sets	0	00:10:00	54a8b532a6674413622c36bf32191c8e42310694	14			scripts/v2_check_sets.py	logs/slurm-l2-chk-sets-87428.out
+2026-12-19T17:24:53+08:00	87431	l2-an-final	0	00:30:00	555c26c191df7f8bc01f6fdea74a8a5ca11d3174	15			scripts/v2_chain.py scripts/v2_analyze_dev.py --confirm-set confirm2 scripts/v2_analyze_confirm.py scripts/v2_budget.py scripts/v2_figures.py	logs/slurm-l2-an-final-87431.out
+2026-12-19T17:27:02+08:00	87432	l2-figs	0	00:10:00	03d47043eccf718adedf67af83c3e90497150326	19			scripts/v2_figures.py	logs/slurm-l2-figs-87432.out
+2026-12-19T17:28:02+08:00	87433	l2-figs	0	00:10:00	604605561a263993e84cdb6aecf51ba6a17f195a	19			scripts/v2_figures.py	logs/slurm-l2-figs-87433.out

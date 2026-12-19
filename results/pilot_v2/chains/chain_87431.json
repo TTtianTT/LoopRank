@@ -1,0 +1,22 @@
+[
+ {
+  "step": "scripts/v2_analyze_dev.py --confirm-set confirm2",
+  "rc": 0,
+  "seconds": 2.9858462810516357
+ },
+ {
+  "step": "scripts/v2_analyze_confirm.py",
+  "rc": 0,
+  "seconds": 13.744134187698364
+ },
+ {
+  "step": "scripts/v2_budget.py",
+  "rc": 0,
+  "seconds": 0.4932260513305664
+ },
+ {
+  "step": "scripts/v2_figures.py",
+  "rc": 0,
+  "seconds": 5.290317535400391
+ }
+]
