@@ -146,7 +146,7 @@ def main():
         rec = {"T0": t0arm, "arms": cand.set_index("arm")[["dnll", "kl", "R", "dnll_vs3", "n_seeds", "best_kl_step_mean",
                                                             "any_saturation_unproven"]].to_dict("index")}
         pre = cand[(cand.budget != "T0") & (cand.tag == "v1lr")]
-        allc = cand[cand.budget != "T0"]
+        allc = cand[(cand.budget != "T0") & cand.tag.isin(["", "v1lr"])]     # T1–T3 arms only (no P1 continuation)
         for nm, sub in (("prereg", pre), ("any_arm", allc)):
             if sub.empty:
                 continue
@@ -200,6 +200,25 @@ def main():
             pm[bud] = {"seeds": ss, "M1r128_minus_M3r64": S.diff(list(a1[a1.seed.isin(ss)].cfg), list(a3[a3.seed.isin(ss)].cfg)),
                        "params": {"M1r128": int(a1.n_trainable.iloc[0]), "M3r64": int(a3.n_trainable.iloc[0])}}
     st11["param_matched"] = pm
+    # ---- P1 variants (seed 0, T2): eligibility for confirmation per plan §13 A7
+    p1 = {}
+    m3 = R[(R.arm == "M3-r128-T2") & (R.seed == 0) & R.has_dev2]
+    if len(m3):
+        m3cfg = m3.cfg.iloc[0]
+        for arm, a_ in A.set_index("arm").iterrows():
+            if not (a_.family in ("M4", "M5", "M6", "M1const", "M1loop", "M1tok") or a_.tag in ("fromM1", "cont")):
+                continue
+            rr = R[(R.arm == arm) & (R.seed == 0) & R.has_dev2]
+            if rr.empty:
+                continue
+            d = S.diff(m3cfg, rr.cfg.iloc[0])          # > 0: the variant is better than M3
+            p1[arm] = {"dnll": float(a_.dnll), "kl": float(a_.kl), "n_trainable": int(rr.n_trainable.iloc[0]),
+                       "M3_minus_variant": d, "eligible": bool(d["lo"] > 0 and a_.tag != "cont")}
+        if "M3-r128-T2-fromM1" in p1 and "M1-r128-T2-cont" in p1:
+            c = R[(R.arm == "M1-r128-T2-cont") & (R.seed == 0)].cfg.iloc[0]
+            w = R[(R.arm == "M3-r128-T2-fromM1") & (R.seed == 0)].cfg.iloc[0]
+            p1["warm_start_vs_continued"] = {"M1cont_minus_M3fromM1": S.diff(c, w), "cumulative_steps": 2000}
+    st11["P1"] = p1
     write_json(OUT / "stage10.json", {"stage10": st10, "base": base, "refs": refs})
     write_json(OUT / "stage11.json", st11)
     print(A[["arm", "n_seeds", "dnll", "R", "kl", "dnll_vs3", "best_kl_step_mean", "any_saturation_unproven"]].round(4).to_string())
