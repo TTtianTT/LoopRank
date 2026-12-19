@@ -22,3 +22,6 @@ logs/srun_*.log
 # credentials (never commit)
 .env
 *.pem
+
+# separate venv for the official lm-eval-harness cross-check (Pilot v2 Stage 13)
+.venv-lmeval/
