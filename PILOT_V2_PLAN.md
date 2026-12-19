@@ -254,10 +254,10 @@ Q_w = QR(W̃)、Q_v = QR(Ṽ) 是 d×r 的列正交框架，M 是 r×r 核心矩
 | id | 约束 | 等价写法 | 可训练参数 | 理论自由度 |
 |---|---|---|---|---|
 | M0 | 冻结 PCA，Q_w = Q_v = U_pca，M = I | — | 0 | 0 |
-| M1 | Q_w = Q_v = U，M = I | z = Uᵀ(y−b)，x = b + Uz | dr | dr − r(r+1)/2 |
-| M2g | Q_w = Q_v = U，M = sI（全局标量） | x = b + s·UUᵀ(y−b) | dr + 1 | dr − r(r+1)/2 + 1 |
-| M2d | Q_w = Q_v = U，M = diag(s) | x = b + U diag(s) z | dr + r | dr − r(r+1)/2 + r |
-| M3a | Q_w ≠ Q_v，M = I | W、V 各自列正交，彼此独立 | 2dr | 2dr − r(r+1) |
+| M1 | Q_w = Q_v = U，M = I | z = Uᵀ(y−b)，x = b + Uz | dr | r(d − r)（Grassmann，见 §13 A1） |
+| M2g | Q_w = Q_v = U，M = sI（全局标量） | x = b + s·UUᵀ(y−b) | dr + 1 | r(d − r) + 1 |
+| M2d | Q_w = Q_v = U，M = diag(s) | x = b + U diag(s) z | dr + r | dr − r(r−1)/2 |
+| M3a | Q_w ≠ Q_v，M = I | W、V 各自列正交，彼此独立 | 2dr | 2(dr − r(r+1)/2) − r(r−1)/2 |
 | M3 | Q_w ≠ Q_v，M 为 r×r 满矩阵 | **任意秩 ≤ r 的线性映射 W Vᵀ**（z = Vᵀ(y−b)，x = b + Wz，W = Q_w M，V = Q_v） | 2dr + r² | 2dr − r² |
 | M4 | 每个边界各自一套 (Q_w, M, Q_v) | loop-specific untied | 2×M3 | |
 | M5 | 共享 Q_w、M，loop-specific Q_v | 共享解码器 | | |
@@ -435,4 +435,51 @@ dev2 完成全部选择之后，写入 `configs/pilot_v2_confirm.json`，记录�
 
 ## 13. 修订记录
 
-（空）
+以下修订均在对应实验产生任何结果之前写入并 push。
+写入时已有的 v2 结果只有：smoke、学习率探针（200 步，es2）、Stage 7/8 的 dev2 扫描。这些修订不改变 Stage 7/8 的分析。
+
+**A1（自由度表更正）**
+- 原表按 Stiefel 流形计数，有误。函数类只依赖子空间与核心，应按商空间计数：
+  - M1：Grassmann，r(d−r)；
+  - M2g：r(d−r)+1；
+  - M2d：dr − r(r−1)/2（diag 增益固定了框架的符号/排列以外的 O(r) 规范）；
+  - M3a：2(dr − r(r+1)/2) − r(r−1)/2（同时旋转两框架不改变 Q_w Q_vᵀ）；
+  - M3：2dr − r²（秩 r 矩阵流形）。
+- 代码 `Interface.theoretical_dof()` 已按此实现。
+
+**A2（学习率：从“只探核心 LR”扩为“每个接口同一网格探框架 LR”）**
+- 原计划框架 LR 固定为 1e-2，只对核心 LR 探针。
+- 第一次探针（框架 1e-2）中，M3 与 M3a 在 200 步时的 es2 KL 明显劣于 M1（0.099 / 0.097 vs 0.088），而且 M3 对核心 LR 不敏感。
+  这说明限制它们的是框架 LR，不是参数化本身。
+- 为保证公平，所有接口在同一框架 LR 网格 {1e-2, 3e-3, 1e-3} 上探针（M3 另加 3e-4，因 1e-3 处于边界）。
+  - 数据：train2 seed 99，bs 8，200 步余弦；以 es2 KL 选择。
+
+  | 接口 | 选中框架 LR | 选中核心 LR | es2 KL@200 |
+  |---|---|---|---|
+  | M1 | 3e-3 | — | 0.0840 |
+  | M2g | 3e-3 | 1e-3 | 0.0846 |
+  | M2d | 3e-3 | 1e-2 | 0.0832 |
+  | M3a | 1e-3 | — | 0.0860 |
+  | M3 | 1e-3 | 3e-3 | 0.0859 |
+
+  - 每个接口探针点数不完全相等（M1 3 个，M3 6 个）。M2d/M3 的核心 LR 只在部分框架 LR 下探过。完整数据：`results/pilot_v2/explore/train/probe*.json`。
+- Stage 10 的 T0–T3 仍按预注册使用 1e-2（运行名带 `-v1lr`）。T0 = v1 配置的复现。
+- 新增“调参臂”：M1 在 3e-3 下的 T2、T3（运行名不带后缀）。
+  - 决策 A 同时报告：(i) 预注册 LR 下 T* vs T0；(ii) 所有 M1 臂中 dev2 最优者 vs T0。
+  - 选择只用 dev2，dev2 最优臂进入确认。
+- Stage 11 一律用表中 LR；M1 的 Stage-11 参照为 3e-3 版本。
+
+**A3（作业拆分）**
+- s10B（train2 seed s）：M1-T2-v1lr + 五个接口的 T2 预算筛选。
+- s10C（同一数据流）：M1-T3-v1lr、M1-T3、M3-T3。
+- 两作业的 Stream 由 (train2, seed) 决定，batch 序列逐步相同，成对设计不受拆分影响。
+- M3 的 T3 预算提前在 seed 0 上运行，用于 T* ≠ T2 时的主比较对，不改变选择规则。
+
+**A4（硬件与吞吐）**
+- 全部 GPU 作业在 B200q（node04）。B300 节点处于 drain 状态。
+- smoke 结果：
+  - backbone 指纹与 v1 相同；
+  - v1 learned r128_big 在 wt_dev 上的 ΔNLL 在 B200 上复现为 0.047468，与 v1 一致到 1e-7；
+  - zero(b1)/zero(b2) ≡ full3 逐位一致。
+- 训练吞吐：单模型 0.33 s/步；4–6 个模型同批 0.16–0.18 s/(模型·步)。
+
