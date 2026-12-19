@@ -1,0 +1,12 @@
+[
+ {
+  "step": "scripts/v2_analyze_hs.py",
+  "rc": 0,
+  "seconds": 9.270919799804688
+ },
+ {
+  "step": "scripts/v2_analyze_traj.py",
+  "rc": 0,
+  "seconds": 0.9055728912353516
+ }
+]
