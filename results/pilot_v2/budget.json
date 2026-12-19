@@ -2,9 +2,9 @@
  "budget_gpu_h": 8.0,
  "consumed_gpu_h": 5.5494,
  "remaining_gpu_h": 2.4506,
- "n_jobs": 45,
+ "n_jobs": 49,
  "n_gpu_jobs": 17,
- "n_cpu_jobs": 28,
+ "n_cpu_jobs": 32,
  "by_state_gpu_h": {
   "COMPLETED": 5.5494
  },
