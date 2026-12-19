@@ -1,0 +1,19 @@
+{
+ "set": "dev2",
+ "families": [
+  "s9upd"
+ ],
+ "git": {
+  "commit": "1f414654c3c4caee8ea10db8caa78f663107633e",
+  "dirty_files": [
+   "M logs/slurm-l2-chainA-87356.out",
+   " M results/pilot_v2/submissions.tsv"
+  ]
+ },
+ "frozen_config_sha256": null,
+ "n_policies": 37,
+ "frozen_backbone_ok": true,
+ "ifaces": [],
+ "s9_ifaces": [],
+ "elapsed_s": 64.94415855407715
+}

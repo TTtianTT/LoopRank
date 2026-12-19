@@ -1,0 +1,20 @@
+{
+ "set": "dev2",
+ "methods": [
+  "zero",
+  "scal0.5",
+  "pca_r128",
+  "pca_r512",
+  "rand_r128_s0",
+  "v1_r128_cpca_big"
+ ],
+ "git": {
+  "commit": "1f414654c3c4caee8ea10db8caa78f663107633e",
+  "dirty_files": [
+   "M logs/slurm-l2-chainA-87356.out",
+   " M results/pilot_v2/submissions.tsv"
+  ]
+ },
+ "frozen_backbone_ok": true,
+ "elapsed_s": 64.41013932228088
+}

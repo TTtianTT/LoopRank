@@ -42,7 +42,8 @@ def runs_table():
         st = (b.get("stats") or {}).get("1", {})
         rows.append({
             "run": p.stem, "family": m["fam"], "r": int(m["r"]), "budget": m["bud"], "seed": int(m["seed"]),
-            "tag": m["tag"] or "", "lr_frame": d["lr_frame"], "lr_core": d.get("lr_core"), "init": d["meta"]["init"],
+            # T0/T1 exist only at the v1 LR (their first runs predate the -v1lr suffix, plan §13 A2)
+            "tag": (m["tag"] or "") if m["bud"] not in ("T0", "T1") else "v1lr", "lr_frame": d["lr_frame"], "lr_core": d.get("lr_core"), "init": d["meta"]["init"],
             "max_steps": d["max_steps"], "prior_steps": d.get("prior_steps", 0), "steps_run": d["steps_run"],
             "stop_reason": d["stop_reason"], "best_kl_step": d["best_kl_step"], "es2_best_kl": d["best_kl"],
             "best_nll_step": d["best_nll_step"], "es2_best_nll": d["best_nll"],
