@@ -1,0 +1,275 @@
+JOB 87372 l2-chainC on node04 start 2026-12-19T16:03:30+08:00
+GIT bb6b3bc521a401cad36f1901e55f9bab1cdf98f0 dirty=2
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_chain.py scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r64-T2-s0,M2g-r64-T2-s0,M2d-r64-T2-s0,M3a-r64-T2-s0,M3-r64-T2-s0,M1-r32-T2-s0,M2d-r32-T2-s0,M3-r32-T2-s0,M1-r32-T0-s0-v1lr,M1-r128-T2-s1,M2g-r128-T2-s1,M2d-r128-T2-s1,M3a-r128-T2-s1,M3-r128-T2-s1,M1-r64-T2-s1,M2g-r64-T2-s1,M2d-r64-T2-s1,M3a-r64-T2-s1,M3-r64-T2-s1,M1-r128-T3-s1-v1lr,M1-r128-T3-s1,M3-r128-T3-s1,M1-r128-T0-s1-v1lr,M1-r128-T2-s2,M2g-r128-T2-s2,M2d-r128-T2-s2,M3a-r128-T2-s2,M3-r128-T2-s2,M1-r64-T2-s2,M2g-r64-T2-s2,M2d-r64-T2-s2,M3a-r64-T2-s2,M3-r64-T2-s2,M1-r128-T3-s2-v1lr,M1-r128-T3-s2,M3-r128-T3-s2,M1-r128-T0-s2-v1lr --tag if_seeds scripts/v2_lmeval_check.py --n 200 scripts/v2_sweep.py --set dev2 --families s9 --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --tag s9if scripts/v2_sweep.py --set dev2 --families s9cal --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9if --tag s9ifcal scripts/v2_train.py --config configs/v2_runs/ouro26-r128-s0.json scripts/v2_train.py --config configs/v2_runs/p1-r128-s0.json scripts/v2_sweep.py --set dev2 --families if --ifaces M4-r128-T2-s0,M5-r128-T2-s0,M6-r128-T2-s0,M1const-r128-T2-s0,M1loop-r128-T2-s0,M1tok-r128-T2-s0,M3-r128-T2-s0-fromM1,M1-r128-T2-s0-cont --tag if_p1
+=== STEP scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r64-T2-s0,M2g-r64-T2-s0,M2d-r64-T2-s0,M3a-r64-T2-s0,M3-r64-T2-s0,M1-r32-T2-s0,M2d-r32-T2-s0,M3-r32-T2-s0,M1-r32-T0-s0-v1lr,M1-r128-T2-s1,M2g-r128-T2-s1,M2d-r128-T2-s1,M3a-r128-T2-s1,M3-r128-T2-s1,M1-r64-T2-s1,M2g-r64-T2-s1,M2d-r64-T2-s1,M3a-r64-T2-s1,M3-r64-T2-s1,M1-r128-T3-s1-v1lr,M1-r128-T3-s1,M3-r128-T3-s1,M1-r128-T0-s1-v1lr,M1-r128-T2-s2,M2g-r128-T2-s2,M2d-r128-T2-s2,M3a-r128-T2-s2,M3-r128-T2-s2,M1-r64-T2-s2,M2g-r64-T2-s2,M2d-r64-T2-s2,M3a-r64-T2-s2,M3-r64-T2-s2,M1-r128-T3-s2-v1lr,M1-r128-T3-s2,M3-r128-T3-s2,M1-r128-T0-s2-v1lr --tag if_seeds
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/LoopRank/scripts/v2_sweep.py", line 315, in <module>
+    main()
+  File "/dataset1/zailong/workspace/LoopRank/scripts/v2_sweep.py", line 246, in main
+    ifaces[(n, w)] = load_interface(CACHE2 / "ifaces" / f"{n}.pt", which=w)[0].eval()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/src/looprank/interfaces.py", line 249, in load_interface
+    obj = torch.load(path, weights_only=False, map_location="cpu")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/dataset1/zailong/workspace/LoopRank/cache/pilot_v2/ifaces/M1-r128-T2-s2.pt'
+=== END rc=1 21s
+=== STEP scripts/v2_lmeval_check.py --n 200
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+HF model type is neither marked as CausalLM or Seq2SeqLM.                     This is expected if your model requires `trust_remote_code=True` but may be an error otherwise.Setting backend to causal
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+Tokenizing inputs:   0%|          | 0/800 [00:00<?, ?it/s]Tokenizing inputs:  94%|█████████▍| 755/800 [00:00<00:00, 7544.40it/s]Tokenizing inputs: 100%|██████████| 800/800 [00:00<00:00, 7577.15it/s]
+Running loglikelihood requests:   0%|          | 0/800 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/800 [00:02<33:55,  2.55s/it]Running loglikelihood requests:   4%|▍         | 33/800 [00:02<00:44, 17.17it/s]Running loglikelihood requests:   8%|▊         | 65/800 [00:02<00:19, 37.83it/s]Running loglikelihood requests:  12%|█▏        | 97/800 [00:02<00:11, 62.17it/s]Running loglikelihood requests:  16%|█▌        | 129/800 [00:03<00:07, 89.74it/s]Running loglikelihood requests:  20%|██        | 161/800 [00:03<00:05, 119.00it/s]Running loglikelihood requests:  24%|██▍       | 193/800 [00:03<00:04, 148.61it/s]Running loglikelihood requests:  28%|██▊       | 225/800 [00:03<00:03, 177.20it/s]Running loglikelihood requests:  32%|███▏      | 257/800 [00:03<00:02, 200.78it/s]Running loglikelihood requests:  36%|███▌      | 289/800 [00:03<00:02, 223.08it/s]Running loglikelihood requests:  40%|████      | 321/800 [00:03<00:02, 238.87it/s]Running loglikelihood requests:  44%|████▍     | 353/800 [00:03<00:01, 247.67it/s]Running loglikelihood requests:  48%|████▊     | 385/800 [00:03<00:01, 258.65it/s]Running loglikelihood requests:  52%|█████▏    | 417/800 [00:04<00:01, 269.19it/s]Running loglikelihood requests:  56%|█████▌    | 449/800 [00:04<00:01, 277.11it/s]Running loglikelihood requests:  60%|██████    | 481/800 [00:04<00:01, 279.59it/s]Running loglikelihood requests:  64%|██████▍   | 513/800 [00:04<00:01, 282.72it/s]Running loglikelihood requests:  68%|██████▊   | 545/800 [00:04<00:00, 282.20it/s]Running loglikelihood requests:  72%|███████▏  | 577/800 [00:04<00:00, 283.57it/s]Running loglikelihood requests:  76%|███████▌  | 609/800 [00:04<00:00, 280.41it/s]Running loglikelihood requests:  80%|████████  | 641/800 [00:04<00:00, 280.25it/s]Running loglikelihood requests:  84%|████████▍ | 673/800 [00:04<00:00, 284.32it/s]Running loglikelihood requests:  88%|████████▊ | 705/800 [00:05<00:00, 278.99it/s]Running loglikelihood requests:  92%|█████████▏| 737/800 [00:05<00:00, 284.74it/s]Running loglikelihood requests:  96%|█████████▌| 769/800 [00:05<00:00, 285.43it/s]Running loglikelihood requests: 100%|██████████| 800/800 [00:05<00:00, 150.53it/s]
+{'lm_eval_version': '0.4.13', 'lm_eval_file': '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py', 'n': 200, 'strings_match': {'query': 1.0, 'choices': 1.0, 'gold': 1.0}, 'use_cache_forced_false': True, 'harness_add_bos_token': False, 'harness_seconds': 5.423029184341431, 'cont_len_equal_frac': 1.0, 'results': {'harness': {'acc': 51.0, 'acc_norm': 63.0}, 'ours_bos': {'acc': 50.0, 'acc_norm': 64.0}, 'ours_nobos': {'acc': 51.0, 'acc_norm': 63.0}, 'harness_vs_ours_bos': {'ll_max_abs_diff': 13.820359200239182, 'll_mean_abs_diff': 0.9858376405865147, 'pred_agree_acc': 0.94, 'pred_agree_acc_norm': 0.95, 'correct_agree_acc_norm': 0.97}, 'harness_vs_ours_nobos': {'ll_max_abs_diff': 0.46017130091786385, 'll_mean_abs_diff': 0.06286575824402461, 'pred_agree_acc': 1.0, 'pred_agree_acc_norm': 1.0, 'correct_agree_acc_norm': 1.0}}, 'elapsed_s': 16.739938020706177}
+=== END rc=0 20s
+=== STEP scripts/v2_sweep.py --set dev2 --families s9 --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --tag s9if
+42 policies on dev2 (['s9'])
+[s9if] batch 1 9.5s
+[s9if] batch 2 17.7s
+[s9if] batch 3 25.9s
+[s9if] batch 4 34.1s
+[s9if] batch 5 42.4s
+[s9if] batch 6 50.6s
+done 66.6287453174591 frozen ok True
+=== END rc=0 69s
+=== STEP scripts/v2_sweep.py --set dev2 --families s9cal --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9if --tag s9ifcal
+13 policies on dev2 (['s9cal'])
+[s9ifcal] batch 1 3.9s
+[s9ifcal] batch 2 6.8s
+[s9ifcal] batch 3 9.6s
+[s9ifcal] batch 4 12.4s
+[s9ifcal] batch 5 15.2s
+[s9ifcal] batch 6 18.1s
+done 35.126423358917236 frozen ok True
+=== END rc=0 38s
+=== STEP scripts/v2_train.py --config configs/v2_runs/ouro26-r128-s0.json
+/dataset1/zailong/workspace/LoopRank/src/looprank/trainer.py:215: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.acc["kl"].append(float(l))
+[ouro26-M1-r128-T2-s0] step 50 train_kl 0.0876 es_kl 0.0766 es_nll 1.8741 gn 0.427 t 44s
+[ouro26-M3-r128-T2-s0] step 50 train_kl 0.0787 es_kl 0.0722 es_nll 1.8713 gn 0.467 t 44s
+[ouro26-M1-r128-T2-s0] step 100 train_kl 0.0699 es_kl 0.0696 es_nll 1.8680 gn 0.139 t 83s
+[ouro26-M3-r128-T2-s0] step 100 train_kl 0.0669 es_kl 0.0687 es_nll 1.8665 gn 0.23 t 83s
+[ouro26-M1-r128-T2-s0] step 150 train_kl 0.0652 es_kl 0.0667 es_nll 1.8665 gn 0.116 t 121s
+[ouro26-M3-r128-T2-s0] step 150 train_kl 0.0637 es_kl 0.0662 es_nll 1.8662 gn 0.189 t 121s
+[ouro26-M1-r128-T2-s0] step 200 train_kl 0.0630 es_kl 0.0650 es_nll 1.8653 gn 0.11 t 160s
+[ouro26-M3-r128-T2-s0] step 200 train_kl 0.0617 es_kl 0.0644 es_nll 1.8644 gn 0.175 t 160s
+[ouro26-M1-r128-T2-s0] step 250 train_kl 0.0617 es_kl 0.0629 es_nll 1.8617 gn 0.0947 t 199s
+[ouro26-M3-r128-T2-s0] step 250 train_kl 0.0612 es_kl 0.0635 es_nll 1.8611 gn 0.169 t 199s
+[ouro26-M1-r128-T2-s0] step 300 train_kl 0.0595 es_kl 0.0618 es_nll 1.8609 gn 0.091 t 238s
+[ouro26-M3-r128-T2-s0] step 300 train_kl 0.0595 es_kl 0.0618 es_nll 1.8624 gn 0.157 t 238s
+[ouro26-M1-r128-T2-s0] step 350 train_kl 0.0576 es_kl 0.0610 es_nll 1.8605 gn 0.0838 t 277s
+[ouro26-M3-r128-T2-s0] step 350 train_kl 0.0575 es_kl 0.0613 es_nll 1.8611 gn 0.147 t 277s
+[ouro26-M1-r128-T2-s0] step 400 train_kl 0.0571 es_kl 0.0599 es_nll 1.8589 gn 0.0814 t 316s
+[ouro26-M3-r128-T2-s0] step 400 train_kl 0.0575 es_kl 0.0611 es_nll 1.8620 gn 0.149 t 316s
+[ouro26-M1-r128-T2-s0] step 450 train_kl 0.0593 es_kl 0.0591 es_nll 1.8590 gn 0.0826 t 355s
+[ouro26-M3-r128-T2-s0] step 450 train_kl 0.0594 es_kl 0.0597 es_nll 1.8599 gn 0.145 t 355s
+[ouro26-M1-r128-T2-s0] step 500 train_kl 0.0575 es_kl 0.0581 es_nll 1.8571 gn 0.0796 t 394s
+[ouro26-M3-r128-T2-s0] step 500 train_kl 0.0579 es_kl 0.0588 es_nll 1.8598 gn 0.146 t 394s
+[ouro26-M1-r128-T2-s0] step 550 train_kl 0.0535 es_kl 0.0574 es_nll 1.8565 gn 0.0684 t 432s
+[ouro26-M3-r128-T2-s0] step 550 train_kl 0.0538 es_kl 0.0580 es_nll 1.8578 gn 0.127 t 432s
+[ouro26-M1-r128-T2-s0] step 600 train_kl 0.0531 es_kl 0.0571 es_nll 1.8562 gn 0.0742 t 471s
+[ouro26-M3-r128-T2-s0] step 600 train_kl 0.0531 es_kl 0.0572 es_nll 1.8574 gn 0.127 t 471s
+[ouro26-M1-r128-T2-s0] step 650 train_kl 0.0522 es_kl 0.0566 es_nll 1.8568 gn 0.0697 t 510s
+[ouro26-M3-r128-T2-s0] step 650 train_kl 0.0522 es_kl 0.0565 es_nll 1.8571 gn 0.119 t 510s
+[ouro26-M1-r128-T2-s0] step 700 train_kl 0.0497 es_kl 0.0558 es_nll 1.8550 gn 0.0648 t 549s
+[ouro26-M3-r128-T2-s0] step 700 train_kl 0.0494 es_kl 0.0563 es_nll 1.8566 gn 0.114 t 549s
+[ouro26-M1-r128-T2-s0] step 750 train_kl 0.0518 es_kl 0.0554 es_nll 1.8548 gn 0.0751 t 588s
+[ouro26-M3-r128-T2-s0] step 750 train_kl 0.0515 es_kl 0.0558 es_nll 1.8557 gn 0.127 t 588s
+[ouro26-M1-r128-T2-s0] step 800 train_kl 0.0505 es_kl 0.0551 es_nll 1.8548 gn 0.0693 t 627s
+[ouro26-M3-r128-T2-s0] step 800 train_kl 0.0502 es_kl 0.0555 es_nll 1.8560 gn 0.124 t 627s
+[ouro26-M1-r128-T2-s0] step 850 train_kl 0.0515 es_kl 0.0549 es_nll 1.8552 gn 0.0725 t 666s
+[ouro26-M3-r128-T2-s0] step 850 train_kl 0.0514 es_kl 0.0551 es_nll 1.8556 gn 0.122 t 666s
+[ouro26-M1-r128-T2-s0] step 900 train_kl 0.0524 es_kl 0.0547 es_nll 1.8551 gn 0.0721 t 704s
+[ouro26-M3-r128-T2-s0] step 900 train_kl 0.0520 es_kl 0.0548 es_nll 1.8555 gn 0.127 t 704s
+[ouro26-M1-r128-T2-s0] step 950 train_kl 0.0500 es_kl 0.0544 es_nll 1.8543 gn 0.0692 t 743s
+[ouro26-M3-r128-T2-s0] step 950 train_kl 0.0495 es_kl 0.0543 es_nll 1.8543 gn 0.123 t 743s
+[ouro26-M1-r128-T2-s0] step 1000 train_kl 0.0512 es_kl 0.0541 es_nll 1.8540 gn 0.0722 t 782s
+[ouro26-M3-r128-T2-s0] step 1000 train_kl 0.0506 es_kl 0.0542 es_nll 1.8543 gn 0.126 t 782s
+ouro26-M1-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.05414720337451554, 'best_nll_step': 1000, 'best_nll': 1.8540477715359742, 'saturation_unproven': True}
+ouro26-M3-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.05415441285374113, 'best_nll_step': 950, 'best_nll': 1.854250137120077, 'saturation_unproven': True}
+done 814.6969125270844 frozen ok True
+=== END rc=0 817s
+=== STEP scripts/v2_train.py --config configs/v2_runs/p1-r128-s0.json
+/dataset1/zailong/workspace/LoopRank/src/looprank/trainer.py:215: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.acc["kl"].append(float(l))
+[M4-r128-T2-s0] step 50 train_kl 0.1023 es_kl 0.0888 es_nll 2.0088 gn 0.255 t 74s
+[M5-r128-T2-s0] step 50 train_kl 0.1072 es_kl 0.0896 es_nll 2.0096 gn 0.309 t 74s
+[M6-r128-T2-s0] step 50 train_kl 0.1034 es_kl 0.0888 es_nll 2.0085 gn 0.261 t 74s
+[M1const-r128-T2-s0] step 50 train_kl 0.1239 es_kl 0.0948 es_nll 2.0136 gn 0.347 t 74s
+[M1loop-r128-T2-s0] step 50 train_kl 0.1250 es_kl 0.0938 es_nll 2.0123 gn 0.358 t 74s
+[M1tok-r128-T2-s0] step 50 train_kl 0.1119 es_kl 0.0909 es_nll 2.0119 gn 0.263 t 74s
+[M3-r128-T2-s0-fromM1] step 50 train_kl 0.0792 es_kl 0.0782 es_nll 1.9971 gn 0.149 t 74s
+[M1-r128-T2-s0-cont] step 50 train_kl 0.0773 es_kl 0.0781 es_nll 1.9972 gn 0.0614 t 74s
+[M4-r128-T2-s0] step 100 train_kl 0.0877 es_kl 0.0855 es_nll 2.0055 gn 0.136 t 142s
+[M5-r128-T2-s0] step 100 train_kl 0.0887 es_kl 0.0871 es_nll 2.0063 gn 0.154 t 142s
+[M6-r128-T2-s0] step 100 train_kl 0.0878 es_kl 0.0857 es_nll 2.0044 gn 0.133 t 142s
+[M1const-r128-T2-s0] step 100 train_kl 0.0916 es_kl 0.0888 es_nll 2.0059 gn 0.102 t 142s
+[M1loop-r128-T2-s0] step 100 train_kl 0.0906 es_kl 0.0872 es_nll 2.0050 gn 0.0999 t 142s
+[M1tok-r128-T2-s0] step 100 train_kl 0.0904 es_kl 0.0869 es_nll 2.0067 gn 0.0768 t 142s
+[M3-r128-T2-s0-fromM1] step 100 train_kl 0.0750 es_kl 0.0775 es_nll 1.9974 gn 0.12 t 142s
+[M1-r128-T2-s0-cont] step 100 train_kl 0.0748 es_kl 0.0774 es_nll 1.9959 gn 0.0495 t 142s
+[M4-r128-T2-s0] step 150 train_kl 0.0834 es_kl 0.0822 es_nll 2.0028 gn 0.117 t 210s
+[M5-r128-T2-s0] step 150 train_kl 0.0841 es_kl 0.0824 es_nll 2.0037 gn 0.129 t 210s
+[M6-r128-T2-s0] step 150 train_kl 0.0837 es_kl 0.0824 es_nll 2.0032 gn 0.119 t 210s
+[M1const-r128-T2-s0] step 150 train_kl 0.0864 es_kl 0.0850 es_nll 2.0025 gn 0.091 t 210s
+[M1loop-r128-T2-s0] step 150 train_kl 0.0848 es_kl 0.0830 es_nll 2.0000 gn 0.0835 t 210s
+[M1tok-r128-T2-s0] step 150 train_kl 0.0857 es_kl 0.0842 es_nll 2.0046 gn 0.0688 t 210s
+[M3-r128-T2-s0-fromM1] step 150 train_kl 0.0781 es_kl 0.0769 es_nll 1.9968 gn 0.118 t 210s
+[M1-r128-T2-s0-cont] step 150 train_kl 0.0776 es_kl 0.0774 es_nll 1.9964 gn 0.0495 t 210s
+[M4-r128-T2-s0] step 200 train_kl 0.0827 es_kl 0.0816 es_nll 2.0014 gn 0.123 t 278s
+[M5-r128-T2-s0] step 200 train_kl 0.0835 es_kl 0.0818 es_nll 2.0024 gn 0.137 t 278s
+[M6-r128-T2-s0] step 200 train_kl 0.0827 es_kl 0.0815 es_nll 2.0005 gn 0.123 t 278s
+[M1const-r128-T2-s0] step 200 train_kl 0.0844 es_kl 0.0824 es_nll 2.0004 gn 0.0821 t 278s
+[M1loop-r128-T2-s0] step 200 train_kl 0.0829 es_kl 0.0813 es_nll 1.9978 gn 0.0808 t 278s
+[M1tok-r128-T2-s0] step 200 train_kl 0.0846 es_kl 0.0820 es_nll 2.0013 gn 0.0673 t 278s
+[M3-r128-T2-s0-fromM1] step 200 train_kl 0.0742 es_kl 0.0753 es_nll 1.9957 gn 0.104 t 278s
+[M1-r128-T2-s0-cont] step 200 train_kl 0.0745 es_kl 0.0757 es_nll 1.9958 gn 0.044 t 278s
+[M4-r128-T2-s0] step 250 train_kl 0.0813 es_kl 0.0806 es_nll 2.0013 gn 0.112 t 345s
+[M5-r128-T2-s0] step 250 train_kl 0.0816 es_kl 0.0804 es_nll 2.0014 gn 0.122 t 346s
+[M6-r128-T2-s0] step 250 train_kl 0.0812 es_kl 0.0807 es_nll 2.0013 gn 0.113 t 346s
+[M1const-r128-T2-s0] step 250 train_kl 0.0823 es_kl 0.0809 es_nll 1.9997 gn 0.0773 t 346s
+[M1loop-r128-T2-s0] step 250 train_kl 0.0809 es_kl 0.0795 es_nll 1.9970 gn 0.0755 t 346s
+[M1tok-r128-T2-s0] step 250 train_kl 0.0820 es_kl 0.0796 es_nll 2.0006 gn 0.0624 t 346s
+[M3-r128-T2-s0-fromM1] step 250 train_kl 0.0740 es_kl 0.0740 es_nll 1.9930 gn 0.1 t 346s
+[M1-r128-T2-s0-cont] step 250 train_kl 0.0746 es_kl 0.0756 es_nll 1.9952 gn 0.0425 t 346s
+[M4-r128-T2-s0] step 300 train_kl 0.0792 es_kl 0.0793 es_nll 2.0019 gn 0.108 t 413s
+[M5-r128-T2-s0] step 300 train_kl 0.0798 es_kl 0.0795 es_nll 2.0023 gn 0.12 t 413s
+[M6-r128-T2-s0] step 300 train_kl 0.0790 es_kl 0.0790 es_nll 2.0012 gn 0.108 t 414s
+[M1const-r128-T2-s0] step 300 train_kl 0.0801 es_kl 0.0798 es_nll 2.0002 gn 0.0734 t 414s
+[M1loop-r128-T2-s0] step 300 train_kl 0.0789 es_kl 0.0788 es_nll 1.9981 gn 0.0724 t 414s
+[M1tok-r128-T2-s0] step 300 train_kl 0.0794 es_kl 0.0791 es_nll 2.0027 gn 0.0603 t 414s
+[M3-r128-T2-s0-fromM1] step 300 train_kl 0.0751 es_kl 0.0735 es_nll 1.9947 gn 0.1 t 414s
+[M1-r128-T2-s0-cont] step 300 train_kl 0.0755 es_kl 0.0749 es_nll 1.9952 gn 0.0407 t 414s
+[M4-r128-T2-s0] step 350 train_kl 0.0758 es_kl 0.0772 es_nll 1.9984 gn 0.102 t 481s
+[M5-r128-T2-s0] step 350 train_kl 0.0762 es_kl 0.0781 es_nll 2.0001 gn 0.113 t 481s
+[M6-r128-T2-s0] step 350 train_kl 0.0758 es_kl 0.0774 es_nll 1.9983 gn 0.103 t 481s
+[M1const-r128-T2-s0] step 350 train_kl 0.0768 es_kl 0.0785 es_nll 1.9960 gn 0.0677 t 481s
+[M1loop-r128-T2-s0] step 350 train_kl 0.0753 es_kl 0.0772 es_nll 1.9961 gn 0.0661 t 481s
+[M1tok-r128-T2-s0] step 350 train_kl 0.0761 es_kl 0.0770 es_nll 1.9980 gn 0.0585 t 482s
+[M3-r128-T2-s0-fromM1] step 350 train_kl 0.0700 es_kl 0.0721 es_nll 1.9927 gn 0.0932 t 482s
+[M1-r128-T2-s0-cont] step 350 train_kl 0.0708 es_kl 0.0738 es_nll 1.9951 gn 0.0381 t 482s
+[M4-r128-T2-s0] step 400 train_kl 0.0763 es_kl 0.0764 es_nll 1.9972 gn 0.101 t 549s
+[M5-r128-T2-s0] step 400 train_kl 0.0772 es_kl 0.0774 es_nll 1.9989 gn 0.111 t 549s
+[M6-r128-T2-s0] step 400 train_kl 0.0764 es_kl 0.0763 es_nll 1.9966 gn 0.101 t 549s
+[M1const-r128-T2-s0] step 400 train_kl 0.0778 es_kl 0.0773 es_nll 1.9955 gn 0.0656 t 549s
+[M1loop-r128-T2-s0] step 400 train_kl 0.0763 es_kl 0.0763 es_nll 1.9951 gn 0.0654 t 549s
+[M1tok-r128-T2-s0] step 400 train_kl 0.0766 es_kl 0.0761 es_nll 1.9957 gn 0.0578 t 549s
+[M3-r128-T2-s0-fromM1] step 400 train_kl 0.0707 es_kl 0.0716 es_nll 1.9919 gn 0.0957 t 549s
+[M1-r128-T2-s0-cont] step 400 train_kl 0.0720 es_kl 0.0728 es_nll 1.9946 gn 0.0381 t 549s
+[M4-r128-T2-s0] step 450 train_kl 0.0773 es_kl 0.0759 es_nll 1.9960 gn 0.0977 t 610s
+[M5-r128-T2-s0] step 450 train_kl 0.0781 es_kl 0.0767 es_nll 1.9977 gn 0.108 t 610s
+[M6-r128-T2-s0] step 450 train_kl 0.0774 es_kl 0.0757 es_nll 1.9950 gn 0.0989 t 610s
+[M1const-r128-T2-s0] step 450 train_kl 0.0784 es_kl 0.0766 es_nll 1.9949 gn 0.0659 t 610s
+[M1loop-r128-T2-s0] step 450 train_kl 0.0770 es_kl 0.0751 es_nll 1.9938 gn 0.0637 t 610s
+[M1tok-r128-T2-s0] step 450 train_kl 0.0769 es_kl 0.0744 es_nll 1.9954 gn 0.0556 t 610s
+[M3-r128-T2-s0-fromM1] step 450 train_kl 0.0695 es_kl 0.0707 es_nll 1.9903 gn 0.0905 t 610s
+[M4-r128-T2-s0] step 500 train_kl 0.0749 es_kl 0.0744 es_nll 1.9954 gn 0.0976 t 671s
+[M5-r128-T2-s0] step 500 train_kl 0.0757 es_kl 0.0755 es_nll 1.9966 gn 0.106 t 671s
+[M6-r128-T2-s0] step 500 train_kl 0.0749 es_kl 0.0742 es_nll 1.9939 gn 0.097 t 671s
+[M1const-r128-T2-s0] step 500 train_kl 0.0764 es_kl 0.0757 es_nll 1.9937 gn 0.0613 t 671s
+[M1loop-r128-T2-s0] step 500 train_kl 0.0750 es_kl 0.0741 es_nll 1.9930 gn 0.061 t 671s
+[M1tok-r128-T2-s0] step 500 train_kl 0.0744 es_kl 0.0733 es_nll 1.9938 gn 0.0531 t 671s
+[M3-r128-T2-s0-fromM1] step 500 train_kl 0.0677 es_kl 0.0695 es_nll 1.9911 gn 0.0852 t 671s
+[M4-r128-T2-s0] step 550 train_kl 0.0720 es_kl 0.0733 es_nll 1.9944 gn 0.0931 t 732s
+[M5-r128-T2-s0] step 550 train_kl 0.0729 es_kl 0.0744 es_nll 1.9953 gn 0.104 t 732s
+[M6-r128-T2-s0] step 550 train_kl 0.0719 es_kl 0.0735 es_nll 1.9934 gn 0.0927 t 732s
+[M1const-r128-T2-s0] step 550 train_kl 0.0732 es_kl 0.0753 es_nll 1.9937 gn 0.0598 t 732s
+[M1loop-r128-T2-s0] step 550 train_kl 0.0720 es_kl 0.0734 es_nll 1.9919 gn 0.0596 t 732s
+[M1tok-r128-T2-s0] step 550 train_kl 0.0716 es_kl 0.0720 es_nll 1.9925 gn 0.0536 t 732s
+[M3-r128-T2-s0-fromM1] step 550 train_kl 0.0691 es_kl 0.0691 es_nll 1.9890 gn 0.0929 t 733s
+[M4-r128-T2-s0] step 600 train_kl 0.0715 es_kl 0.0727 es_nll 1.9935 gn 0.0916 t 793s
+[M5-r128-T2-s0] step 600 train_kl 0.0726 es_kl 0.0738 es_nll 1.9938 gn 0.103 t 793s
+[M6-r128-T2-s0] step 600 train_kl 0.0717 es_kl 0.0726 es_nll 1.9911 gn 0.0943 t 793s
+[M1const-r128-T2-s0] step 600 train_kl 0.0727 es_kl 0.0744 es_nll 1.9916 gn 0.058 t 793s
+[M1loop-r128-T2-s0] step 600 train_kl 0.0714 es_kl 0.0728 es_nll 1.9906 gn 0.0583 t 793s
+[M1tok-r128-T2-s0] step 600 train_kl 0.0707 es_kl 0.0715 es_nll 1.9919 gn 0.0519 t 794s
+[M3-r128-T2-s0-fromM1] step 600 train_kl 0.0667 es_kl 0.0685 es_nll 1.9883 gn 0.0905 t 794s
+[M4-r128-T2-s0] step 650 train_kl 0.0701 es_kl 0.0722 es_nll 1.9932 gn 0.0897 t 854s
+[M5-r128-T2-s0] step 650 train_kl 0.0715 es_kl 0.0733 es_nll 1.9941 gn 0.102 t 854s
+[M6-r128-T2-s0] step 650 train_kl 0.0703 es_kl 0.0720 es_nll 1.9919 gn 0.0911 t 854s
+[M1const-r128-T2-s0] step 650 train_kl 0.0721 es_kl 0.0738 es_nll 1.9926 gn 0.0569 t 854s
+[M1loop-r128-T2-s0] step 650 train_kl 0.0708 es_kl 0.0722 es_nll 1.9910 gn 0.0573 t 855s
+[M1tok-r128-T2-s0] step 650 train_kl 0.0700 es_kl 0.0708 es_nll 1.9916 gn 0.0515 t 855s
+[M3-r128-T2-s0-fromM1] step 650 train_kl 0.0664 es_kl 0.0678 es_nll 1.9887 gn 0.0847 t 855s
+[M4-r128-T2-s0] step 700 train_kl 0.0677 es_kl 0.0713 es_nll 1.9928 gn 0.0893 t 915s
+[M5-r128-T2-s0] step 700 train_kl 0.0691 es_kl 0.0727 es_nll 1.9944 gn 0.0983 t 915s
+[M6-r128-T2-s0] step 700 train_kl 0.0680 es_kl 0.0713 es_nll 1.9919 gn 0.0903 t 915s
+[M1const-r128-T2-s0] step 700 train_kl 0.0697 es_kl 0.0732 es_nll 1.9925 gn 0.0552 t 916s
+[M1loop-r128-T2-s0] step 700 train_kl 0.0684 es_kl 0.0717 es_nll 1.9911 gn 0.0554 t 916s
+[M1tok-r128-T2-s0] step 700 train_kl 0.0671 es_kl 0.0701 es_nll 1.9905 gn 0.0478 t 916s
+[M3-r128-T2-s0-fromM1] step 700 train_kl 0.0656 es_kl 0.0678 es_nll 1.9891 gn 0.0869 t 916s
+[M4-r128-T2-s0] step 750 train_kl 0.0711 es_kl 0.0708 es_nll 1.9921 gn 0.0911 t 976s
+[M5-r128-T2-s0] step 750 train_kl 0.0725 es_kl 0.0720 es_nll 1.9934 gn 0.102 t 976s
+[M6-r128-T2-s0] step 750 train_kl 0.0713 es_kl 0.0706 es_nll 1.9904 gn 0.0927 t 977s
+[M1const-r128-T2-s0] step 750 train_kl 0.0734 es_kl 0.0727 es_nll 1.9919 gn 0.0584 t 977s
+[M1loop-r128-T2-s0] step 750 train_kl 0.0719 es_kl 0.0711 es_nll 1.9904 gn 0.0573 t 977s
+[M1tok-r128-T2-s0] step 750 train_kl 0.0707 es_kl 0.0693 es_nll 1.9897 gn 0.052 t 977s
+[M3-r128-T2-s0-fromM1] step 750 train_kl 0.0642 es_kl 0.0667 es_nll 1.9877 gn 0.0868 t 977s
+[M4-r128-T2-s0] step 800 train_kl 0.0676 es_kl 0.0702 es_nll 1.9910 gn 0.0882 t 1037s
+[M5-r128-T2-s0] step 800 train_kl 0.0688 es_kl 0.0715 es_nll 1.9925 gn 0.0978 t 1038s
+[M6-r128-T2-s0] step 800 train_kl 0.0677 es_kl 0.0702 es_nll 1.9902 gn 0.0884 t 1038s
+[M1const-r128-T2-s0] step 800 train_kl 0.0695 es_kl 0.0722 es_nll 1.9909 gn 0.0552 t 1038s
+[M1loop-r128-T2-s0] step 800 train_kl 0.0681 es_kl 0.0705 es_nll 1.9896 gn 0.0556 t 1038s
+[M1tok-r128-T2-s0] step 800 train_kl 0.0673 es_kl 0.0691 es_nll 1.9904 gn 0.0538 t 1038s
+[M3-r128-T2-s0-fromM1] step 800 train_kl 0.0640 es_kl 0.0663 es_nll 1.9872 gn 0.0846 t 1038s
+[M4-r128-T2-s0] step 850 train_kl 0.0686 es_kl 0.0697 es_nll 1.9916 gn 0.089 t 1099s
+[M5-r128-T2-s0] step 850 train_kl 0.0701 es_kl 0.0710 es_nll 1.9925 gn 0.101 t 1099s
+[M6-r128-T2-s0] step 850 train_kl 0.0690 es_kl 0.0696 es_nll 1.9900 gn 0.0911 t 1099s
+[M1const-r128-T2-s0] step 850 train_kl 0.0709 es_kl 0.0717 es_nll 1.9904 gn 0.0573 t 1099s
+[M1loop-r128-T2-s0] step 850 train_kl 0.0697 es_kl 0.0702 es_nll 1.9894 gn 0.0579 t 1099s
+[M1tok-r128-T2-s0] step 850 train_kl 0.0683 es_kl 0.0683 es_nll 1.9887 gn 0.0506 t 1099s
+[M3-r128-T2-s0-fromM1] step 850 train_kl 0.0633 es_kl 0.0659 es_nll 1.9867 gn 0.0835 t 1099s
+[M4-r128-T2-s0] step 900 train_kl 0.0690 es_kl 0.0693 es_nll 1.9913 gn 0.091 t 1160s
+[M5-r128-T2-s0] step 900 train_kl 0.0705 es_kl 0.0707 es_nll 1.9926 gn 0.104 t 1160s
+[M6-r128-T2-s0] step 900 train_kl 0.0692 es_kl 0.0693 es_nll 1.9898 gn 0.0936 t 1160s
+[M1const-r128-T2-s0] step 900 train_kl 0.0718 es_kl 0.0716 es_nll 1.9905 gn 0.0605 t 1160s
+[M1loop-r128-T2-s0] step 900 train_kl 0.0705 es_kl 0.0701 es_nll 1.9892 gn 0.0602 t 1160s
+[M1tok-r128-T2-s0] step 900 train_kl 0.0688 es_kl 0.0683 es_nll 1.9885 gn 0.0511 t 1160s
+[M3-r128-T2-s0-fromM1] step 900 train_kl 0.0652 es_kl 0.0657 es_nll 1.9865 gn 0.0897 t 1160s
+[M4-r128-T2-s0] step 950 train_kl 0.0662 es_kl 0.0691 es_nll 1.9907 gn 0.0906 t 1221s
+[M5-r128-T2-s0] step 950 train_kl 0.0678 es_kl 0.0704 es_nll 1.9923 gn 0.104 t 1221s
+[M6-r128-T2-s0] step 950 train_kl 0.0665 es_kl 0.0692 es_nll 1.9901 gn 0.0902 t 1221s
+[M1const-r128-T2-s0] step 950 train_kl 0.0689 es_kl 0.0714 es_nll 1.9905 gn 0.0582 t 1221s
+[M1loop-r128-T2-s0] step 950 train_kl 0.0677 es_kl 0.0698 es_nll 1.9890 gn 0.0571 t 1221s
+[M1tok-r128-T2-s0] step 950 train_kl 0.0661 es_kl 0.0679 es_nll 1.9894 gn 0.0502 t 1221s
+[M3-r128-T2-s0-fromM1] step 950 train_kl 0.0644 es_kl 0.0656 es_nll 1.9871 gn 0.085 t 1221s
+[M4-r128-T2-s0] step 1000 train_kl 0.0692 es_kl 0.0689 es_nll 1.9909 gn 0.0919 t 1282s
+[M5-r128-T2-s0] step 1000 train_kl 0.0709 es_kl 0.0703 es_nll 1.9921 gn 0.105 t 1282s
+[M6-r128-T2-s0] step 1000 train_kl 0.0695 es_kl 0.0690 es_nll 1.9900 gn 0.0932 t 1282s
+[M1const-r128-T2-s0] step 1000 train_kl 0.0718 es_kl 0.0712 es_nll 1.9904 gn 0.059 t 1282s
+[M1loop-r128-T2-s0] step 1000 train_kl 0.0704 es_kl 0.0696 es_nll 1.9892 gn 0.0584 t 1282s
+[M1tok-r128-T2-s0] step 1000 train_kl 0.0689 es_kl 0.0676 es_nll 1.9880 gn 0.0522 t 1282s
+[M3-r128-T2-s0-fromM1] step 1000 train_kl 0.0652 es_kl 0.0653 es_nll 1.9864 gn 0.0853 t 1282s
+M4-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.06894367315064671, 'best_nll_step': 950, 'best_nll': 1.990720595865567, 'saturation_unproven': True}
+M5-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.07025931072794994, 'best_nll_step': 1000, 'best_nll': 1.992128555088827, 'saturation_unproven': True}
+M6-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.06897318479832838, 'best_nll_step': 900, 'best_nll': 1.9897799258596043, 'saturation_unproven': True}
+M1const-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.07118765575311889, 'best_nll_step': 850, 'best_nll': 1.9904254532606869, 'saturation_unproven': True}
+M1loop-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.06963312929157175, 'best_nll_step': 950, 'best_nll': 1.988958250519814, 'saturation_unproven': True}
+M1tok-r128-T2-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.06760082879411732, 'best_nll_step': 1000, 'best_nll': 1.9880454404946644, 'saturation_unproven': True}
+M3-r128-T2-s0-fromM1 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.06529848822875499, 'best_nll_step': 1000, 'best_nll': 1.986415407662289, 'saturation_unproven': True}
+M1-r128-T2-s0-cont {'steps_run': 400, 'stop_reason': 'early_stop(patience=8)', 'best_kl_step': 0, 'best_kl': 0.07195079863188085, 'best_nll_step': 0, 'best_nll': 1.9911944842851792, 'saturation_unproven': False}
+done 1301.3880376815796 frozen ok True
+=== END rc=0 1304s
+=== STEP scripts/v2_sweep.py --set dev2 --families if --ifaces M4-r128-T2-s0,M5-r128-T2-s0,M6-r128-T2-s0,M1const-r128-T2-s0,M1loop-r128-T2-s0,M1tok-r128-T2-s0,M3-r128-T2-s0-fromM1,M1-r128-T2-s0-cont --tag if_p1
+21 policies on dev2 (['if'])
+[if_p1] batch 1 6.4s
+[if_p1] batch 2 11.6s
+[if_p1] batch 3 16.7s
+[if_p1] batch 4 21.8s
+[if_p1] batch 5 27.0s
+[if_p1] batch 6 32.1s
+done 51.11203217506409 frozen ok True
+=== END rc=0 55s
+[{"step": "scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r64-T2-s0,M2g-r64-T2-s0,M2d-r64-T2-s0,M3a-r64-T2-s0,M3-r64-T2-s0,M1-r32-T2-s0,M2d-r32-T2-s0,M3-r32-T2-s0,M1-r32-T0-s0-v1lr,M1-r128-T2-s1,M2g-r128-T2-s1,M2d-r128-T2-s1,M3a-r128-T2-s1,M3-r128-T2-s1,M1-r64-T2-s1,M2g-r64-T2-s1,M2d-r64-T2-s1,M3a-r64-T2-s1,M3-r64-T2-s1,M1-r128-T3-s1-v1lr,M1-r128-T3-s1,M3-r128-T3-s1,M1-r128-T0-s1-v1lr,M1-r128-T2-s2,M2g-r128-T2-s2,M2d-r128-T2-s2,M3a-r128-T2-s2,M3-r128-T2-s2,M1-r64-T2-s2,M2g-r64-T2-s2,M2d-r64-T2-s2,M3a-r64-T2-s2,M3-r64-T2-s2,M1-r128-T3-s2-v1lr,M1-r128-T3-s2,M3-r128-T3-s2,M1-r128-T0-s2-v1lr --tag if_seeds", "rc": 1, "seconds": 20.50049114227295}, {"step": "scripts/v2_lmeval_check.py --n 200", "rc": 0, "seconds": 19.72396492958069}, {"step": "scripts/v2_sweep.py --set dev2 --families s9 --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --tag s9if", "rc": 0, "seconds": 69.39614963531494}, {"step": "scripts/v2_sweep.py --set dev2 --families s9cal --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9if --tag s9ifcal", "rc": 0, "seconds": 38.441972732543945}, {"step": "scripts/v2_train.py --config configs/v2_runs/ouro26-r128-s0.json", "rc": 0, "seconds": 817.0166921615601}, {"step": "scripts/v2_train.py --config configs/v2_runs/p1-r128-s0.json", "rc": 0, "seconds": 1304.0016095638275}, {"step": "scripts/v2_sweep.py --set dev2 --families if --ifaces M4-r128-T2-s0,M5-r128-T2-s0,M6-r128-T2-s0,M1const-r128-T2-s0,M1loop-r128-T2-s0,M1tok-r128-T2-s0,M3-r128-T2-s0-fromM1,M1-r128-T2-s0-cont --tag if_p1", "rc": 0, "seconds": 54.53455376625061}]
+END 2026-12-19T16:42:15+08:00

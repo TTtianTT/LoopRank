@@ -1,0 +1,170 @@
+{
+ "config": {
+  "job": "multi-s2",
+  "streams": [
+   {
+    "key": "B",
+    "dataset": "train2",
+    "seed": 2,
+    "bs": 8
+   },
+   {
+    "key": "A",
+    "dataset": "wt_calib_big",
+    "seed": 2,
+    "bs": 8
+   }
+  ],
+  "runs": [
+   {
+    "name": "M1-r128-T2-s2",
+    "family": "M1",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.003
+   },
+   {
+    "name": "M2g-r128-T2-s2",
+    "family": "M2g",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.003,
+    "lr_core": 0.001
+   },
+   {
+    "name": "M2d-r128-T2-s2",
+    "family": "M2d",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.003,
+    "lr_core": 0.01
+   },
+   {
+    "name": "M3a-r128-T2-s2",
+    "family": "M3a",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.001
+   },
+   {
+    "name": "M3-r128-T2-s2",
+    "family": "M3",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.001,
+    "lr_core": 0.003
+   },
+   {
+    "name": "M1-r64-T2-s2",
+    "family": "M1",
+    "r": 64,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.003
+   },
+   {
+    "name": "M2g-r64-T2-s2",
+    "family": "M2g",
+    "r": 64,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.003,
+    "lr_core": 0.001
+   },
+   {
+    "name": "M2d-r64-T2-s2",
+    "family": "M2d",
+    "r": 64,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.003,
+    "lr_core": 0.01
+   },
+   {
+    "name": "M3a-r64-T2-s2",
+    "family": "M3a",
+    "r": 64,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.001
+   },
+   {
+    "name": "M3-r64-T2-s2",
+    "family": "M3",
+    "r": 64,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 1000,
+    "lr_frame": 0.001,
+    "lr_core": 0.003
+   },
+   {
+    "name": "M1-r128-T3-s2-v1lr",
+    "family": "M1",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 4000,
+    "lr_frame": 0.01
+   },
+   {
+    "name": "M1-r128-T3-s2",
+    "family": "M1",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 4000,
+    "lr_frame": 0.003
+   },
+   {
+    "name": "M3-r128-T3-s2",
+    "family": "M3",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 4000,
+    "lr_frame": 0.001,
+    "lr_core": 0.003
+   },
+   {
+    "name": "M1-r128-T0-s2-v1lr",
+    "family": "M1",
+    "r": 128,
+    "init": "pca",
+    "stream": "A",
+    "max_steps": 1000,
+    "lr_frame": 0.01
+   }
+  ],
+  "es_set": "es2",
+  "eval_every": 50,
+  "patience": 8,
+  "group": 4
+ },
+ "elapsed_s": 3834.855931997299,
+ "units_total": 167920.0,
+ "steps_total": 4000,
+ "frozen_backbone_ok": true,
+ "git": {
+  "commit": "5dbbef7acb2673d41cf6cc0e4ad0979f89e2b102",
+  "dirty_files": [
+   "M logs/slurm-l2-multi-s2-87369.out",
+   " M results/pilot_v2/submissions.tsv"
+  ]
+ },
+ "wall_s": 3859.261213541031
+}

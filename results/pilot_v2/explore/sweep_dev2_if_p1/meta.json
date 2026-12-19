@@ -1,0 +1,28 @@
+{
+ "set": "dev2",
+ "families": [
+  "if"
+ ],
+ "git": {
+  "commit": "5dbbef7acb2673d41cf6cc0e4ad0979f89e2b102",
+  "dirty_files": [
+   "M logs/slurm-l2-multi-s2-87369.out",
+   " M results/pilot_v2/submissions.tsv"
+  ]
+ },
+ "frozen_config_sha256": null,
+ "n_policies": 21,
+ "frozen_backbone_ok": true,
+ "ifaces": [
+  "M1-r128-T2-s0-cont",
+  "M1const-r128-T2-s0",
+  "M1loop-r128-T2-s0",
+  "M1tok-r128-T2-s0",
+  "M3-r128-T2-s0-fromM1",
+  "M4-r128-T2-s0",
+  "M5-r128-T2-s0",
+  "M6-r128-T2-s0"
+ ],
+ "s9_ifaces": [],
+ "elapsed_s": 51.04484844207764
+}

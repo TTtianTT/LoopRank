@@ -1,0 +1,37 @@
+[
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r64-T2-s0,M2g-r64-T2-s0,M2d-r64-T2-s0,M3a-r64-T2-s0,M3-r64-T2-s0,M1-r32-T2-s0,M2d-r32-T2-s0,M3-r32-T2-s0,M1-r32-T0-s0-v1lr,M1-r128-T2-s1,M2g-r128-T2-s1,M2d-r128-T2-s1,M3a-r128-T2-s1,M3-r128-T2-s1,M1-r64-T2-s1,M2g-r64-T2-s1,M2d-r64-T2-s1,M3a-r64-T2-s1,M3-r64-T2-s1,M1-r128-T3-s1-v1lr,M1-r128-T3-s1,M3-r128-T3-s1,M1-r128-T0-s1-v1lr,M1-r128-T2-s2,M2g-r128-T2-s2,M2d-r128-T2-s2,M3a-r128-T2-s2,M3-r128-T2-s2,M1-r64-T2-s2,M2g-r64-T2-s2,M2d-r64-T2-s2,M3a-r64-T2-s2,M3-r64-T2-s2,M1-r128-T3-s2-v1lr,M1-r128-T3-s2,M3-r128-T3-s2,M1-r128-T0-s2-v1lr --tag if_seeds",
+  "rc": 1,
+  "seconds": 20.50049114227295
+ },
+ {
+  "step": "scripts/v2_lmeval_check.py --n 200",
+  "rc": 0,
+  "seconds": 19.72396492958069
+ },
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families s9 --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --tag s9if",
+  "rc": 0,
+  "seconds": 69.39614963531494
+ },
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families s9cal --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --s9-only-ifaces --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9if --tag s9ifcal",
+  "rc": 0,
+  "seconds": 38.441972732543945
+ },
+ {
+  "step": "scripts/v2_train.py --config configs/v2_runs/ouro26-r128-s0.json",
+  "rc": 0,
+  "seconds": 817.0166921615601
+ },
+ {
+  "step": "scripts/v2_train.py --config configs/v2_runs/p1-r128-s0.json",
+  "rc": 0,
+  "seconds": 1304.0016095638275
+ },
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families if --ifaces M4-r128-T2-s0,M5-r128-T2-s0,M6-r128-T2-s0,M1const-r128-T2-s0,M1loop-r128-T2-s0,M1tok-r128-T2-s0,M3-r128-T2-s0-fromM1,M1-r128-T2-s0-cont --tag if_p1",
+  "rc": 0,
+  "seconds": 54.53455376625061
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "env": {
+  "time": "2026-12-19 17:01:02",
+  "host": "node04",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87419",
+  "slurm_job_name": "l2-if-seeds",
+  "git": {
+   "commit": "3d4c881ee46e6ec9f6151d5e4a63f7ffbdd5efdd",
+   "dirty_files": [
+    "M logs/slurm-l2-multi-s2-87369.out",
+    " M results/pilot_v2/explore/analysis/stage9.json",
+    " M results/pilot_v2/submissions.tsv"
+   ]
+  },
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA B200",
+  "gpu_count_visible": 1,
+  "cudnn": 91900,
+  "driver": "615.71.09"
+ },
+ "peak_mem_gb": 19.643714904785156,
+ "script": "v2_sweep",
+ "set": "dev2",
+ "tag": "if_seeds"
+}

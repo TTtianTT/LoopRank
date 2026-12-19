@@ -1,0 +1,43 @@
+{
+ "lm_eval_version": "0.4.13",
+ "lm_eval_file": "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py",
+ "n": 200,
+ "strings_match": {
+  "query": 1.0,
+  "choices": 1.0,
+  "gold": 1.0
+ },
+ "use_cache_forced_false": true,
+ "harness_add_bos_token": false,
+ "harness_seconds": 5.423029184341431,
+ "cont_len_equal_frac": 1.0,
+ "results": {
+  "harness": {
+   "acc": 51.0,
+   "acc_norm": 63.0
+  },
+  "ours_bos": {
+   "acc": 50.0,
+   "acc_norm": 64.0
+  },
+  "ours_nobos": {
+   "acc": 51.0,
+   "acc_norm": 63.0
+  },
+  "harness_vs_ours_bos": {
+   "ll_max_abs_diff": 13.820359200239182,
+   "ll_mean_abs_diff": 0.9858376405865147,
+   "pred_agree_acc": 0.94,
+   "pred_agree_acc_norm": 0.95,
+   "correct_agree_acc_norm": 0.97
+  },
+  "harness_vs_ours_nobos": {
+   "ll_max_abs_diff": 0.46017130091786385,
+   "ll_mean_abs_diff": 0.06286575824402461,
+   "pred_agree_acc": 1.0,
+   "pred_agree_acc_norm": 1.0,
+   "correct_agree_acc_norm": 1.0
+  }
+ },
+ "elapsed_s": 16.739938020706177
+}
