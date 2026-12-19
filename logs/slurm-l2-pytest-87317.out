@@ -1,0 +1,40 @@
+JOB 87317 l2-pytest on node04 start 2026-12-19T12:54:31+08:00 (CPU only)
+GIT b17bc0c559d35cdd1d5625680684656a0c896765 dirty=0
+CMD: -m pytest tests -q -x -p no:cacheprovider
+...................................F
+=================================== FAILURES ===================================
+_____________ test_trace_closed_matches_run_policy_and_inject_mode _____________
+
+    def test_trace_closed_matches_run_policy_and_inject_mode():
+        lm, ids, am, ctx, traj = _setup()
+        ctx["valid"] = am.bool()
+        post, pre = natural_with_pre(lm, ctx)
+        U = _U(4, seed=4)
+        pol = Policy("bn", {k: Transition("bottleneck", U=U) for k in (1, 2)})
+        h, st = trace(lm, ctx, post, pre, pol, mode="closed")
+        h2, _ = run_policy(lm, ctx, traj, pol)
+        assert (h - h2).abs().max() < 1e-12
+        hb1, stb1 = trace(lm, ctx, post, pre, Policy("b1", {1: Transition("bottleneck", U=U)}))
+        assert stb1["post_t2_err"] > 0 and "out_t3_err" in stb1
+        hi, sti = trace(lm, ctx, post, pre, pol, mode="inject2")
+        assert (hi - h).abs().max() > 1e-8                       # open-loop injection differs from closed loop
+        # zero update at b1: h'_3 = F(h1) = h2 exactly, so the loop-3 output error equals ‖h2 − h3‖
+        hz, stz = trace(lm, ctx, post, pre, Policy("z", {1: Transition("zero")}))
+        e = float((post[2] - post[3]).norm(dim=-1).sum())
+>       assert abs(stz["out_t3_err"] - e) < 1e-9
+E       assert 2.36048622070939e-06 < 1e-09
+E        +  where 2.36048622070939e-06 = abs((45.42509078979492 - 45.4250884293087))
+
+tests/test_v2.py:287: AssertionError
+=============================== warnings summary ===============================
+tests/test_core.py::test_learned_projector_only_U_changes_and_frozen_backbone
+  /dataset1/zailong/workspace/LoopRank/src/looprank/loops.py:168: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    diag["dyn_energy_kept"] = float(((V @ self.U).square() * w).sum()) if self.rank() else 0.0
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_v2.py::test_trace_closed_matches_run_policy_and_inject_mode
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 35 passed, 1 warning in 8.19s
+srun: error: node04: task 0: Exited with exit code 1

@@ -1,0 +1,13 @@
+JOB 87318 l2-pytest on node04 start 2026-12-19T12:55:46+08:00 (CPU only)
+GIT c02e41aa43b617ec0d66ae2b9b64bd153d47b97c dirty=0
+CMD: -m pytest tests -q -p no:cacheprovider
+....................................                                     [100%]
+=============================== warnings summary ===============================
+tests/test_core.py::test_learned_projector_only_U_changes_and_frozen_backbone
+  /dataset1/zailong/workspace/LoopRank/src/looprank/loops.py:168: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    diag["dyn_energy_kept"] = float(((V @ self.U).square() * w).sum()) if self.rank() else 0.0
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 1 warning in 6.10s
+END 2026-12-19T12:55:54+08:00

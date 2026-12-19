@@ -1,0 +1,22 @@
+submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	dependency	command	log
+2026-12-19T12:46:28+08:00	87313	l2-prep	0	01:00:00	bea8f1b26dc9db62951bff30b657001ebcab134b	0			scripts/v2_prep.py	logs/slurm-l2-prep-87313.out
+2026-12-19T12:54:30+08:00	87317	l2-pytest	0	00:20:00	b17bc0c559d35cdd1d5625680684656a0c896765	0			-m pytest tests -q -x -p no:cacheprovider	logs/slurm-l2-pytest-87317.out
+2026-12-19T12:55:45+08:00	87318	l2-pytest	0	00:20:00	c02e41aa43b617ec0d66ae2b9b64bd153d47b97c	0			-m pytest tests -q -p no:cacheprovider	logs/slurm-l2-pytest-87318.out
+2026-12-19T12:55:49+08:00	87319	l2-smoke	1	00:20:00	c02e41aa43b617ec0d66ae2b9b64bd153d47b97c	0			scripts/v2_smoke.py	logs/slurm-l2-smoke-87319.out
+2026-12-19T12:58:18+08:00	87320	l2-lrprobe	1	00:15:00	3f3eeab4f3c4cb88b11e74121e4b0148283864a6	0			scripts/v2_train.py --config configs/v2_runs/lrprobe.json	logs/slurm-l2-lrprobe-87320.out
+2026-12-19T12:58:19+08:00	87321	l2-s78	1	00:30:00	3f3eeab4f3c4cb88b11e74121e4b0148283864a6	0			scripts/v2_sweep.py --set dev2 --families s7,s8b1 --tag s78	logs/slurm-l2-s78-87321.out
+2026-12-19T13:04:33+08:00	87324	l2-lrprobe2	1	00:12:00	4b5ea968187258f46115d9a39b22cf33552fb5ef	0			scripts/v2_train.py --config configs/v2_runs/lrprobe2.json	logs/slurm-l2-lrprobe2-87324.out
+2026-12-19T13:08:00+08:00	87326	l2-s10A-r128-s0	1	00:45:00	d0d687b087f2aaa25eb330434a84d01637de98f0	0			scripts/v2_train.py --config configs/v2_runs/s10A-r128-s0.json	logs/slurm-l2-s10A-r128-s0-87326.out
+2026-12-19T13:09:04+08:00	87330	l2-lrprobe3	1	00:12:00	d0d687b087f2aaa25eb330434a84d01637de98f0	0			scripts/v2_train.py --config configs/v2_runs/lrprobe3.json	logs/slurm-l2-lrprobe3-87330.out
+2026-12-19T13:09:08+08:00	87331	l2-an-s78	0	00:20:00	d0d687b087f2aaa25eb330434a84d01637de98f0	0			scripts/v2_analyze_dev.py --stages 7,8	logs/slurm-l2-an-s78-87331.out
+2026-12-19T13:13:39+08:00	87336	l2-s9	1	00:25:00	d0d687b087f2aaa25eb330434a84d01637de98f0	0			scripts/v2_sweep.py --set dev2 --families s9 --tag s9	logs/slurm-l2-s9-87336.out
+2026-12-19T13:16:32+08:00	87339	l2-s10B-r128-s0	1	00:40:00	52858317657e10eace209dd4c9e2d94a9a1fe991	0			scripts/v2_train.py --config configs/v2_runs/s10B-r128-s0.json	logs/slurm-l2-s10B-r128-s0-87339.out
+2026-12-19T13:24:33+08:00	87348	l2-s10C-r128-s0	1	01:15:00	4fddb285e6c5717a81514175a1dfb3b40b2ea646	0			scripts/v2_train.py --config configs/v2_runs/s10C-r128-s0.json	logs/slurm-l2-s10C-r128-s0-87348.out
+2026-12-19T13:24:33+08:00	87349	l2-lmeval-setup	0	00:20:00	4fddb285e6c5717a81514175a1dfb3b40b2ea646	0			scripts/v2_lmeval_setup.py	logs/slurm-l2-lmeval-setup-87349.out
+2026-12-19T13:24:33+08:00	87350	l2-prep	0	01:00:00	4fddb285e6c5717a81514175a1dfb3b40b2ea646	0			scripts/v2_prep.py	logs/slurm-l2-prep-87350.out
+2026-12-19T13:27:34+08:00	87351	l2-lmeval-setup	0	00:20:00	0565347b6a6b37f4704e66f409847b8c23981632	0			scripts/v2_lmeval_setup.py	logs/slurm-l2-lmeval-setup-87351.out
+2026-12-19T13:27:38+08:00	87352	l2-an-s9	0	00:15:00	0565347b6a6b37f4704e66f409847b8c23981632	0			scripts/v2_analyze_dev.py --stages 9	logs/slurm-l2-an-s9-87352.out
+2026-12-19T13:31:24+08:00	87353	l2-lmeval-setup	0	00:20:00	61bade3add08e41206df140dd32241d38600895c	0			scripts/v2_lmeval_setup.py	logs/slurm-l2-lmeval-setup-87353.out
+2026-12-19T13:33:09+08:00	87354	l2-lmeval-setup	0	00:20:00	61bade3add08e41206df140dd32241d38600895c	0			scripts/v2_lmeval_setup.py	logs/slurm-l2-lmeval-setup-87354.out
+2026-12-19T13:35:26+08:00	87355	l2-lmeval-setup	0	00:20:00	6bb44f92bd35e5f862481bf34bb573a3e30ec43f	0			scripts/v2_lmeval_setup.py	logs/slurm-l2-lmeval-setup-87355.out
+2026-12-19T13:35:33+08:00	87356	l2-chainA	1	00:50:00	6bb44f92bd35e5f862481bf34bb573a3e30ec43f	0			scripts/v2_chain.py scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r128-T0-s0,M1-r128-T1-s0,M1-r128-T2-s0-v1lr,M1-r128-T2-s0,M2g-r128-T2-s0,M2d-r128-T2-s0,M3a-r128-T2-s0,M3-r128-T2-s0 --v1-learned learned_r32_cpca_x,learned_r64_cpca_big,learned_r128_cpca_big --tag if_r128s0 scripts/v2_sweep.py --set dev2 --families s9upd --tag s9upd scripts/v2_sweep.py --set dev2 --families s9cal --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd --tag s9cal scripts/v2_traj.py --set dev2 --tag traj scripts/v2_hs_diag.py --n 1200 scripts/v2_lmeval_check.py --n 200	logs/slurm-l2-chainA-87356.out

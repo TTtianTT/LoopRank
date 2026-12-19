@@ -1,0 +1,21 @@
+JOB 87324 l2-lrprobe2 on node04 start 2026-12-19T13:04:34+08:00
+GIT 4b5ea968187258f46115d9a39b22cf33552fb5ef dirty=0
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_train.py --config configs/v2_runs/lrprobe2.json
+/dataset1/zailong/workspace/LoopRank/src/looprank/trainer.py:205: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.acc["kl"].append(float(l))
+[probe2-M3-r128-lrf0.003-lrc0.003] step 100 train_kl 0.1283 es_kl 0.0988 es_nll 2.0209 gn 0.445 t 85s
+[probe2-M3-r128-lrf0.001-lrc0.003] step 100 train_kl 0.1140 es_kl 0.0932 es_nll 2.0167 gn 0.449 t 85s
+[probe2-M3a-r128-lrf0.01] step 100 train_kl 0.1473 es_kl 0.1018 es_nll 2.0239 gn 0.409 t 85s
+[probe2-M3a-r128-lrf0.003] step 100 train_kl 0.1183 es_kl 0.0920 es_nll 2.0150 gn 0.314 t 85s
+[probe2-M3-r128-lrf0.003-lrc0.003] step 200 train_kl 0.0940 es_kl 0.0925 es_nll 2.0145 gn 0.0975 t 151s
+[probe2-M3-r128-lrf0.001-lrc0.003] step 200 train_kl 0.0876 es_kl 0.0859 es_nll 2.0086 gn 0.237 t 151s
+[probe2-M3a-r128-lrf0.01] step 200 train_kl 0.0990 es_kl 0.0971 es_nll 2.0186 gn 0.0566 t 151s
+[probe2-M3a-r128-lrf0.003] step 200 train_kl 0.0885 es_kl 0.0871 es_nll 2.0093 gn 0.109 t 151s
+probe2-M3-r128-lrf0.003-lrc0.003 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.09252953949273215, 'best_nll_step': 200, 'best_nll': 2.0145009259188478, 'saturation_unproven': True}
+probe2-M3-r128-lrf0.001-lrc0.003 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08590800141635006, 'best_nll_step': 200, 'best_nll': 2.0085637340806937, 'saturation_unproven': True}
+probe2-M3a-r128-lrf0.01 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.09707588785548499, 'best_nll_step': 200, 'best_nll': 2.0186140504601884, 'saturation_unproven': True}
+probe2-M3a-r128-lrf0.003 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.087064522819743, 'best_nll_step': 200, 'best_nll': 2.0092822110349653, 'saturation_unproven': True}
+done 172.99725222587585 frozen ok True
+END 2026-12-19T13:07:32+08:00

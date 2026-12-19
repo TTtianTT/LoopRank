@@ -1,0 +1,15 @@
+JOB 87313 l2-prep on node04 start 2026-12-19T12:46:29+08:00 (CPU only)
+GIT bea8f1b26dc9db62951bff30b657001ebcab134b dirty=0
+CMD: scripts/v2_prep.py
+wikitext candidates {'n_articles': 29444, 'v1_used': 2080, 'exact_duplicate_dropped': 409, 'duplicate_of_v1_text_dropped': 34, 'candidates': 26921} 51.050188064575195
+qualifying 26374 214.73111772537231
+dev2 192 98112
+es2 64 32704
+confirm2 384 196224
+train2 24576 12558336
+cross2 384 170597
+overlap dev2 {'wt_calib': 0.00556, 'wt_calib_big': 0.01624, 'wt_early': 0.00072, 'wt_dev': 0.00105, 'wt_confirm': 6e-05, 'c4_calib': 0.0, 'c4_dev': 0.0, 'c4_confirm': 0.0, 'es2': 0.00128, 'confirm2': 0.0057, 'train2': 0.04734, 'cross2': 0.0}
+overlap es2 {'wt_calib': 0.00213, 'wt_calib_big': 0.01215, 'wt_early': 0.00019, 'wt_dev': 0.00019, 'wt_confirm': 0.0015, 'c4_calib': 0.0, 'c4_dev': 0.0, 'c4_confirm': 0.0, 'dev2': 0.00229, 'confirm2': 0.00291, 'train2': 0.04885, 'cross2': 0.0}
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** JOB 87313 ON node04 CANCELLED AT 2026-12-19T13:20:48 ***
+slurmstepd: error: *** STEP 87313.0 ON node04 CANCELLED AT 2026-12-19T13:20:48 ***

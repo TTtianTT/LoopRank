@@ -1,0 +1,14 @@
+JOB 87351 l2-lmeval-setup on node04 start 2026-12-19T13:27:35+08:00 (CPU only)
+GIT 0565347b6a6b37f4704e66f409847b8c23981632 dirty=0
+CMD: scripts/v2_lmeval_setup.py
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site lm-eval==0.4.8
+ WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPSConnection(host='pypi.org', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable")': /simple/lm-eval/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPSConnection(host='pypi.org', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable")': /simple/lm-eval/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPSConnection(host='pypi.org', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable")': /simple/lm-eval/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPSConnection(host='pypi.org', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable")': /simple/lm-eval/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPSConnection(host='pypi.org', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable")': /simple/lm-eval/
+ERROR: Could not find a version that satisfies the requirement lm-eval==0.4.8 (from versions: none)
+ERROR: No matching distribution found for lm-eval==0.4.8
+
+{"version_requested": "0.4.8", "installed": [], "failed": [], "lm_eval_pip_rc": 1}
+END 2026-12-19T13:29:00+08:00

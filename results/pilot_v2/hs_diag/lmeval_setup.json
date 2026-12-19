@@ -1,0 +1,12 @@
+{
+ "version_requested": "0.4.13",
+ "installed": [
+  "sacrebleu",
+  "portalocker",
+  "colorama",
+  "lxml"
+ ],
+ "failed": [],
+ "lm_eval_pip_rc": 0,
+ "check": "OK 0.4.13 /dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/__init__.py /dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/transformers/__init__.py"
+}

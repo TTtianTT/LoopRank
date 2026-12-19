@@ -1,0 +1,16 @@
+{
+ "set": "dev2",
+ "families": [
+  "s7",
+  "s8b1"
+ ],
+ "git": {
+  "commit": "3f3eeab4f3c4cb88b11e74121e4b0148283864a6",
+  "dirty_files": []
+ },
+ "n_policies": 401,
+ "frozen_backbone_ok": true,
+ "ifaces": [],
+ "s9_ifaces": [],
+ "elapsed_s": 600.4336993694305
+}

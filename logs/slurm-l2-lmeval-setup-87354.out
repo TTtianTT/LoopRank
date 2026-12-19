@@ -1,0 +1,114 @@
+JOB 87354 l2-lmeval-setup on node04 start 2026-12-19T13:33:11+08:00 (CPU only)
+GIT 61bade3add08e41206df140dd32241d38600895c dirty=0
+CMD: scripts/v2_lmeval_setup.py
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site lm-eval==0.4.8
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/lm_eval-0.4.8-py3-none-any.whl
+Installing collected packages: lm-eval
+Successfully installed lm-eval-0.4.8
+ WARNING: Target directory /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval-0.4.8.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/bin already exists. Specify --upgrade to force replacement.
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 12, in <module>
+    import lm_eval.api.metrics
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/metrics.py", line 10, in <module>
+    import sacrebleu
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/__init__.py", line 21, in <module>
+    from .compat import (
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/compat.py", line 3, in <module>
+    from .metrics import BLEU, CHRF, TER, BLEUScore, CHRFScore, TERScore
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/__init__.py", line 3, in <module>
+    from .bleu import BLEU, BLEUScore   # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/bleu.py", line 8, in <module>
+    from ..utils import my_log, sum_of_lists
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/utils.py", line 639, in <module>
+    from .dataset import DATASETS, SUBSETS  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/dataset/__init__.py", line 28, in <module>
+    from .wmt_xml import WMTXMLDataset
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/dataset/wmt_xml.py", line 3, in <module>
+    import lxml.etree as ET
+ModuleNotFoundError: No module named 'lxml'
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site lxml
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
+Installing collected packages: lxml
+Successfully installed lxml-6.2.1
+ 
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 12, in <module>
+    import lm_eval.api.metrics
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/metrics.py", line 12, in <module>
+    from lm_eval.api.registry import register_aggregation, register_metric
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/registry.py", line 4, in <module>
+    import evaluate as hf_evaluate
+ModuleNotFoundError: No module named 'evaluate'
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site evaluate
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/evaluate-0.4.6-py3-none-any.whl
+Installing collected packages: evaluate
+Successfully installed evaluate-0.4.6
+ WARNING: Target directory /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/bin already exists. Specify --upgrade to force replacement.
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 12, in <module>
+    import lm_eval.api.metrics
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/metrics.py", line 12, in <module>
+    from lm_eval.api.registry import register_aggregation, register_metric
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/registry.py", line 6, in <module>
+    from lm_eval.api.model import LM
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/model.py", line 9, in <module>
+    from sqlitedict import SqliteDict
+ModuleNotFoundError: No module named 'sqlitedict'
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site sqlitedict
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/sqlitedict-2.1.0.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: sqlitedict
+  Building wheel for sqlitedict (pyproject.toml): started
+  Building wheel for sqlitedict (pyproject.toml): finished with status 'done'
+  Created wheel for sqlitedict: filename=sqlitedict-2.1.0-py3-none-any.whl size=16958 sha256=8981d792ff7bfa6bf8acb7cb31fe71dcd3472529dbeeb6791f02583b3f564658
+  Stored in directory: /export/home4/zailong/.cache/pip/wheels/59/27/e3/ed7f963b054a8bf16c923b3ad783168460ec05f35b0fa20421
+Successfully built sqlitedict
+Installing collected packages: sqlitedict
+Successfully installed sqlitedict-2.1.0
+ 
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 15, in <module>
+    import lm_eval.models
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/models/__init__.py", line 1, in <module>
+    from . import (
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/models/hf_vlms.py", line 31, in <module>
+    class HFMultimodalLM(HFLM):
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/models/hf_vlms.py", line 36, in HFMultimodalLM
+    AUTO_MODEL_CLASS = transformers.AutoModelForVision2Seq
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/transformers/utils/import_utils.py", line 2756, in __getattr__
+    raise AttributeError(f"module {self.__name__} has no attribute {name}")
+AttributeError: module transformers has no attribute AutoModelForVision2Seq
+
+{"version_requested": "0.4.8", "installed": ["lxml", "evaluate", "sqlitedict"], "failed": [], "lm_eval_pip_rc": 0, "check_error": "AttributeError: module transformers has no attribute AutoModelForVision2Seq"}
+END 2026-12-19T13:34:29+08:00

@@ -1,0 +1,117 @@
+JOB 87353 l2-lmeval-setup on node04 start 2026-12-19T13:31:35+08:00 (CPU only)
+GIT 61bade3add08e41206df140dd32241d38600895c dirty=0
+CMD: scripts/v2_lmeval_setup.py
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site lm-eval==0.4.8
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/lm_eval-0.4.8-py3-none-any.whl
+Installing collected packages: lm-eval
+Successfully installed lm-eval-0.4.8
+ 
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 12, in <module>
+    import lm_eval.api.metrics
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/metrics.py", line 10, in <module>
+    import sacrebleu
+ModuleNotFoundError: No module named 'sacrebleu'
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site sacrebleu
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/sacrebleu-2.6.0-py3-none-any.whl
+Installing collected packages: sacrebleu
+Successfully installed sacrebleu-2.6.0
+ WARNING: Target directory /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/bin already exists. Specify --upgrade to force replacement.
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 12, in <module>
+    import lm_eval.api.metrics
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/metrics.py", line 10, in <module>
+    import sacrebleu
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/__init__.py", line 21, in <module>
+    from .compat import (
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/compat.py", line 3, in <module>
+    from .metrics import BLEU, CHRF, TER, BLEUScore, CHRFScore, TERScore
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/__init__.py", line 3, in <module>
+    from .bleu import BLEU, BLEUScore   # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/bleu.py", line 8, in <module>
+    from ..utils import my_log, sum_of_lists
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/utils.py", line 10, in <module>
+    import portalocker
+ModuleNotFoundError: No module named 'portalocker'
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site portalocker
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/portalocker-4.5.0-py3-none-any.whl
+Installing collected packages: portalocker
+Successfully installed portalocker-4.5.0
+ 
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 12, in <module>
+    import lm_eval.api.metrics
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/metrics.py", line 10, in <module>
+    import sacrebleu
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/__init__.py", line 21, in <module>
+    from .compat import (
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/compat.py", line 3, in <module>
+    from .metrics import BLEU, CHRF, TER, BLEUScore, CHRFScore, TERScore
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/__init__.py", line 3, in <module>
+    from .bleu import BLEU, BLEUScore   # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/bleu.py", line 8, in <module>
+    from ..utils import my_log, sum_of_lists
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/utils.py", line 16, in <module>
+    import colorama
+ModuleNotFoundError: No module named 'colorama'
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site colorama
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+Processing ./.venv-lmeval/wheels/colorama-0.4.6-py2.py3-none-any.whl
+Installing collected packages: colorama
+Successfully installed colorama-0.4.6
+ 
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -c import sys; sys.path.insert(0, '/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site'); import lm_eval; from lm_eval.models.huggingface import HFLM; from lm_eval.api.instance import Instance; from lm_eval.tasks.hellaswag import utils as U; import torch, transformers; print('OK', lm_eval.__version__ if hasattr(lm_eval, '__version__') else '?', torch.__file__, transformers.__file__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/evaluator.py", line 12, in <module>
+    import lm_eval.api.metrics
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/lm_eval/api/metrics.py", line 10, in <module>
+    import sacrebleu
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/__init__.py", line 21, in <module>
+    from .compat import (
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/compat.py", line 3, in <module>
+    from .metrics import BLEU, CHRF, TER, BLEUScore, CHRFScore, TERScore
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/__init__.py", line 3, in <module>
+    from .bleu import BLEU, BLEUScore   # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/metrics/bleu.py", line 8, in <module>
+    from ..utils import my_log, sum_of_lists
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/utils.py", line 639, in <module>
+    from .dataset import DATASETS, SUBSETS  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/dataset/__init__.py", line 28, in <module>
+    from .wmt_xml import WMTXMLDataset
+  File "/dataset1/zailong/workspace/LoopRank/.venv-lmeval/site/sacrebleu/dataset/wmt_xml.py", line 3, in <module>
+    import lxml.etree as ET
+ModuleNotFoundError: No module named 'lxml'
+
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m pip install --disable-pip-version-check --no-deps --no-index --no-build-isolation --find-links /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels --target /dataset1/zailong/workspace/LoopRank/.venv-lmeval/site lxml
+Looking in links: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/wheels
+ ERROR: Could not find a version that satisfies the requirement lxml (from versions: none)
+ERROR: No matching distribution found for lxml
+
+{"version_requested": "0.4.8", "installed": ["sacrebleu", "portalocker", "colorama"], "failed": ["lxml"], "lm_eval_pip_rc": 0, "check_error": "ModuleNotFoundError: No module named 'lxml'"}
+END 2026-12-19T13:32:27+08:00

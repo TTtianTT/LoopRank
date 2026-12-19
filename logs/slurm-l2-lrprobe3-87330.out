@@ -1,0 +1,33 @@
+JOB 87330 l2-lrprobe3 on node04 start 2026-12-19T13:09:05+08:00
+GIT d0d687b087f2aaa25eb330434a84d01637de98f0 dirty=0
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_train.py --config configs/v2_runs/lrprobe3.json
+/dataset1/zailong/workspace/LoopRank/src/looprank/trainer.py:205: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.acc["kl"].append(float(l))
+[probe3-M1-r128-lrf0.003] step 100 train_kl 0.1126 es_kl 0.0884 es_nll 2.0099 gn 0.267 t 126s
+[probe3-M1-r128-lrf0.001] step 100 train_kl 0.1131 es_kl 0.0936 es_nll 2.0170 gn 0.412 t 126s
+[probe3-M2g-r128-lrf0.003-lrc0.001] step 100 train_kl 0.1121 es_kl 0.0888 es_nll 2.0107 gn 0.263 t 126s
+[probe3-M2g-r128-lrf0.001-lrc0.001] step 100 train_kl 0.1121 es_kl 0.0925 es_nll 2.0153 gn 0.403 t 126s
+[probe3-M2d-r128-lrf0.003-lrc0.01] step 100 train_kl 0.1102 es_kl 0.0876 es_nll 2.0084 gn 0.252 t 126s
+[probe3-M2d-r128-lrf0.001-lrc0.01] step 100 train_kl 0.1083 es_kl 0.0891 es_nll 2.0110 gn 0.347 t 126s
+[probe3-M3a-r128-lrf0.001] step 100 train_kl 0.1125 es_kl 0.0931 es_nll 2.0162 gn 0.431 t 126s
+[probe3-M3-r128-lrf0.0003-lrc0.003] step 100 train_kl 0.1153 es_kl 0.0955 es_nll 2.0186 gn 0.503 t 126s
+[probe3-M1-r128-lrf0.003] step 200 train_kl 0.0854 es_kl 0.0840 es_nll 2.0049 gn 0.101 t 247s
+[probe3-M1-r128-lrf0.001] step 200 train_kl 0.0892 es_kl 0.0878 es_nll 2.0107 gn 0.255 t 247s
+[probe3-M2g-r128-lrf0.003-lrc0.001] step 200 train_kl 0.0856 es_kl 0.0846 es_nll 2.0057 gn 0.101 t 247s
+[probe3-M2g-r128-lrf0.001-lrc0.001] step 200 train_kl 0.0883 es_kl 0.0870 es_nll 2.0095 gn 0.247 t 247s
+[probe3-M2d-r128-lrf0.003-lrc0.01] step 200 train_kl 0.0842 es_kl 0.0832 es_nll 2.0031 gn 0.103 t 247s
+[probe3-M2d-r128-lrf0.001-lrc0.01] step 200 train_kl 0.0850 es_kl 0.0849 es_nll 2.0068 gn 0.185 t 247s
+[probe3-M3a-r128-lrf0.001] step 200 train_kl 0.0875 es_kl 0.0860 es_nll 2.0090 gn 0.238 t 247s
+[probe3-M3-r128-lrf0.0003-lrc0.003] step 200 train_kl 0.0905 es_kl 0.0904 es_nll 2.0139 gn 0.33 t 247s
+probe3-M1-r128-lrf0.003 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08404453673241423, 'best_nll_step': 200, 'best_nll': 2.0048591628699852, 'saturation_unproven': True}
+probe3-M1-r128-lrf0.001 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08775283119216591, 'best_nll_step': 200, 'best_nll': 2.0106877814067086, 'saturation_unproven': True}
+probe3-M2g-r128-lrf0.003-lrc0.001 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08458079843838387, 'best_nll_step': 200, 'best_nll': 2.0057044579791463, 'saturation_unproven': True}
+probe3-M2g-r128-lrf0.001-lrc0.001 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08695537843349628, 'best_nll_step': 200, 'best_nll': 2.009537907729177, 'saturation_unproven': True}
+probe3-M2d-r128-lrf0.003-lrc0.01 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08316165827025172, 'best_nll_step': 200, 'best_nll': 2.0030762435405456, 'saturation_unproven': True}
+probe3-M2d-r128-lrf0.001-lrc0.01 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08492372367246744, 'best_nll_step': 200, 'best_nll': 2.0067918631895183, 'saturation_unproven': True}
+probe3-M3a-r128-lrf0.001 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.08601579087587718, 'best_nll_step': 200, 'best_nll': 2.0089632396362065, 'saturation_unproven': True}
+probe3-M3-r128-lrf0.0003-lrc0.003 {'steps_run': 200, 'stop_reason': 'max_steps', 'best_kl_step': 200, 'best_kl': 0.09037247002708002, 'best_nll_step': 200, 'best_nll': 2.01392589949815, 'saturation_unproven': True}
+done 267.5268771648407 frozen ok True
+END 2026-12-19T13:13:37+08:00

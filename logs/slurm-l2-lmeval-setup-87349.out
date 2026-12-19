@@ -1,0 +1,26 @@
+JOB 87349 l2-lmeval-setup on node04 start 2026-12-19T13:24:35+08:00 (CPU only)
+GIT 4fddb285e6c5717a81514175a1dfb3b40b2ea646 dirty=0
+CMD: scripts/v2_lmeval_setup.py
++ /dataset1/zailong/envs/peft-sft-lab/bin/python -m venv --system-site-packages /dataset1/zailong/workspace/LoopRank/.venv-lmeval
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.12-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /dataset1/zailong/workspace/LoopRank/.venv-lmeval/bin/python3.12
+
+ 
++ /dataset1/zailong/workspace/LoopRank/.venv-lmeval/bin/python -m pip install --disable-pip-version-check lm-eval==0.4.8 -c /dataset1/zailong/workspace/LoopRank/.venv-lmeval/constraints.txt
+ /dataset1/zailong/workspace/LoopRank/.venv-lmeval/bin/python: No module named pip
+
++ /dataset1/zailong/workspace/LoopRank/.venv-lmeval/bin/python -c import lm_eval, torch, transformers; from lm_eval.models.huggingface import HFLM; from lm_eval.tasks.hellaswag.utils import preprocess, process_docs; print('lm_eval', lm_eval.__version__, 'torch', torch.__version__, 'tf', transformers.__version__)
+ Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'lm_eval'
+
+{"version_requested": "0.4.8", "venv_rc": 1, "constraints": ["torch==2.11.0+cu128", "transformers==4.54.1", "datasets==5.0.1", "accelerate==1.14.0", "numpy==2.3.5", "tokenizers==0.21.4", "peft==0.20.0", "safetensors==0.8.0", "huggingface-hub==0.36.2"], "pip_rc": 1, "import_rc": 1}
+END 2026-12-19T13:24:36+08:00

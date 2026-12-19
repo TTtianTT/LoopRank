@@ -1,0 +1,90 @@
+JOB 87326 l2-s10A-r128-s0 on node04 start 2026-12-19T13:08:01+08:00
+GIT d0d687b087f2aaa25eb330434a84d01637de98f0 dirty=0
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_train.py --config configs/v2_runs/s10A-r128-s0.json
+/dataset1/zailong/workspace/LoopRank/src/looprank/trainer.py:205: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.acc["kl"].append(float(l))
+[M1-r128-T0-s0] step 50 train_kl 0.1384 es_kl 0.1004 es_nll 2.0208 gn 0.317 t 28s
+[M1-r128-T1-s0] step 50 train_kl 0.1431 es_kl 0.1007 es_nll 2.0196 gn 0.339 t 28s
+[M1-r128-T0-s0] step 100 train_kl 0.0938 es_kl 0.0931 es_nll 2.0135 gn 0.0513 t 48s
+[M1-r128-T1-s0] step 100 train_kl 0.0937 es_kl 0.0924 es_nll 2.0119 gn 0.0505 t 48s
+[M1-r128-T0-s0] step 150 train_kl 0.0900 es_kl 0.0889 es_nll 2.0079 gn 0.0441 t 68s
+[M1-r128-T1-s0] step 150 train_kl 0.0903 es_kl 0.0889 es_nll 2.0073 gn 0.0467 t 68s
+[M1-r128-T0-s0] step 200 train_kl 0.0849 es_kl 0.0867 es_nll 2.0066 gn 0.042 t 88s
+[M1-r128-T1-s0] step 200 train_kl 0.0852 es_kl 0.0866 es_nll 2.0075 gn 0.042 t 88s
+[M1-r128-T0-s0] step 250 train_kl 0.0834 es_kl 0.0842 es_nll 2.0048 gn 0.0384 t 108s
+[M1-r128-T1-s0] step 250 train_kl 0.0835 es_kl 0.0845 es_nll 2.0052 gn 0.0389 t 108s
+[M1-r128-T0-s0] step 300 train_kl 0.0714 es_kl 0.0816 es_nll 2.0010 gn 0.0281 t 128s
+[M1-r128-T1-s0] step 300 train_kl 0.0720 es_kl 0.0824 es_nll 2.0023 gn 0.0303 t 128s
+[M1-r128-T0-s0] step 350 train_kl 0.0717 es_kl 0.0804 es_nll 2.0004 gn 0.03 t 148s
+[M1-r128-T1-s0] step 350 train_kl 0.0721 es_kl 0.0814 es_nll 2.0009 gn 0.0295 t 148s
+[M1-r128-T0-s0] step 400 train_kl 0.0699 es_kl 0.0797 es_nll 2.0002 gn 0.0295 t 168s
+[M1-r128-T1-s0] step 400 train_kl 0.0704 es_kl 0.0803 es_nll 2.0004 gn 0.0289 t 168s
+[M1-r128-T0-s0] step 450 train_kl 0.0711 es_kl 0.0789 es_nll 1.9996 gn 0.0288 t 188s
+[M1-r128-T1-s0] step 450 train_kl 0.0719 es_kl 0.0791 es_nll 1.9992 gn 0.0285 t 188s
+[M1-r128-T0-s0] step 500 train_kl 0.0700 es_kl 0.0776 es_nll 1.9979 gn 0.0278 t 208s
+[M1-r128-T1-s0] step 500 train_kl 0.0712 es_kl 0.0778 es_nll 1.9973 gn 0.028 t 208s
+[M1-r128-T0-s0] step 550 train_kl 0.0631 es_kl 0.0775 es_nll 1.9988 gn 0.0233 t 228s
+[M1-r128-T1-s0] step 550 train_kl 0.0641 es_kl 0.0777 es_nll 1.9983 gn 0.0235 t 228s
+[M1-r128-T0-s0] step 600 train_kl 0.0627 es_kl 0.0769 es_nll 1.9983 gn 0.0238 t 248s
+[M1-r128-T1-s0] step 600 train_kl 0.0642 es_kl 0.0772 es_nll 1.9979 gn 0.0238 t 248s
+[M1-r128-T0-s0] step 650 train_kl 0.0625 es_kl 0.0765 es_nll 1.9968 gn 0.0235 t 268s
+[M1-r128-T1-s0] step 650 train_kl 0.0641 es_kl 0.0762 es_nll 1.9954 gn 0.0226 t 268s
+[M1-r128-T0-s0] step 700 train_kl 0.0612 es_kl 0.0758 es_nll 1.9966 gn 0.0232 t 288s
+[M1-r128-T1-s0] step 700 train_kl 0.0635 es_kl 0.0759 es_nll 1.9979 gn 0.0235 t 288s
+[M1-r128-T0-s0] step 750 train_kl 0.0613 es_kl 0.0755 es_nll 1.9967 gn 0.0229 t 308s
+[M1-r128-T1-s0] step 750 train_kl 0.0635 es_kl 0.0752 es_nll 1.9957 gn 0.0216 t 308s
+[M1-r128-T0-s0] step 800 train_kl 0.0585 es_kl 0.0755 es_nll 1.9965 gn 0.0209 t 329s
+[M1-r128-T1-s0] step 800 train_kl 0.0595 es_kl 0.0755 es_nll 1.9965 gn 0.0195 t 329s
+[M1-r128-T0-s0] step 850 train_kl 0.0571 es_kl 0.0755 es_nll 1.9967 gn 0.0204 t 349s
+[M1-r128-T1-s0] step 850 train_kl 0.0580 es_kl 0.0749 es_nll 1.9958 gn 0.0191 t 349s
+[M1-r128-T0-s0] step 900 train_kl 0.0563 es_kl 0.0751 es_nll 1.9969 gn 0.0203 t 369s
+[M1-r128-T1-s0] step 900 train_kl 0.0576 es_kl 0.0743 es_nll 1.9953 gn 0.0186 t 369s
+[M1-r128-T0-s0] step 950 train_kl 0.0578 es_kl 0.0749 es_nll 1.9962 gn 0.0207 t 389s
+[M1-r128-T1-s0] step 950 train_kl 0.0600 es_kl 0.0739 es_nll 1.9948 gn 0.0196 t 389s
+[M1-r128-T0-s0] step 1000 train_kl 0.0579 es_kl 0.0748 es_nll 1.9961 gn 0.0207 t 409s
+[M1-r128-T1-s0] step 1000 train_kl 0.0605 es_kl 0.0734 es_nll 1.9949 gn 0.0194 t 409s
+[M1-r128-T1-s0] step 1050 train_kl 0.0572 es_kl 0.0738 es_nll 1.9942 gn 0.0174 t 422s
+[M1-r128-T1-s0] step 1100 train_kl 0.0553 es_kl 0.0737 es_nll 1.9942 gn 0.0181 t 435s
+[M1-r128-T1-s0] step 1150 train_kl 0.0560 es_kl 0.0730 es_nll 1.9943 gn 0.0167 t 449s
+[M1-r128-T1-s0] step 1200 train_kl 0.0565 es_kl 0.0733 es_nll 1.9932 gn 0.0174 t 462s
+[M1-r128-T1-s0] step 1250 train_kl 0.0568 es_kl 0.0729 es_nll 1.9942 gn 0.0172 t 475s
+[M1-r128-T1-s0] step 1300 train_kl 0.0556 es_kl 0.0734 es_nll 1.9944 gn 0.0166 t 489s
+[M1-r128-T1-s0] step 1350 train_kl 0.0530 es_kl 0.0726 es_nll 1.9934 gn 0.0158 t 502s
+[M1-r128-T1-s0] step 1400 train_kl 0.0538 es_kl 0.0728 es_nll 1.9928 gn 0.0152 t 516s
+[M1-r128-T1-s0] step 1450 train_kl 0.0541 es_kl 0.0726 es_nll 1.9931 gn 0.0155 t 529s
+[M1-r128-T1-s0] step 1500 train_kl 0.0541 es_kl 0.0722 es_nll 1.9933 gn 0.0152 t 542s
+[M1-r128-T1-s0] step 1550 train_kl 0.0541 es_kl 0.0720 es_nll 1.9920 gn 0.0149 t 556s
+[M1-r128-T1-s0] step 1600 train_kl 0.0507 es_kl 0.0724 es_nll 1.9934 gn 0.0135 t 569s
+[M1-r128-T1-s0] step 1650 train_kl 0.0517 es_kl 0.0721 es_nll 1.9923 gn 0.014 t 582s
+[M1-r128-T1-s0] step 1700 train_kl 0.0523 es_kl 0.0719 es_nll 1.9919 gn 0.0147 t 596s
+[M1-r128-T1-s0] step 1750 train_kl 0.0531 es_kl 0.0714 es_nll 1.9922 gn 0.0148 t 609s
+[M1-r128-T1-s0] step 1800 train_kl 0.0529 es_kl 0.0714 es_nll 1.9928 gn 0.0144 t 622s
+[M1-r128-T1-s0] step 1850 train_kl 0.0500 es_kl 0.0713 es_nll 1.9926 gn 0.013 t 636s
+[M1-r128-T1-s0] step 1900 train_kl 0.0496 es_kl 0.0717 es_nll 1.9931 gn 0.0134 t 649s
+[M1-r128-T1-s0] step 1950 train_kl 0.0497 es_kl 0.0714 es_nll 1.9912 gn 0.013 t 662s
+[M1-r128-T1-s0] step 2000 train_kl 0.0529 es_kl 0.0714 es_nll 1.9920 gn 0.0138 t 676s
+[M1-r128-T1-s0] step 2050 train_kl 0.0521 es_kl 0.0714 es_nll 1.9923 gn 0.0138 t 689s
+[M1-r128-T1-s0] step 2100 train_kl 0.0475 es_kl 0.0714 es_nll 1.9923 gn 0.0119 t 702s
+[M1-r128-T1-s0] step 2150 train_kl 0.0493 es_kl 0.0713 es_nll 1.9919 gn 0.0124 t 716s
+[M1-r128-T1-s0] step 2200 train_kl 0.0501 es_kl 0.0712 es_nll 1.9922 gn 0.0129 t 729s
+[M1-r128-T1-s0] step 2250 train_kl 0.0508 es_kl 0.0711 es_nll 1.9919 gn 0.013 t 743s
+[M1-r128-T1-s0] step 2300 train_kl 0.0506 es_kl 0.0713 es_nll 1.9919 gn 0.0131 t 756s
+[M1-r128-T1-s0] step 2350 train_kl 0.0476 es_kl 0.0711 es_nll 1.9919 gn 0.0123 t 769s
+[M1-r128-T1-s0] step 2400 train_kl 0.0486 es_kl 0.0711 es_nll 1.9916 gn 0.0118 t 783s
+[M1-r128-T1-s0] step 2450 train_kl 0.0481 es_kl 0.0708 es_nll 1.9927 gn 0.0122 t 796s
+[M1-r128-T1-s0] step 2500 train_kl 0.0488 es_kl 0.0708 es_nll 1.9915 gn 0.0121 t 809s
+[M1-r128-T1-s0] step 2550 train_kl 0.0504 es_kl 0.0705 es_nll 1.9925 gn 0.0127 t 823s
+[M1-r128-T1-s0] step 2600 train_kl 0.0474 es_kl 0.0708 es_nll 1.9925 gn 0.0114 t 836s
+[M1-r128-T1-s0] step 2650 train_kl 0.0466 es_kl 0.0707 es_nll 1.9926 gn 0.0112 t 849s
+[M1-r128-T1-s0] step 2700 train_kl 0.0471 es_kl 0.0707 es_nll 1.9920 gn 0.0118 t 863s
+[M1-r128-T1-s0] step 2750 train_kl 0.0490 es_kl 0.0706 es_nll 1.9922 gn 0.0122 t 876s
+[M1-r128-T1-s0] step 2800 train_kl 0.0491 es_kl 0.0705 es_nll 1.9916 gn 0.0128 t 889s
+[M1-r128-T1-s0] step 2850 train_kl 0.0470 es_kl 0.0706 es_nll 1.9917 gn 0.0111 t 903s
+[M1-r128-T1-s0] step 2900 train_kl 0.0462 es_kl 0.0709 es_nll 1.9915 gn 0.0109 t 916s
+[M1-r128-T1-s0] step 2950 train_kl 0.0477 es_kl 0.0706 es_nll 1.9924 gn 0.0113 t 929s
+M1-r128-T0-s0 {'steps_run': 1000, 'stop_reason': 'max_steps', 'best_kl_step': 1000, 'best_kl': 0.07477506499467763, 'best_nll_step': 1000, 'best_nll': 1.996076012777489, 'saturation_unproven': True}
+M1-r128-T1-s0 {'steps_run': 2950, 'stop_reason': 'early_stop(patience=8)', 'best_kl_step': 2550, 'best_kl': 0.07052553703173732, 'best_nll_step': 1950, 'best_nll': 1.9912360503015687, 'saturation_unproven': False}
+done 951.5591094493866 frozen ok True
+END 2026-12-19T13:23:57+08:00

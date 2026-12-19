@@ -1,0 +1,19 @@
+JOB 87350 l2-prep on node04 start 2026-12-19T13:33:11+08:00 (CPU only)
+GIT 61bade3add08e41206df140dd32241d38600895c dirty=0
+CMD: scripts/v2_prep.py
+wikitext candidates {'n_articles': 29444, 'v1_used': 2080, 'exact_duplicate_dropped': 409, 'duplicate_of_v1_text_dropped': 34, 'candidates': 26921} 51.381715059280396
+qualifying 26374 221.58231782913208
+dev2 192 98112
+es2 64 32704
+confirm2 384 196224
+train2 24576 12558336
+cross2 384 170597
+overlap dev2 {'wt_calib': 0.00556, 'wt_calib_big': 0.01624, 'wt_early': 0.00072, 'wt_dev': 0.00105, 'wt_confirm': 6e-05, 'c4_calib': 0.0, 'c4_dev': 0.0, 'c4_confirm': 0.0, 'es2': 0.00128, 'confirm2': 0.0057, 'train2': 0.04734, 'cross2': 0.0}
+overlap es2 {'wt_calib': 0.00213, 'wt_calib_big': 0.01215, 'wt_early': 0.00019, 'wt_dev': 0.00019, 'wt_confirm': 0.0015, 'c4_calib': 0.0, 'c4_dev': 0.0, 'c4_confirm': 0.0, 'dev2': 0.00229, 'confirm2': 0.00291, 'train2': 0.04885, 'cross2': 0.0}
+overlap confirm2 {'wt_calib': 0.00398, 'wt_calib_big': 0.01052, 'wt_early': 6e-05, 'wt_dev': 0.00187, 'wt_confirm': 0.00014, 'c4_calib': 0.0, 'c4_dev': 0.0, 'c4_confirm': 0.0, 'dev2': 0.00377, 'es2': 0.00103, 'train2': 0.03708, 'cross2': 0.0}
+overlap cross2 {'wt_calib': 4e-05, 'wt_calib_big': 4e-05, 'wt_early': 0.0, 'wt_dev': 0.0, 'wt_confirm': 0.0, 'c4_calib': 0.0, 'c4_dev': 0.0, 'c4_confirm': 0.0, 'dev2': 0.0, 'es2': 0.0, 'confirm2': 0.0, 'train2': 7e-05}
+mc hellaswag {'n_items': 3000, 'source_items': 39905, 'identical_item_in_v1_dropped': 0, 'same_context_as_v1_item': 14, 'context_prefix_mismatch': 0, 'n_choices_total': 12000, 'n_tokens_total': 940412, 'file': 'data/processed/mc2_hellaswag.jsonl.gz', 'sha256': '327253ce398548d3ea537523239348fb8dd94846aa49752ed3545edc1be10b5a', 'source': '/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/Rowan___hellaswag/default/0.0.0/218ec52e09a7e7462a5400043bb9a69a41d06b76/hellaswag-train.arrow'}
+mc piqa {'n_items': 2000, 'source_items': 16113, 'identical_item_in_v1_dropped': 2, 'same_context_as_v1_item': 552, 'context_prefix_mismatch': 0, 'n_choices_total': 4000, 'n_tokens_total': 150878, 'file': 'data/processed/mc2_piqa.jsonl.gz', 'sha256': 'fdc760ab63adde95b0707b2a764908fbb837ea48ba234a790d4fd18b6b25fd91', 'source': '/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/downloads/extracted/fa7862e2793861061aee23a41f80718591fb8a92bb11fee23ac215b832a5f5e9/physicaliqa-train-dev/train.jsonl'}
+mc arc_easy {'n_items': 2819, 'source_items': 2821, 'identical_item_in_v1_dropped': 2, 'same_context_as_v1_item': 8, 'context_prefix_mismatch': 0, 'n_choices_total': 11275, 'n_tokens_total': 363675, 'file': 'data/processed/mc2_arc_easy.jsonl.gz', 'sha256': 'f60ae2780ad6df772ccfb507c35a2fef7f048190105ed5c7d6d8eaa7604b3eaf', 'source': '/dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/allenai___ai2_arc/ARC-Easy/0.0.0/210d026faf9955653af8916fad021475a3f00453/ai2_arc-train.arrow + /dataset1/zailong/cache/peft-sft-lab/huggingface/datasets/allenai___ai2_arc/ARC-Easy/0.0.0/210d026faf9955653af8916fad021475a3f00453/ai2_arc-validation.arrow'}
+done 240.7919852733612
+END 2026-12-19T13:37:18+08:00

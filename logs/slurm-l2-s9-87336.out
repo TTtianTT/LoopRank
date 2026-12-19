@@ -1,0 +1,13 @@
+JOB 87336 l2-s9 on node04 start 2026-12-19T13:13:40+08:00
+GIT d0d687b087f2aaa25eb330434a84d01637de98f0 dirty=0
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_sweep.py --set dev2 --families s9 --tag s9
+114 policies on dev2 (['s9'])
+[s9] batch 1 30.8s
+[s9] batch 2 53.3s
+[s9] batch 3 75.8s
+[s9] batch 4 98.3s
+[s9] batch 5 120.7s
+[s9] batch 6 143.2s
+done 164.5136170387268 frozen ok True
+END 2026-12-19T13:16:30+08:00

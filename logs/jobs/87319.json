@@ -1,0 +1,23 @@
+{
+ "env": {
+  "time": "2026-12-19 12:57:35",
+  "host": "node04",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87319",
+  "slurm_job_name": "l2-smoke",
+  "git": {
+   "commit": "c02e41aa43b617ec0d66ae2b9b64bd153d47b97c",
+   "dirty_files": []
+  },
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA B200",
+  "gpu_count_visible": 1,
+  "cudnn": 91900,
+  "driver": "615.71.09"
+ },
+ "peak_mem_gb": 81.43046617507935,
+ "script": "v2_smoke"
+}

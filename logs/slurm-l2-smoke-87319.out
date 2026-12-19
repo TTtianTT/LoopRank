@@ -1,0 +1,17 @@
+JOB 87319 l2-smoke on node04 start 2026-12-19T12:55:50+08:00
+GIT c02e41aa43b617ec0d66ae2b9b64bd153d47b97c dirty=0
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_smoke.py
+forward {8: {'full4_s': 0.1047228177388509, 'tok_per_s': 39112.77492756417, 'loop_s': 0.026180704434712727}, 16: {'full4_s': 0.20194244384765625, 'tok_per_s': 40566.013978616495, 'loop_s': 0.05048561096191406}, 32: {'full4_s': 0.4141096274058024, 'tok_per_s': 39564.40255358919, 'loop_s': 0.1035274068514506}}
+equivalence {'M1iface_vs_v1_transition_logit_maxabs': 1.375, 'M1iface_vs_v1_transition_rel_l2': 0.009175528772175312, 'M1_pca_init_vs_M1_maxabs': 0.0, 'M2g_pca_init_vs_M1_maxabs': 0.0, 'M2d_pca_init_vs_M1_maxabs': 0.0, 'M3a_pca_init_vs_M1_maxabs': 0.0, 'M3_pca_init_vs_M1_maxabs': 0.0, 'zero_b1_vs_full3_maxabs': 0.0, 'zero_b2_vs_full3_maxabs': 0.0, 'grouped4_vs_single_logp_maxabs': 0.0, 'grouped4_rows_identical_across_runs': 0.0, 'grouped_vs_single_KL': [0.07984799146652222, 0.07984799146652222]}
+/dataset1/zailong/workspace/LoopRank/src/looprank/trainer.py:205: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.acc["kl"].append(float(l))
+bench 1 1 {'s_per_step': 0.33014462391535443, 'peak_mem_gb': 46.038060665130615, 's_per_run_step': 0.33014462391535443}
+bench 2 2 {'s_per_step': 0.4097864627838135, 'peak_mem_gb': 63.72995901107788, 's_per_run_step': 0.20489323139190674}
+bench 4 4 {'s_per_step': 0.7022091746330261, 'peak_mem_gb': 99.10655498504639, 's_per_run_step': 0.17555229365825653}
+bench 4 2 {'s_per_step': 0.6920119921366373, 'peak_mem_gb': 63.738749504089355, 's_per_run_step': 0.17300299803415933}
+bench 6 6 {'s_per_step': 0.9822631080945333, 'peak_mem_gb': 134.5034146308899, 's_per_run_step': 0.16371051801575556}
+bench 6 3 {'s_per_step': 0.9970084627469381, 'peak_mem_gb': 81.43046617507935, 's_per_run_step': 0.1661680771244897}
+done 100.7987859249115
+END 2026-12-19T12:57:36+08:00

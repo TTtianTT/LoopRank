@@ -1,0 +1,24 @@
+{
+ "env": {
+  "time": "2026-12-19 13:07:31",
+  "host": "node04",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87324",
+  "slurm_job_name": "l2-lrprobe2",
+  "git": {
+   "commit": "4b5ea968187258f46115d9a39b22cf33552fb5ef",
+   "dirty_files": []
+  },
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA B200",
+  "gpu_count_visible": 1,
+  "cudnn": 91900,
+  "driver": "615.71.09"
+ },
+ "peak_mem_gb": 75.07314825057983,
+ "script": "v2_train",
+ "job": "lrprobe2"
+}

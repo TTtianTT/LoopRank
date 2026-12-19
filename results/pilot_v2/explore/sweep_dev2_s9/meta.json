@@ -1,0 +1,15 @@
+{
+ "set": "dev2",
+ "families": [
+  "s9"
+ ],
+ "git": {
+  "commit": "d0d687b087f2aaa25eb330434a84d01637de98f0",
+  "dirty_files": []
+ },
+ "n_policies": 114,
+ "frozen_backbone_ok": true,
+ "ifaces": [],
+ "s9_ifaces": [],
+ "elapsed_s": 164.34816694259644
+}

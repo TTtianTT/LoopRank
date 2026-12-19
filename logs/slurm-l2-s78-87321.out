@@ -1,0 +1,13 @@
+JOB 87321 l2-s78 on node04 start 2026-12-19T12:58:19+08:00
+GIT 3f3eeab4f3c4cb88b11e74121e4b0148283864a6 dirty=0
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_sweep.py --set dev2 --families s7,s8b1 --tag s78
+401 policies on dev2 (['s7', 's8b1'])
+[s78] batch 1 93.5s
+[s78] batch 2 186.9s
+[s78] batch 3 280.3s
+[s78] batch 4 373.6s
+[s78] batch 5 466.9s
+[s78] batch 6 560.2s
+done 600.5026137828827 frozen ok True
+END 2026-12-19T13:08:25+08:00
