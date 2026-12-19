@@ -213,7 +213,9 @@ def main():
                 continue
             d = S.diff(m3cfg, rr.cfg.iloc[0])          # > 0: the variant is better than M3
             p1[arm] = {"dnll": float(a_.dnll), "kl": float(a_.kl), "n_trainable": int(rr.n_trainable.iloc[0]),
-                       "M3_minus_variant": d, "eligible": bool(d["lo"] > 0 and a_.tag != "cont")}
+                       "M3_minus_variant": d,
+                       # A7: same budget as M3-T2 only; warm start (2000 cumulative steps) is compared with M1-continued
+                       "eligible": bool(d["lo"] > 0 and a_.tag not in ("cont", "fromM1"))}
         if "M3-r128-T2-fromM1" in p1 and "M1-r128-T2-cont" in p1:
             c = R[(R.arm == "M1-r128-T2-cont") & (R.seed == 0)].cfg.iloc[0]
             w = R[(R.arm == "M3-r128-T2-fromM1") & (R.seed == 0)].cfg.iloc[0]
