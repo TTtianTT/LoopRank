@@ -51,9 +51,9 @@ def fig1():
         SKIPPED.append("fig1")
         return
     t = pd.DataFrame(st["table"])
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.4), gridspec_kw={"width_ratios": [2.1, 1]})
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.2, 4.3), gridspec_kw={"width_ratios": [2.1, 1]})
     show = [("G2", "random projection  x + Pδ", S[0]), ("G4", "orthogonal part only  x + ε", S[7]),
-            ("G5", "aδ + random ⟂ noise, ‖·‖ = ‖ε‖", S[2]), ("G3", "parallel part only  x + aδ", S[3]),
+            ("G5", "aδ + random ⊥ noise, ‖·‖ = ‖ε‖", S[2]), ("G3", "parallel part only  x + aδ", S[3]),
             ("G7", "energy-matched parallel  x + √a δ", S[6])]
     for c, lab, col in show:
         q = t[t.cond == c].sort_values("rank")
@@ -62,17 +62,15 @@ def fig1():
     E = st["E"]
     ax.plot(E["ranks"], E["pred"], "--", color=INK2, lw=1.2, label=f"grid prediction of G2 (held-out R² {E['explained_fraction_heldout']:.2f})")
     ax.axvline(1024, color=INK2, lw=0.8, ls=":")
-    ax.text(1034, ax.get_ylim()[1] * 0.93, "d/2", color=INK2, fontsize=7.5)
-    w = st["worst"]["point_rank"]
-    ax.annotate(f"worst G2: r = {w}", xy=(w, t[(t.cond == "G2") & (t['rank'] == w)].dnll.iloc[0]), xytext=(1350, 0.62),
-                arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.7}, fontsize=7.5, color=INK)
+    ax.text(1040, 0.07, "d/2", color=INK2, fontsize=7.5)
     ax.axhline(st["G1"]["diff"], color=INK2, lw=0.8)
-    ax.text(1700, st["G1"]["diff"] + 0.015, "skip loop-2 update (= 3 loops)", color=INK2, fontsize=7)
+    ax.text(1250, st["G1"]["diff"] + 0.02, "skip loop-2 update (= 3 loops)", color=INK2, fontsize=7)
     ax.set_xlabel("rank r of the Haar projection at b1 (d = 2048)")
     ax.set_ylabel("ΔNLL vs full 4 loops (nats/token, dev2)")
     ax.set_xlim(0, 2048)
-    ax.legend(fontsize=7, loc="upper right")
-    ax.set_title("a  damage of a random projection is carried by its orthogonal error", loc="left", fontsize=9)
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
+    ax.set_title(f"a  random-projection damage follows its orthogonal error (worst r = {st['worst']['point_rank']})",
+                 loc="left", fontsize=9)
     g2 = t[t.cond == "G2"].sort_values("rank")
     ax2.plot(g2["rank"], g2["a"], "-o", color=S[0], ms=3, label="mean a = ‖Pδ‖²/‖δ‖²")
     ax2.plot(g2["rank"], g2["eps_rel2"], "-s", color=S[7], ms=3, label="mean ‖ε‖²/‖δ‖²")
@@ -102,20 +100,20 @@ def fig2():
     for i, b in enumerate(B):
         for j, a in enumerate(A):
             v = Z[i, j]
-            ax.text(a, i, f"{v:.3f}" if abs(v) < 1 else f"{v:.2f}", ha="center", va="center", fontsize=7,
+            ax.text(a, i + 0.3, f"{v:.3f}" if abs(v) < 1 else f"{v:.2f}", ha="center", va="center", fontsize=7,
                     color="white" if v > 0.6 else INK)
     ax.set_xticks(A)
     ax.set_yticks(range(len(B)))
     ax.set_yticklabels([str(b) for b in B])
     ax.set_xlabel("α (parallel coefficient: x + αδ)")
-    ax.set_ylabel("β (orthogonal noise: + β‖δ‖ĝ, ĝ ⟂ δ)")
+    ax.set_ylabel("β (orthogonal noise: + β‖δ‖ĝ, ĝ ⊥ δ)")
     # Haar projection coordinates (a, sqrt(eps_rel2)) mapped onto the β row index by interpolation
     co = np.array(st["E"]["coords_a_beta"])
     yi = np.interp(co[:, 1], B, range(len(B)))
     ax.plot(co[:, 0], yi, "-o", color=S[7], ms=3.5, lw=1.2, label="Haar G2 coordinates (r = 32 … 2016)")
     for (x, y), r in zip(zip(co[:, 0], yi), st["E"]["ranks"]):
-        if r in (128, 512, 768, 1024, 1536):
-            ax.annotate(str(r), (x, y), xytext=(4, 4), textcoords="offset points", fontsize=6.5, color=INK)
+        if r in (128, 512, 1024, 1536):
+            ax.annotate(str(r), (x, y), xytext=(0, -10), textcoords="offset points", fontsize=6.5, color=INK, ha="center")
     ax.grid(False)
     ax.legend(fontsize=7, loc="upper right")
     cb = fig.colorbar(im, ax=ax, shrink=0.85)
@@ -163,7 +161,7 @@ def fig3():
     ax2.set_yticks(y)
     ax2.set_yticklabels([r[0] for r in rows])
     ax2.set_xlabel("interaction I = L11 − L10 − L01 + L00 (nats/token, dev2; >0 super-additive)")
-    ax2.legend(fontsize=7, loc="lower right")
+    ax2.legend(fontsize=7, loc="upper left")
     ax2.set_title("b  non-additivity of compressing b1 and b2", loc="left", fontsize=9)
     fig.tight_layout()
     save(fig, "fig3_depth_nonadditivity")
