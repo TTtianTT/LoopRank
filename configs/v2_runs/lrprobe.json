@@ -1,0 +1,96 @@
+{
+ "job": "lrprobe",
+ "streams": [
+  {
+   "key": "P",
+   "dataset": "train2",
+   "seed": 99,
+   "bs": 8
+  }
+ ],
+ "es_set": "es2",
+ "eval_every": 100,
+ "patience": 99,
+ "group": 4,
+ "runs": [
+  {
+   "name": "probe-M1-r128-lr1e-2",
+   "family": "M1",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01
+  },
+  {
+   "name": "probe-M2g-r128-lrc0.001",
+   "family": "M2g",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01,
+   "lr_core": 0.001
+  },
+  {
+   "name": "probe-M2g-r128-lrc0.01",
+   "family": "M2g",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01,
+   "lr_core": 0.01
+  },
+  {
+   "name": "probe-M2d-r128-lrc0.001",
+   "family": "M2d",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01,
+   "lr_core": 0.001
+  },
+  {
+   "name": "probe-M2d-r128-lrc0.01",
+   "family": "M2d",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01,
+   "lr_core": 0.01
+  },
+  {
+   "name": "probe-M3-r128-lrc0.001",
+   "family": "M3",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01,
+   "lr_core": 0.001
+  },
+  {
+   "name": "probe-M3-r128-lrc0.003",
+   "family": "M3",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01,
+   "lr_core": 0.003
+  },
+  {
+   "name": "probe-M3-r128-lrc0.01",
+   "family": "M3",
+   "r": 128,
+   "init": "pca",
+   "stream": "P",
+   "max_steps": 200,
+   "lr_frame": 0.01,
+   "lr_core": 0.01
+  }
+ ]
+}
