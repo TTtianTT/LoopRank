@@ -1,0 +1,18 @@
+JOB 87367 l2-figs on node04 start 2026-12-19T14:26:35+08:00 (CPU only)
+GIT 9e3d1c1a68989e11299660f7392dfc8992598e99 dirty=7
+CMD: scripts/v2_figures.py
+/dataset1/zailong/workspace/LoopRank/scripts/v2_figures.py:86: UserWarning: Glyph 10178 (\N{PERPENDICULAR}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/dataset1/zailong/workspace/LoopRank/scripts/v2_figures.py:36: UserWarning: Glyph 10178 (\N{PERPENDICULAR}) missing from font(s) DejaVu Sans.
+  fig.savefig(FIG2 / f"{name}.pdf")
+/dataset1/zailong/workspace/LoopRank/scripts/v2_figures.py:37: UserWarning: Glyph 10178 (\N{PERPENDICULAR}) missing from font(s) DejaVu Sans.
+  fig.savefig(FIG2 / f"{name}.png", dpi=300)
+/dataset1/zailong/workspace/LoopRank/scripts/v2_figures.py:124: UserWarning: Glyph 10178 (\N{PERPENDICULAR}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/dataset1/zailong/workspace/LoopRank/scripts/v2_figures.py:36: UserWarning: Glyph 10178 (\N{PERPENDICULAR}) missing from font(s) DejaVu Sans.
+  fig.savefig(FIG2 / f"{name}.pdf")
+/dataset1/zailong/workspace/LoopRank/scripts/v2_figures.py:37: UserWarning: Glyph 10178 (\N{PERPENDICULAR}) missing from font(s) DejaVu Sans.
+  fig.savefig(FIG2 / f"{name}.png", dpi=300)
+made ['fig1_random_rank_damage', 'fig2_parallel_orthogonal_heatmap', 'fig3_depth_nonadditivity', 'fig4_training_scaling', 'fig5_orthogonal_scaled_untied', 'fig6_performance_vs_dimension', 'fig7_performance_vs_parameters']
+skipped ['fig8']
+END 2026-12-19T14:26:46+08:00

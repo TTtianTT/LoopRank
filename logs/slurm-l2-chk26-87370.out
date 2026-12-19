@@ -1,0 +1,6 @@
+JOB 87370 l2-chk26 on node04 start 2026-12-19T14:51:05+08:00 (CPU only)
+GIT a08a4da2278abf545109d0107fe1ef2a5219be26 dirty=2
+CMD: scripts/tmp_chk26.py
+['c2', 'c3', 'c4', 'd0', 'd1', 'd2', 'd3', 'e2', 'e3', 'h0', 'h1', 'h2', 'h3', 'h4', 'u1', 'u2', 'u3']
+torch.Size([2048, 512]) 5.960464477539062e-07
+END 2026-12-19T14:51:22+08:00

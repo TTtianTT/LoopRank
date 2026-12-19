@@ -1,0 +1,5 @@
+JOB 87366 l2-an-s8 on node04 start 2026-12-19T14:25:05+08:00 (CPU only)
+GIT 9e3d1c1a68989e11299660f7392dfc8992598e99 dirty=6
+CMD: scripts/v2_analyze_dev.py --stages 8
+done
+END 2026-12-19T14:25:11+08:00

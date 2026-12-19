@@ -1,0 +1,5 @@
+JOB 87361 l2-an-s9 on node04 start 2026-12-19T14:16:05+08:00 (CPU only)
+GIT 1f414654c3c4caee8ea10db8caa78f663107633e dirty=2
+CMD: scripts/v2_analyze_dev.py --stages 9
+done
+END 2026-12-19T14:16:10+08:00

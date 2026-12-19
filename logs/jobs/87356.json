@@ -1,0 +1,25 @@
+{
+ "env": {
+  "time": "2026-12-19 14:17:50",
+  "host": "node04",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87356",
+  "slurm_job_name": "l2-chainA",
+  "git": {
+   "commit": "cee67bb76f81783a28d72d0510f524fb05530e1a",
+   "dirty_files": [
+    "M logs/slurm-l2-chainA-87356.out"
+   ]
+  },
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA B200",
+  "gpu_count_visible": 1,
+  "cudnn": 91900,
+  "driver": "615.71.09"
+ },
+ "peak_mem_gb": 6.636499881744385,
+ "script": "v2_hs_diag"
+}

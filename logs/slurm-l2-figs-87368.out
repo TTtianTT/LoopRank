@@ -1,0 +1,6 @@
+JOB 87368 l2-figs on node04 start 2026-12-19T14:28:05+08:00 (CPU only)
+GIT e46005cf1a96b2c449b5226852c47ee8cf295820 dirty=7
+CMD: scripts/v2_figures.py
+made ['fig1_random_rank_damage', 'fig2_parallel_orthogonal_heatmap', 'fig3_depth_nonadditivity', 'fig4_training_scaling', 'fig5_orthogonal_scaled_untied', 'fig6_performance_vs_dimension', 'fig7_performance_vs_parameters']
+skipped ['fig8']
+END 2026-12-19T14:28:15+08:00

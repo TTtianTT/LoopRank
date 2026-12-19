@@ -1,0 +1,21 @@
+JOB 87365 l2-multi-s1 on node04 start 2026-12-19T14:49:12+08:00
+GIT a7aec1b57a27cc58304e42a39c8eb64ba9b9b0c6 dirty=7
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_train.py --config configs/v2_runs/multi-s1.json
+/dataset1/zailong/workspace/LoopRank/src/looprank/trainer.py:215: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.acc["kl"].append(float(l))
+[M1-r128-T2-s1] step 50 train_kl 0.1301 es_kl 0.0955 es_nll 2.0170 gn 0.379 t 118s
+[M2g-r128-T2-s1] step 50 train_kl 0.1296 es_kl 0.0953 es_nll 2.0164 gn 0.384 t 118s
+[M2d-r128-T2-s1] step 50 train_kl 0.1285 es_kl 0.0940 es_nll 2.0141 gn 0.367 t 118s
+[M3a-r128-T2-s1] step 50 train_kl 0.1327 es_kl 0.1057 es_nll 2.0282 gn 0.54 t 119s
+[M3-r128-T2-s1] step 50 train_kl 0.1335 es_kl 0.1055 es_nll 2.0268 gn 0.552 t 119s
+[M1-r64-T2-s1] step 50 train_kl 0.1441 es_kl 0.1060 es_nll 2.0254 gn 0.422 t 119s
+[M2g-r64-T2-s1] step 50 train_kl 0.1432 es_kl 0.1063 es_nll 2.0262 gn 0.424 t 119s
+[M2d-r64-T2-s1] step 50 train_kl 0.1384 es_kl 0.1013 es_nll 2.0213 gn 0.378 t 119s
+[M3a-r64-T2-s1] step 50 train_kl 0.1399 es_kl 0.1085 es_nll 2.0294 gn 0.543 t 119s
+[M3-r64-T2-s1] step 50 train_kl 0.1382 es_kl 0.1073 es_nll 2.0259 gn 0.55 t 119s
+[M1-r128-T3-s1-v1lr] step 50 train_kl 0.1411 es_kl 0.0991 es_nll 2.0198 gn 0.333 t 119s
+[M1-r128-T3-s1] step 50 train_kl 0.1301 es_kl 0.0956 es_nll 2.0172 gn 0.381 t 119s
+[M3-r128-T3-s1] step 50 train_kl 0.1336 es_kl 0.1053 es_nll 2.0265 gn 0.559 t 119s
+[M1-r128-T0-s1-v1lr] step 50 train_kl 0.1430 es_kl 0.0993 es_nll 2.0207 gn 0.336 t 119s
