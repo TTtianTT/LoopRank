@@ -30,10 +30,10 @@ BETAS = [0, 0.1, 0.25, 0.5, 0.75, 1.0]
 CONDS = ["G2", "G3", "G4", "G5", "G5r", "G6", "G7", "G8", "G9"]
 
 
-def sweep_of(*tags, set_="dev2"):
+def sweep_of(*tags, set_="dev2", root=None):
     fr, dg = [], []
     for t in tags:
-        p = EXP / f"sweep_{set_}_{t}"
+        p = (root / f"s9_{set_}_{t}") if root else EXP / f"sweep_{set_}_{t}"
         if (p / "per_doc.parquet").exists():
             a, b = load_sweep(p)
             fr.append(a)
@@ -201,7 +201,19 @@ def stage9(S):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stages", default="7,8")
+    ap.add_argument("--confirm-set", default="", help="Stage 9 (and 7) recheck on a confirmation set (results/pilot_v2/confirm)")
     a = ap.parse_args()
+    if a.confirm_set:
+        root = RES2 / "confirm"
+        S9 = sweep_of("s9", set_=a.confirm_set, root=root)
+        res = {"set": a.confirm_set, "stage9": stage9(S9)}
+        S7 = sweep_of("s9", set_=a.confirm_set, root=root)
+        if S7.has("BASE|full1"):
+            res["stage7_zero_interaction"] = S7.interaction("UPD|zero|b12|r0", "UPD|zero|b1|r0", "UPD|zero|b2|r0")
+            res["full3_dnll"] = S7.diff("BASE|full3", "BASE|full4")
+        write_json(root / "analysis_s9.json", res)
+        print("done")
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     st = a.stages.split(",")
     if "7" in st or "8" in st:

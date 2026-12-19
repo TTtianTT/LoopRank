@@ -212,10 +212,23 @@ def main():
     ap.add_argument("--s9-ifaces", default="", help="v2 run names added as Stage 9 methods (KL-selected checkpoint)")
     ap.add_argument("--calib", default="", help="directory of the s9 sweep used to calibrate LM / KM controls")
     ap.add_argument("--bs", type=int, default=32)
+    ap.add_argument("--confirm", action="store_true", help="Stage 7/9 recheck on confirm2 after the freeze (runs once)")
     a = ap.parse_args()
-    assert a.set not in FORBIDDEN, "confirmation sets are only read by v2_confirm.py"
+    frozen = None
+    if a.confirm:      # pre-registered Stage 7/9 recheck on a confirmation set (PILOT_V2_PLAN.md §11 D), runs once
+        from looprank.common import ROOT
+        from looprank.freeze import verify_frozen
+
+        frozen = verify_frozen(ROOT / "configs" / "pilot_v2_confirm.json")
+        assert set(a.families.split(",")) <= {"s7", "s9", "s9upd", "s9cal"}, "confirm mode: Stage 7/9 families only"
+        assert all("/explore/sweep_dev2_" in d for d in a.calib.split(",") if d), "LM/KM controls are calibrated on dev2"
+        out = RES2 / "confirm" / f"s9_{a.set}_{a.tag}"
+        if (out / "per_doc.parquet").exists():
+            raise SystemExit(f"{out} exists: confirmation runs once")
+    else:
+        assert a.set not in FORBIDDEN, "confirmation sets are only read by v2_confirm.py (or --confirm for Stage 7/9)"
+        out = RES2 / "explore" / f"sweep_{a.set}_{a.tag}"
     t0 = time.time()
-    out = RES2 / "explore" / f"sweep_{a.set}_{a.tag}"
     out.mkdir(parents=True, exist_ok=True)
     model = load_model("ByteDance/Ouro-1.4B")
     fp0 = param_fingerprint(model)
@@ -233,7 +246,8 @@ def main():
     s9if = {n: load_interface(CACHE2 / "ifaces" / f"{n}.pt", which="best_kl")[0].eval() for n in a.s9_ifaces.split(",") if n}
     methods = s9_methods(bank, v1l, s9if) if ({"s9", "s9cal", "s9upd"} & set(fams)) else {}
     betas = calib_betas(a.calib, methods) if "s9cal" in fams else {}
-    meta = {"set": a.set, "families": fams, "git": git_commit()}
+    meta = {"set": a.set, "families": fams, "git": git_commit(),
+            "frozen_config_sha256": frozen["file_sha256"] if frozen else None}
     if "s7" in fams:
         write_json(out / "identities.json", s7_identities(lm, ss))
     if betas:
