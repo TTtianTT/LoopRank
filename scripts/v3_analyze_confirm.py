@@ -244,8 +244,14 @@ def main():
                 rec[s] = e_class(iv["summary"])
         if rec:
             cls = {v["class"] for v in rec.values()}
-            E[cfg] = {"per_seed": rec, "verdict": cls.pop() if len(cls) == 1 and len(rec) == len(SEEDS) else
-                      "INCONSISTENT_ACROSS_SEEDS: " + ",".join(sorted(v["class"] for v in rec.values()))}
+            classes = ",".join(v["class"] for _, v in sorted(rec.items()))
+            if len(rec) < len(SEEDS):
+                verdict = f"INCOMPLETE ({len(rec)} of {len(SEEDS)} seeds): {classes}"
+            elif len(cls) == 1:
+                verdict = cls.pop()
+            else:
+                verdict = "INCONSISTENT_ACROSS_SEEDS: " + classes
+            E[cfg] = {"per_seed": rec, "role": "decision" if cfg in ("B64", "C64") else "exploratory", "verdict": verdict}
     dec["E"] = E
     # ---------------------------------------------------------------- F: efficiency
     F = {"equal_flops_vs_A3FM": {}}
@@ -271,8 +277,10 @@ def main():
     F["training_cost"] = gpu
     eff = RES3 / "confirm" / "efficiency.json"
     F["benchmark"] = json.loads(eff.read_text()) if eff.exists() else None
-    F["verdict_equal_flops"] = any(v["advantage"] for k, v in F["equal_flops_vs_A3FM"].items()
-                                   if k.startswith(f"{PRIM}|") and not k.endswith("|A4"))
+    # only rule-selected low-rank models count (R3: B256 is exploratory and does not enter Decisions A–G)
+    F["verdict_equal_flops"] = any(F["equal_flops_vs_A3FM"].get(f"{PRIM}|{c}", {}).get("advantage", False)
+                                   for c in ("B64", "C64", "D64", "B16"))
+    F["exploratory_B256_equal_flops_advantage"] = F["equal_flops_vs_A3FM"].get(f"{PRIM}|B256", {}).get("advantage")
     dec["F"] = F
     # ---------------------------------------------------------------- downstream
     ds = {}
