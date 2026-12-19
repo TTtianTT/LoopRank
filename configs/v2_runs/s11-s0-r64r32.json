@@ -1,0 +1,109 @@
+{
+ "job": "s11-s0-r64r32",
+ "streams": [
+  {
+   "key": "B",
+   "dataset": "train2",
+   "seed": 0,
+   "bs": 8
+  },
+  {
+   "key": "A",
+   "dataset": "wt_calib_big",
+   "seed": 0,
+   "bs": 8
+  }
+ ],
+ "runs": [
+  {
+   "name": "M1-r64-T2-s0",
+   "family": "M1",
+   "r": 64,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003
+  },
+  {
+   "name": "M2g-r64-T2-s0",
+   "family": "M2g",
+   "r": 64,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003,
+   "lr_core": 0.001
+  },
+  {
+   "name": "M2d-r64-T2-s0",
+   "family": "M2d",
+   "r": 64,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003,
+   "lr_core": 0.01
+  },
+  {
+   "name": "M3a-r64-T2-s0",
+   "family": "M3a",
+   "r": 64,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.001
+  },
+  {
+   "name": "M3-r64-T2-s0",
+   "family": "M3",
+   "r": 64,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.001,
+   "lr_core": 0.003
+  },
+  {
+   "name": "M1-r32-T2-s0",
+   "family": "M1",
+   "r": 32,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003
+  },
+  {
+   "name": "M2d-r32-T2-s0",
+   "family": "M2d",
+   "r": 32,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.003,
+   "lr_core": 0.01
+  },
+  {
+   "name": "M3-r32-T2-s0",
+   "family": "M3",
+   "r": 32,
+   "init": "pca",
+   "stream": "B",
+   "max_steps": 1000,
+   "lr_frame": 0.001,
+   "lr_core": 0.003
+  },
+  {
+   "name": "M1-r32-T0-s0-v1lr",
+   "family": "M1",
+   "r": 32,
+   "init": "pca",
+   "stream": "A",
+   "max_steps": 1000,
+   "lr_frame": 0.01
+  }
+ ],
+ "es_set": "es2",
+ "eval_every": 50,
+ "patience": 8,
+ "group": 4
+}
