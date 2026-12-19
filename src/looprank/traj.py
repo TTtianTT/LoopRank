@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import torch
 
-from .loops import Policy
+from .loops import Policy, _f32
 
 
 def body_pre(lm, x, ctx, t):
@@ -39,7 +39,7 @@ def natural_with_pre(lm, ctx):
 
 
 def _stats(new, ref, w):
-    N, R = new.float(), ref.float()
+    N, R = _f32(new), _f32(ref)
     e = (N - R).norm(dim=-1)
     rn = R.norm(dim=-1)
     cos = (N * R).sum(-1) / (N.norm(dim=-1) * rn + 1e-12)
@@ -50,7 +50,7 @@ def _stats(new, ref, w):
 @torch.no_grad()
 def trace(lm, ctx, post, pre, pol: Policy, mode="closed"):
     """Returns (final post-norm state, {f'{kind}_t{t}_{stat}': sum over valid tokens})."""
-    w = ctx["valid"].float() if ctx.get("valid") is not None else torch.ones(post[0].shape[:2], device=post[0].device)
+    w = ctx["valid"].to(_f32(post[1]).dtype) if ctx.get("valid") is not None else torch.ones(post[0].shape[:2], device=post[0].device)
     aux = {"b": post[1], "h0": post[0], "valid": ctx.get("valid")}
     out = {}
     acts = pol.acts
