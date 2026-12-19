@@ -169,8 +169,206 @@ def fig3():
     save(fig, "fig3_depth_nonadditivity")
 
 
+# ----------------------------------------------------------------------------------------------------- Figure 4
+def fig4():
+    tr = RES2 / "explore" / "train"
+    runs = {"T0 wt_calib_big 1000 (v1 LR)": "M1-r128-T0-s0", "T1 wt_calib_big 4000 (v1 LR)": "M1-r128-T1-s0",
+            "T2 train2 1000 (v1 LR)": "M1-r128-T2-s0-v1lr", "T3 train2 4000 (v1 LR)": "M1-r128-T3-s0-v1lr",
+            "T2 train2 1000 (LR 3e-3)": "M1-r128-T2-s0", "T3 train2 4000 (LR 3e-3)": "M1-r128-T3-s0"}
+    cols = [S[0], S[1], S[2], S[6], S[3], S[7]]
+    have = {k: jload(tr / f"{v}.json") for k, v in runs.items()}
+    if not any(have.values()):
+        SKIPPED.append("fig4")
+        return
+    arms = pd.read_csv(AN / "arms.csv") if (AN / "arms.csv").exists() else None
+    fig, axs = plt.subplots(1, 3, figsize=(11.5, 3.5))
+    for (lab, d), c in zip(have.items(), cols):
+        if not d:
+            continue
+        cur = [x for x in d["curve"] if x.get("es_kl") is not None]
+        st = [x["step"] for x in cur]
+        axs[0].plot(st, [x["es_kl"] for x in cur], "-", color=c, label=lab, lw=1.3)
+        axs[0].plot(d["best_kl_step"], d["best_kl"], "o", color=c, ms=4)
+        gp = [(x["step"], x["gap"]) for x in cur if x.get("gap") is not None]
+        if gp:
+            axs[1].plot(*zip(*gp), "-", color=c, lw=1.2)
+    axs[0].set_xscale("log")
+    axs[0].set_xlabel("optimizer steps (bs 8 × 512 tokens)")
+    axs[0].set_ylabel("es2 KL(p_full ‖ p_bn)")
+    axs[0].legend(fontsize=6.5)
+    axs[0].set_title("a  M1 r128: held-out KL (dot = selected checkpoint)", loc="left", fontsize=9)
+    axs[1].axhline(0, color=INK2, lw=0.8)
+    axs[1].set_xscale("log")
+    axs[1].set_xlabel("optimizer steps")
+    axs[1].set_ylabel("es2 KL − train KL (overfitting gap)")
+    axs[1].set_title("b  2,048 documents overfit; 24,576 do not", loc="left", fontsize=9)
+    if arms is not None:
+        q = arms[(arms.family == "M1") & (arms.r == 128)].copy()
+        q["lab"] = q.budget + np.where(q.tag.fillna("") == "v1lr", " v1 LR", " LR 3e-3")
+        q = q.sort_values("dnll", ascending=False)
+        y = np.arange(len(q))
+        axs[2].errorbar(q.dnll, y, xerr=[q.dnll - q.dnll_lo, q.dnll_hi - q.dnll], fmt="o", color=S[6], capsize=2)
+        axs[2].set_yticks(y)
+        axs[2].set_yticklabels([f"{l} (n={n})" for l, n in zip(q.lab, q.n_seeds)])
+        axs[2].set_xlabel("dev2 ΔNLL vs full (nats/token)")
+        axs[2].set_title("c  M1 r128 arms on dev2", loc="left", fontsize=9)
+    fig.tight_layout()
+    save(fig, "fig4_training_scaling")
+
+
+def _arms_table():
+    for src, p in (("confirm2", CONF / "arms_confirm2.csv"), ("dev2", AN / "arms.csv")):
+        if p.exists():
+            t = pd.read_csv(p)
+            if "family" not in t:
+                t["family"] = t.arm.str.split("-").str[0]
+                t["r"] = t.arm.str.extract(r"-r(\d+)-")[0].astype(int)
+                t["budget"] = t.arm.str.extract(r"-(T\d)")[0]
+                t["tag"] = t.arm.str.extract(r"-T\d-?(.*)$")[0].fillna("")
+            return src, t
+    return None, None
+
+
+# ----------------------------------------------------------------------------------------------------- Figure 5
+def fig5():
+    src, t = _arms_table()
+    if t is None:
+        SKIPPED.append("fig5")
+        return
+    fams = ["M1", "M2g", "M2d", "M3a", "M3"]
+    lab = {"M1": "M1 orthogonal (tied)", "M2g": "M2g + global scale", "M2d": "M2d + per-direction scale",
+           "M3a": "M3a untied orthonormal", "M3": "M3 untied general low-rank"}
+    t = t[(t.budget == "T2") & (t.tag.fillna("") == "") & t.family.isin(fams)]
+    ranks = sorted(t.r.unique())
+    fig, ax = plt.subplots(figsize=(7.0, 3.5))
+    for k, f in enumerate(fams):
+        q = t[t.family == f].set_index("r").reindex(ranks)
+        x = np.arange(len(ranks)) + (k - 2) * 0.13
+        ax.errorbar(x, q.dnll, yerr=[q.dnll - q.dnll_lo, q.dnll_hi - q.dnll], fmt="o", color=FAM[f], capsize=2, ms=4,
+                    label=lab[f])
+    ax.set_xticks(range(len(ranks)))
+    ax.set_xticklabels([f"r = {r}" for r in ranks])
+    ax.set_ylabel(f"ΔNLL vs full 4 loops ({src})")
+    ax.legend(fontsize=7, ncol=2)
+    ax.set_title("Same rank, same budget (train2, 1000 steps): orthogonal vs scaled vs untied", loc="left", fontsize=9)
+    fig.tight_layout()
+    save(fig, "fig5_orthogonal_scaled_untied")
+
+
+# ----------------------------------------------------------------------------------------------------- Figure 6
+def fig6():
+    src, t = _arms_table()
+    if t is None:
+        SKIPPED.append("fig6")
+        return
+    fig, ax = plt.subplots(figsize=(6.2, 3.6))
+    lm = None
+    if src == "confirm2" and (CONF / "lm_confirm2.csv").exists():
+        lm = pd.read_csv(CONF / "lm_confirm2.csv").set_index("policy")
+    elif (AN / "../analysis/stage10.json").exists():
+        lm = None
+    series = []
+    if lm is not None:
+        series += [("PCA (frozen)", S[0], [(r, lm.loc[f"PCA|r{r}"]) for r in (32, 64, 128) if f"PCA|r{r}" in lm.index]),
+                   ("v1 learned", S[5], [(r, lm.loc[f"V1|r{r}"]) for r in (32, 64, 128) if f"V1|r{r}" in lm.index])]
+    for f, lab in (("M1", "M1 (train2, LR 3e-3)"), ("M3", "M3 untied")):
+        q = t[(t.family == f) & (t.budget == "T2") & (t.tag.fillna("") == "")].sort_values("r")
+        series.append((lab, FAM[f], [(row.r, row) for row in q.itertuples()]))
+    for lab, c, pts in series:
+        if not pts:
+            continue
+        rs = [p[0] for p in pts]
+        R = [p[1]["R"] if isinstance(p[1], pd.Series) else p[1].R for p in pts]
+        lo = [p[1]["R_lo"] if isinstance(p[1], pd.Series) else p[1].R_lo for p in pts]
+        hi = [p[1]["R_hi"] if isinstance(p[1], pd.Series) else p[1].R_hi for p in pts]
+        ax.errorbar(rs, R, yerr=[np.subtract(R, lo), np.subtract(hi, R)], fmt="-o", color=c, label=lab, capsize=2)
+    if lm is not None and "BASE|full3" in lm.index:
+        ax.axhline(lm.loc["BASE|full3", "R"], color=INK, lw=1, ls="--")
+        ax.text(34, lm.loc["BASE|full3", "R"] + 0.01, "full 3 loops (no bottleneck)", fontsize=7, color=INK)
+    ax.axhline(0, color=INK2, lw=0.8)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([32, 64, 128])
+    ax.set_xticklabels(["32", "64", "128"])
+    ax.minorticks_off()
+    ax.set_xlabel("recurrent dynamic dimension r (persistent state is d + r)")
+    ax.set_ylabel(f"retention R ({src})")
+    ax.legend(fontsize=7)
+    ax.set_title("Retention of the loop benefit vs dynamic dimension", loc="left", fontsize=9)
+    fig.tight_layout()
+    save(fig, "fig6_performance_vs_dimension")
+
+
+# ----------------------------------------------------------------------------------------------------- Figure 7
+def fig7():
+    src, t = _arms_table()
+    runs = pd.read_csv(AN / "runs.csv") if (AN / "runs.csv").exists() else None
+    if t is None or runs is None:
+        SKIPPED.append("fig7")
+        return
+    npar = runs.groupby("arm").n_trainable.first()
+    t = t[(t.budget == "T2") & (t.tag.fillna("") == "")].copy()
+    t["n_trainable"] = t.arm.map(npar)
+    fig, ax = plt.subplots(figsize=(6.2, 3.6))
+    mk = {32: "v", 64: "s", 128: "o"}
+    for f in ("M1", "M2g", "M2d", "M3a", "M3"):
+        q = t[t.family == f]
+        for row in q.itertuples():
+            ax.errorbar(row.n_trainable, row.dnll, yerr=[[row.dnll - row.dnll_lo], [row.dnll_hi - row.dnll]],
+                        fmt=mk.get(row.r, "o"), color=FAM[f], capsize=2, ms=5)
+        ax.plot([], [], "o", color=FAM[f], label=f)
+    for r, m in mk.items():
+        ax.plot([], [], m, color=INK2, label=f"r = {r}")
+    ax.set_xscale("log")
+    ax.set_xlabel("trainable parameters of the interface")
+    ax.set_ylabel(f"ΔNLL vs full ({src})")
+    ax.legend(fontsize=7, ncol=2)
+    ax.set_title("Performance vs trainable parameters (equal training budget)", loc="left", fontsize=9)
+    fig.tight_layout()
+    save(fig, "fig7_performance_vs_parameters")
+
+
+# ----------------------------------------------------------------------------------------------------- Figure 8
+def fig8():
+    dec = jload(CONF / "decisions.json")
+    if dec is None or not (CONF / "arms_cross2.csv").exists():
+        SKIPPED.append("fig8")
+        return
+    a2 = pd.read_csv(CONF / "arms_confirm2.csv").set_index("arm")
+    x2 = pd.read_csv(CONF / "arms_cross2.csv").set_index("arm")
+    l2 = pd.read_csv(CONF / "lm_confirm2.csv").set_index("policy")
+    lx = pd.read_csv(CONF / "lm_cross2.csv").set_index("policy")
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.8))
+    pts = [(p, l2.loc[p, "R"], lx.loc[p, "R"], INK2) for p in ("BASE|full3", "PCA|r128", "V1|r128") if p in l2.index and p in lx.index]
+    pts += [(a, a2.loc[a, "R"], x2.loc[a, "R"], FAM.get(a.split("-")[0], INK2)) for a in a2.index if a in x2.index]
+    for lab, rx, ry, c in pts:
+        ax.plot(rx, ry, "o", color=c, ms=4.5)
+        if lab in ("BASE|full3", "PCA|r128", "V1|r128") or "r128-T2" in lab:
+            ax.annotate(lab.replace("BASE|", ""), (rx, ry), xytext=(3, 3), textcoords="offset points", fontsize=6.5)
+    lim = [min(p[1] for p in pts + [("", 0, 0, "")]) - 0.05, 1.0]
+    ax.plot(lim, lim, ":", color=INK2, lw=0.8)
+    ax.set_xlabel("R on confirm2 (WikiText, held out)")
+    ax.set_ylabel("R on cross2 (C4)")
+    ax.set_title("a  cross-corpus replication of retention", loc="left", fontsize=9)
+    md = dec.get("mc_macro_drop", {})
+    rows = [(k, v) for k, v in md.items() if v]
+    rows.sort(key=lambda kv: kv[1]["drop_pp"])
+    y = np.arange(len(rows))
+    ax2.errorbar([v["drop_pp"] for _, v in rows], y, xerr=[[v["drop_pp"] - v["lo"] for _, v in rows],
+                                                          [v["hi"] - v["drop_pp"] for _, v in rows]], fmt="o", color=S[0], capsize=2)
+    ax2.set_yticks(y)
+    ax2.set_yticklabels([k.replace("BASE|", "") for k, _ in rows], fontsize=7)
+    ax2.axvline(0, color=INK2, lw=0.8)
+    for x0, lab in ((1, "Strong Go ≤ 1 pp"), (2, "Go ≤ 2 pp")):
+        ax2.axvline(x0, color=INK2, lw=0.6, ls="--")
+        ax2.text(x0, len(rows) - 0.4, lab, fontsize=6.5, color=INK2, rotation=90, va="top")
+    ax2.set_xlabel("macro-average acc_norm drop vs full (pp; mc2 HellaSwag/PIQA/ARC-E)")
+    ax2.set_title("b  downstream", loc="left", fontsize=9)
+    fig.tight_layout()
+    save(fig, "fig8_cross_corpus_downstream")
+
+
 def main():
-    for f in (fig1, fig2, fig3):
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8):
         try:
             f()
         except Exception as e:  # a figure failure must not hide the others
