@@ -41,6 +41,7 @@ def load(ckpt):
     m = LoopLM(LMConfig(**cfg["lm"]), ArchConfig(**cfg["arch"]), seed=cfg["seed"]).to(dev)
     m.load_state_dict(sd["model"])
     m.eval()
+    m.stack_fn = torch.compile(m.stack, dynamic=False)
     return m, cfg
 
 
@@ -133,55 +134,52 @@ def make_hook(kind, targets, stats, x, state, gen):
                 don = stats["tok_bank"][t][x, slot]
                 out = torch.where((cnt > 0).unsqueeze(-1), don, stats["loop"][t].expand_as(z))
             state.setdefault("inj", []).append((t, out.norm(dim=-1), Fn.cosine_similarity(out, z, dim=-1, eps=1e-8)))
-        state["prev"] = out
+        state["prev"] = z          # S7: the next boundary receives the ORIGINAL previous state (z3 <- z2), not the replaced one
         return out
     return hook
 
 
 @torch.no_grad()
 def run_set(m: LoopLM, es: EvalSet, stats, bs=64, seed=0):
+    """Outer loop over batches, inner loop over interventions: the unintervened log-probs are kept for ONE batch only.
+    Every intervention has its own generator (seed + index), so random draws do not depend on the loop order."""
     nd = es.n_docs
-    res = {}
-    gen = torch.Generator(device="cpu").manual_seed(seed)
     configs = [("S0_orig", None)] + [(k, tg) for k in INTERV for tg in TARGETS if not (k == "S10_static_only" and tg != "both")]
-    orig_pred = {}
-    orig_logp = {}
-    for name, tg in configs:
-        key = name if tg is None else f"{name}|{tg}"
-        nll = np.zeros(nd)
-        kl = np.zeros(nd)
-        agree = np.zeros(nd)
-        norms, coss = [], []
-        for bi, (s, k, x, y) in enumerate(es.batches(bs)):
-            x, y = x.to(dev), y.to(dev)
+    keys = [name if tg is None else f"{name}|{tg}" for name, tg in configs]
+    gens = {key: torch.Generator(device="cpu").manual_seed(seed * 1000 + i) for i, key in enumerate(keys)}
+    acc = {key: {"nll": np.zeros(nd), "kl": np.zeros(nd), "agree": np.zeros(nd), "norms": [], "coss": []} for key in keys}
+    for s, k, x, y in es.batches(bs):
+        x, y = x.to(dev), y.to(dev)
+        valid = (y >= 0)
+        d = es.doc_of[s:s + k]
+        lpo = pred_o = None
+        for (name, tg), key in zip(configs, keys):
             state = {}
-            hook = None if tg is None else make_hook(name, TARGETS[tg], stats, x, state, gen)
+            hook = None if tg is None else make_hook(name, TARGETS[tg], stats, x, state, gens[key])
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 lg, _ = m(x, z_hook=hook)
             lp = torch.log_softmax(lg.float(), -1)
-            valid = (y >= 0)
             tok_nll = -lp.gather(-1, y.clamp_min(0).unsqueeze(-1)).squeeze(-1) * valid
             pred = lp.argmax(-1)
             if tg is None:
-                orig_pred[bi] = pred
-                orig_logp[bi] = lp.to(torch.bfloat16)
+                lpo, pred_o = lp, pred
                 kl_t = torch.zeros_like(tok_nll)
                 ag = valid.float()
             else:
-                lpo = orig_logp[bi].float()
                 kl_t = (lpo.exp() * (lpo - lp)).sum(-1) * valid
-                ag = (pred == orig_pred[bi]).float() * valid
-            d = es.doc_of[s:s + k]
-            np.add.at(nll, d, tok_nll[:k].sum(1).double().cpu().numpy())
-            np.add.at(kl, d, kl_t[:k].sum(1).double().cpu().numpy())
-            np.add.at(agree, d, ag[:k].sum(1).double().cpu().numpy())
+                ag = (pred == pred_o).float() * valid
+            a = acc[key]
+            np.add.at(a["nll"], d, tok_nll[:k].sum(1).double().cpu().numpy())
+            np.add.at(a["kl"], d, kl_t[:k].sum(1).double().cpu().numpy())
+            np.add.at(a["agree"], d, ag[:k].sum(1).double().cpu().numpy())
             for (t, nrm, cs) in state.get("inj", []):
                 vv = valid[:k]
-                norms.append(float(nrm[:k][vv].mean()))
-                coss.append(float(cs[:k][vv].mean()))
-        res[key] = {"nll_doc": nll, "kl_doc": kl, "agree_doc": agree,
-                    "inj_norm": float(np.mean(norms)) if norms else None, "inj_cos": float(np.mean(coss)) if coss else None}
-    return res
+                a["norms"].append(float(nrm[:k][vv].mean()))
+                a["coss"].append(float(cs[:k][vv].mean()))
+            del lg, lp
+    return {key: {"nll_doc": a["nll"], "kl_doc": a["kl"], "agree_doc": a["agree"],
+                  "inj_norm": float(np.mean(a["norms"])) if a["norms"] else None,
+                  "inj_cos": float(np.mean(a["coss"])) if a["coss"] else None} for key, a in acc.items()}
 
 
 @torch.no_grad()

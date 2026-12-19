@@ -1,0 +1,31 @@
+{
+ "ckpt": "cache/pilot_v3/ckpt/screen/A4-s0/final.pt",
+ "name": "A4-s0",
+ "results": {
+  "hellaswag": {
+   "acc": 0.24633333333333332,
+   "acc_norm": 0.255,
+   "n": 3000
+  },
+  "piqa": {
+   "acc": 0.5605,
+   "acc_norm": 0.54,
+   "n": 2000
+  },
+  "arc_easy": {
+   "acc": 0.3462220645619014,
+   "acc_norm": 0.3100390209294076,
+   "n": 2819
+  },
+  "blimp": {
+   "acc": 0.6999253731343283,
+   "n": 67000
+  },
+  "lambada": {
+   "acc": 0.09043275761692218,
+   "target_nll_per_token": 4.498411126521295,
+   "n": 5153
+  },
+  "_elapsed_s": 32.457369804382324
+ }
+}

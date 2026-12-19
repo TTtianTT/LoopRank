@@ -1,0 +1,31 @@
+{
+ "ckpt": "cache/pilot_v3/ckpt/screen/B64-s0/final.pt",
+ "name": "B64-s0",
+ "results": {
+  "hellaswag": {
+   "acc": 0.24866666666666667,
+   "acc_norm": 0.254,
+   "n": 3000
+  },
+  "piqa": {
+   "acc": 0.5615,
+   "acc_norm": 0.545,
+   "n": 2000
+  },
+  "arc_easy": {
+   "acc": 0.34196523589925504,
+   "acc_norm": 0.30684639943242287,
+   "n": 2819
+  },
+  "blimp": {
+   "acc": 0.7042238805970149,
+   "n": 67000
+  },
+  "lambada": {
+   "acc": 0.1172132738210751,
+   "target_nll_per_token": 4.319853250553208,
+   "n": 5153
+  },
+  "_elapsed_s": 22.51025938987732
+ }
+}
