@@ -25,7 +25,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from looprank.bases import BasisBank, random_basis  # noqa: E402
-from looprank.common import CACHE, CACHE2, DATA, RES2, git_commit, job_info, seed_for, write_json  # noqa: E402
+from looprank.common import sha256_file, CACHE, CACHE2, DATA, RES2, git_commit, job_info, seed_for, write_json  # noqa: E402
 from looprank.data import SeqSet, batches  # noqa: E402
 from looprank.engine import evaluate  # noqa: E402
 from looprank.geometry import GeoTransition, MatchedTransition, identity_checks  # noqa: E402
@@ -223,6 +223,10 @@ def main():
         frozen = verify_frozen(ROOT / "configs" / "pilot_v2_confirm.json")
         assert set(a.families.split(",")) <= {"s7", "s9", "s9upd", "s9cal"}, "confirm mode: Stage 7/9 families only"
         assert all("/explore/sweep_dev2_" in d for d in a.calib.split(",") if d), "LM/KM controls are calibrated on dev2"
+        fz_if = frozen["config"]["ifaces"]
+        for n in [x for x in a.s9_ifaces.split(",") if x]:     # v2 interfaces must be frozen checkpoints (sha256)
+            assert n in fz_if, f"{n} is not a frozen interface"
+            assert sha256_file(ROOT / fz_if[n]["file"]) == frozen["config"]["input_sha256"][fz_if[n]["file"]], n
         out = RES2 / "confirm" / f"s9_{a.set}_{a.tag}"
         if (out / "per_doc.parquet").exists():
             raise SystemExit(f"{out} exists: confirmation runs once")
