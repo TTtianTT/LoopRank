@@ -2,7 +2,9 @@
 HellaSwag scoring cross-check. Never touches .venv or the base environment.
 
 The base interpreter has no ensurepip, so no venv: the base env's pip installs into a --target directory with
---no-deps, one package at a time, adding exactly the modules that the harness import path reports missing. torch,
+--no-deps, one package at a time, adding exactly the modules that the harness import path reports missing.
+Compute nodes have no network: wheels / sdists were downloaded beforehand on the login node into
+.venv-lmeval/wheels (`pip download --no-deps`, network I/O only) and are installed here with --no-index. torch,
 transformers, datasets, accelerate, numpy, tokenizers ... therefore always come from the base environment (the
 check script prepends .venv-lmeval/site to sys.path; nothing else changes). CPU job:
 
@@ -16,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE_PY = "/dataset1/zailong/envs/peft-sft-lab/bin/python"
 SITE = ROOT / ".venv-lmeval" / "site"
+WHEELS = ROOT / ".venv-lmeval" / "wheels"
 VERSION = "0.4.8"
 NEVER = {"torch", "transformers", "datasets", "accelerate", "numpy", "tokenizers", "safetensors", "huggingface_hub", "peft"}
 PIPNAME = {"sqlitedict": "sqlitedict", "pytablewriter": "pytablewriter", "evaluate": "evaluate", "sacrebleu": "sacrebleu",
@@ -41,7 +44,8 @@ def run(cmd):
 
 
 def pip(pkg):
-    return run([BASE_PY, "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "--target", SITE, pkg]).returncode
+    return run([BASE_PY, "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "--no-index",
+                "--no-build-isolation", "--find-links", WHEELS, "--target", SITE, pkg]).returncode
 
 
 def main():
