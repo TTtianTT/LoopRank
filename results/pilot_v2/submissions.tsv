@@ -26,3 +26,8 @@ submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	depende
 2026-12-19T14:15:51+08:00	87361	l2-an-s9	0	00:15:00	1f414654c3c4caee8ea10db8caa78f663107633e	2			scripts/v2_analyze_dev.py --stages 9	logs/slurm-l2-an-s9-87361.out
 2026-12-19T14:15:51+08:00	87362	l2-an-train	0	00:15:00	1f414654c3c4caee8ea10db8caa78f663107633e	2			scripts/v2_analyze_train.py	logs/slurm-l2-an-train-87362.out
 2026-12-19T14:20:01+08:00	87363	l2-an-hs-traj	0	00:15:00	4299f4582c462e0de7ec97378b7245f8e941cb07	1			scripts/v2_chain.py scripts/v2_analyze_hs.py scripts/v2_analyze_traj.py	logs/slurm-l2-an-hs-traj-87363.out
+2026-12-19T14:22:06+08:00	87364	l2-an-train	0	00:15:00	825212af30dd1331bcd8a1cc4b8b0e3730a92445	1			scripts/v2_analyze_train.py	logs/slurm-l2-an-train-87364.out
+2026-12-19T14:23:35+08:00	87365	l2-multi-s1	1	01:50:00	3447529a6330e7986e20949852dd96758165ad43	6			scripts/v2_train.py --config configs/v2_runs/multi-s1.json	logs/slurm-l2-multi-s1-87365.out
+2026-12-19T14:24:46+08:00	87366	l2-an-s8	0	00:15:00	9e3d1c1a68989e11299660f7392dfc8992598e99	6			scripts/v2_analyze_dev.py --stages 8	logs/slurm-l2-an-s8-87366.out
+2026-12-19T14:26:20+08:00	87367	l2-figs	0	00:10:00	9e3d1c1a68989e11299660f7392dfc8992598e99	7			scripts/v2_figures.py	logs/slurm-l2-figs-87367.out
+2026-12-19T14:27:53+08:00	87368	l2-figs	0	00:10:00	e46005cf1a96b2c449b5226852c47ee8cf295820	7			scripts/v2_figures.py	logs/slurm-l2-figs-87368.out

@@ -1,0 +1,17 @@
+[
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r128-T3-s0-v1lr,M1-r128-T3-s0,M3-r128-T3-s0 --tag if_r128s0T3",
+  "rc": 0,
+  "seconds": 40.96026158332825
+ },
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families s8twin,s8b2,s8b12 --tag s8x",
+  "rc": 0,
+  "seconds": 305.9155914783478
+ },
+ {
+  "step": "scripts/v2_train.py --config configs/v2_runs/s11-s0-r64r32.json",
+  "rc": 0,
+  "seconds": 1516.000154018402
+ }
+]
