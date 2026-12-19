@@ -1,0 +1,32 @@
+[
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r128-T0-s0,M1-r128-T1-s0,M1-r128-T2-s0-v1lr,M1-r128-T2-s0,M2g-r128-T2-s0,M2d-r128-T2-s0,M3a-r128-T2-s0,M3-r128-T2-s0 --v1-learned learned_r32_cpca_x,learned_r64_cpca_big,learned_r128_cpca_big --tag if_r128s0",
+  "rc": 0,
+  "seconds": 69.14414930343628
+ },
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families s9upd --tag s9upd",
+  "rc": 0,
+  "seconds": 69.03614377975464
+ },
+ {
+  "step": "scripts/v2_sweep.py --set dev2 --families s9cal --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd --tag s9cal",
+  "rc": 0,
+  "seconds": 131.02669477462769
+ },
+ {
+  "step": "scripts/v2_traj.py --set dev2 --tag traj",
+  "rc": 0,
+  "seconds": 67.85115122795105
+ },
+ {
+  "step": "scripts/v2_hs_diag.py --n 1200",
+  "rc": 0,
+  "seconds": 106.47912740707397
+ },
+ {
+  "step": "scripts/v2_lmeval_check.py --n 200",
+  "rc": 1,
+  "seconds": 15.546852827072144
+ }
+]

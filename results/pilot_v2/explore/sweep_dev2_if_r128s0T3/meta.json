@@ -1,0 +1,22 @@
+{
+ "set": "dev2",
+ "families": [
+  "if"
+ ],
+ "git": {
+  "commit": "cee67bb76f81783a28d72d0510f524fb05530e1a",
+  "dirty_files": [
+   "M logs/slurm-l2-chainA-87356.out"
+  ]
+ },
+ "frozen_config_sha256": null,
+ "n_policies": 11,
+ "frozen_backbone_ok": true,
+ "ifaces": [
+  "M1-r128-T3-s0",
+  "M1-r128-T3-s0-v1lr",
+  "M3-r128-T3-s0"
+ ],
+ "s9_ifaces": [],
+ "elapsed_s": 37.702083349227905
+}
