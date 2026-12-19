@@ -35,6 +35,12 @@ def sync():
 
 
 def main():
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="", help="writes smoke_<tag>.json (e.g. another GPU type)")
+    ap.add_argument("--quick", action="store_true", help="throughput + equivalences only (no wt_dev evaluation)")
+    a = ap.parse_args()
     out = {}
     t00 = time.time()
     model = load_model("ByteDance/Ouro-1.4B")
@@ -106,7 +112,7 @@ def main():
     print("equivalence", eq, flush=True)
     # ---------------------------------------------------------------- training step cost
     bench = {}
-    for K, group in ((1, 1), (2, 2), (4, 4), (4, 2), (6, 6), (6, 3)):
+    for K, group in (((1, 1), (4, 2), (6, 3)) if a.quick else ((1, 1), (2, 2), (4, 4), (4, 2), (6, 6), (6, 3))):
         torch.cuda.reset_peak_memory_stats()
         fams = ["M1", "M3", "M2d", "M3a", "M2g", "M1"][:K]
         runs = [Run(f"b{K}_{i}", build_interface(IfaceSpec(f, 128), "pca", U_pca=U_pca), "A", 12) for i, f in enumerate(fams)]
@@ -129,6 +135,13 @@ def main():
     tr_eval(lm, runs, es, bs=16, group=4)
     sync()
     out["es2_eval_4runs_s"] = time.time() - t
+    if a.quick:
+        out["elapsed_s"] = time.time() - t00
+        out["frozen_backbone_ok"] = param_fingerprint(model) == fp
+        write_json(RES2 / "smoke" / f"smoke_{a.tag or 'quick'}.json", out)
+        job_info({"script": "v2_smoke", "quick": True})
+        print("done", out["elapsed_s"])
+        return
     # ---------------------------------------------------------------- v1 learned on historical wt_dev
     wd = SeqSet.load(DATA / "wt_dev.npz")
     pols = [Policy("BASE|full4"), Policy("v1", {k: Transition("bottleneck", U=U1) for k in (1, 2)}),
@@ -142,7 +155,7 @@ def main():
     out["full_wt_dev_nll_B300_v1"] = 1.9983
     out["frozen_backbone_ok"] = param_fingerprint(model) == fp
     out["elapsed_s"] = time.time() - t00
-    write_json(RES2 / "smoke" / "smoke.json", out)
+    write_json(RES2 / "smoke" / (f"smoke_{a.tag}.json" if a.tag else "smoke.json"), out)
     job_info({"script": "v2_smoke"})
     print("done", out["elapsed_s"])
 
