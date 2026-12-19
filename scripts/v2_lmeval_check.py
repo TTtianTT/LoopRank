@@ -61,6 +61,10 @@ def main():
     out["strings_match"] = {"query": float(np.mean(same_q)), "choices": float(np.mean(same_c)), "gold": float(np.mean(same_g))}
     tok = load_tokenizer("ByteDance/Ouro-1.4B")
     model = load_model("ByteDance/Ouro-1.4B")
+    # the harness calls model(inps) without use_cache; Ouro's cache class does not work with transformers 4.54, and
+    # every project evaluation uses use_cache=False (MODEL_AUDIT.md) -> same forward path, no scoring change
+    model.config.use_cache = False
+    out["use_cache_forced_false"] = True
     # --- harness
     lm_h = HFLM(pretrained=model, tokenizer=tok, batch_size=16, max_length=2048)
     out["harness_add_bos_token"] = bool(getattr(lm_h, "add_bos_token", False))
