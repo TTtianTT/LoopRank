@@ -201,6 +201,19 @@ class LoopLM(nn.Module):
                 self.cg = nn.Parameter(torch.zeros(r))
         self.stack_fn = self.stack          # may be replaced by a compiled version (same parameters)
 
+    def __setattr__(self, name, value):
+        # stack_fn is an alias of self.stack (or its torch.compile wrapper): keep it out of _modules so that it never
+        # appears in state_dict() / named_modules() twice.
+        if name == "stack_fn":
+            object.__setattr__(self, name, value)
+        else:
+            super().__setattr__(name, value)
+
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        # checkpoints written before the alias fix also carry duplicate "stack_fn.*" / "stack_fn._orig_mod.*" keys
+        state_dict = {k: v for k, v in state_dict.items() if not k.startswith("stack_fn.")}
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
     # -------------------------------------------------------------------------------------------- init / params
     @torch.no_grad()
     def _init_backbone(self, seed):

@@ -509,3 +509,34 @@ def test_param_and_flop_accounting_main_config():
     f4 = flops_per_token(lm, ArchConfig("A", 4))["fwd"]
     f3 = flops_per_token(lm, ArchConfig("A", 3))["fwd"]
     assert abs(f4 - 199_516_160) < 1 and abs(f3 - 157_829_120) < 1
+
+
+class _Wrap(torch.nn.Module):
+    """Stands in for torch.compile's OptimizedModule (which keeps the wrapped module as `_orig_mod`)."""
+
+    def __init__(self, inner):
+        super().__init__()
+        self._orig_mod = inner
+
+    def forward(self, *a):
+        return self._orig_mod(*a)
+
+
+def test_stack_alias_not_in_state_dict_and_old_checkpoints_load():
+    m = mk("B8")
+    assert not any(k.startswith("stack_fn") for k in m.state_dict())
+    ref = m.state_dict()
+    m.stack_fn = _Wrap(m.stack)
+    assert not any(k.startswith("stack_fn") for k in m.state_dict())
+    assert set(m.state_dict()) == set(ref)
+    # old-format checkpoint: duplicate keys under stack_fn._orig_mod.* must be ignored, strict load must succeed
+    old = dict(ref)
+    old.update({"stack_fn._orig_mod." + k[len("stack."):]: v for k, v in ref.items() if k.startswith("stack.")})
+    m2 = mk("B8", seed=5)
+    m2.load_state_dict(old)
+    x = torch.randint(0, CFG.vocab, (2, 16))
+    torch.testing.assert_close(m2(x)[0], m(x)[0], rtol=0, atol=0)
+    # gradient still reaches the shared stack through the wrapper
+    loss, _, _ = m(x, x)
+    loss.backward()
+    assert all(p.grad is not None for p in m.stack.parameters())
