@@ -45,7 +45,12 @@ def drop_bos(items):
 def audit(tok, items):
     a = {"n_items": len(items)}
     enc = [e for it in items for e in it["enc"]]
-    a["prefix_ok_frac"] = float(np.mean([e["prefix_ok"] for e in enc]))
+    # context tokens (encoded alone) must equal the prefix of the stored sequence after BOS (harness split rule)
+    ok = []
+    for it in items:
+        ce = tok.encode(it["context"])
+        ok += [e["ids"][1:e["cont_start"]] == ce for e in it["enc"]]
+    a["prefix_ok_frac"] = float(np.mean(ok))
     first = [tok.convert_ids_to_tokens(e["ids"][e["cont_start"]]) for e in enc]
     a["first_cont_token_has_space_frac"] = float(np.mean([t.startswith("Ġ") for t in first]))
     a["ctx_trailing_ws"] = int(sum(it["context"] != it["context"].rstrip() for it in items))
