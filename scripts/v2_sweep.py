@@ -210,6 +210,7 @@ def main():
     ap.add_argument("--if-single", action="store_true", help="also evaluate interfaces at b1 and b2 alone")
     ap.add_argument("--v1-learned", default="learned_r128_cpca_big")
     ap.add_argument("--s9-ifaces", default="", help="v2 run names added as Stage 9 methods (KL-selected checkpoint)")
+    ap.add_argument("--s9-only-ifaces", action="store_true", help="Stage 9 methods = only the --s9-ifaces interfaces")
     ap.add_argument("--calib", default="", help="directory of the s9 sweep used to calibrate LM / KM controls")
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--confirm", action="store_true", help="Stage 7/9 recheck on confirm2 after the freeze (runs once)")
@@ -245,6 +246,8 @@ def main():
             ifaces[(n, w)] = load_interface(CACHE2 / "ifaces" / f"{n}.pt", which=w)[0].eval()
     s9if = {n: load_interface(CACHE2 / "ifaces" / f"{n}.pt", which="best_kl")[0].eval() for n in a.s9_ifaces.split(",") if n}
     methods = s9_methods(bank, v1l, s9if) if ({"s9", "s9cal", "s9upd"} & set(fams)) else {}
+    if a.s9_only_ifaces:
+        methods = {k: v for k, v in methods.items() if k in s9if}
     betas = calib_betas(a.calib, methods) if "s9cal" in fams else {}
     meta = {"set": a.set, "families": fams, "git": git_commit(),
             "frozen_config_sha256": frozen["file_sha256"] if frozen else None}

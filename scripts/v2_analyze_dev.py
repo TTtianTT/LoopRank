@@ -242,7 +242,7 @@ def main():
             write_json(OUT / "stage8.json", r8)
             pd.DataFrame(r8["table"]).drop(columns=["per_seed"]).to_csv(OUT / "stage8_b1_table.csv", index=False)
     if "9" in st:
-        S9 = sweep_of("s9", "s9upd", "s9cal")
+        S9 = sweep_of("s9", "s9upd", "s9cal", "s9if", "s9ifcal")
         write_json(OUT / "stage9.json", stage9(S9))
     print("done")
 
