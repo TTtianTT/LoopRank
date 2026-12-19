@@ -1,0 +1,39 @@
+{
+ "name": "A4-lr0.002",
+ "stage": "lrsweep",
+ "arch": {
+  "kind": "A",
+  "loops": 4
+ },
+ "lm": {},
+ "seed": 100,
+ "lr": 0.002,
+ "steps": 768,
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "eval_tokens_m": [
+  5,
+  10,
+  25
+ ],
+ "save_tokens_m": [],
+ "compile": true,
+ "eval_sets": [
+  "dev3"
+ ],
+ "eval_bs": 64,
+ "log_every": 25,
+ "init_from": null,
+ "init_U": null,
+ "resume_step": 0,
+ "profile_steps": 0,
+ "max_steps_this_job": 0,
+ "keep_final_optimizer": false
+}

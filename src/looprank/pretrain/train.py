@@ -296,6 +296,9 @@ def train(cfg: RunConfig, device="cuda", log=print):
             bad_run = bad_run + cfg.log_every if lval > min_loss + 2.0 else 0
             if bad_run >= 50:
                 diverged = True
+            if start_step < 300 <= step < 300 + cfg.log_every and lval >= 7.0:     # R2 plateau failure rule
+                log(f"PLATEAU at step {step}: loss {lval}")
+                diverged = True
             if diverged:
                 log(f"DIVERGED at step {step}: loss {lval}")
                 break

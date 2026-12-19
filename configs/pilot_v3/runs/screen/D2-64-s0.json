@@ -1,0 +1,36 @@
+{
+ "stage": "screen",
+ "lm": {},
+ "seed": 0,
+ "lr": 0.001,
+ "steps": 1536,
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "eval_tokens_m": [
+  5,
+  10,
+  25,
+  50,
+  75
+ ],
+ "save_tokens_m": [],
+ "compile": true,
+ "eval_sets": [
+  "dev3"
+ ],
+ "eval_bs": 64,
+ "log_every": 25,
+ "arch": {
+  "kind": "D2",
+  "loops": 4,
+  "r": 64
+ },
+ "name": "D2-64-s0"
+}
