@@ -151,10 +151,15 @@ def _hs_pre(text):
     return text
 
 
-def hellaswag_items():
+HELLASWAG_TRAIN = HELLASWAG_VAL.with_name("hellaswag-train.arrow")
+ARC_EASY_TRAIN = ARC_EASY_TEST.with_name("ai2_arc-train.arrow")
+ARC_EASY_VAL = ARC_EASY_TEST.with_name("ai2_arc-validation.arrow")
+
+
+def hellaswag_items(path=None):
     from datasets import Dataset
 
-    ds = Dataset.from_file(str(HELLASWAG_VAL))
+    ds = Dataset.from_file(str(path or HELLASWAG_VAL))
     items = []
     for i, d in enumerate(ds):
         ctx = d["ctx_a"] + " " + d["ctx_b"].capitalize()
@@ -163,18 +168,19 @@ def hellaswag_items():
     return items
 
 
-def piqa_items():
-    recs = [json.loads(x) for x in (PIQA_DIR / "dev.jsonl").read_text().splitlines() if x.strip()]
-    labels = [int(x) for x in (PIQA_DIR / "dev-labels.lst").read_text().split()]
+def piqa_items(split="dev"):
+    recs = [json.loads(x) for x in (PIQA_DIR / f"{split}.jsonl").read_text().splitlines() if x.strip()]
+    labels = [int(x) for x in (PIQA_DIR / f"{split}-labels.lst").read_text().split()]
     assert len(recs) == len(labels)
-    return [{"task": "piqa", "id": f"piqa-{i}", "context": f"Question: {r['goal']}\nAnswer:",
+    pre = "piqa" if split == "dev" else f"piqa{split}"
+    return [{"task": "piqa", "id": f"{pre}-{i}", "context": f"Question: {r['goal']}\nAnswer:",
              "choices": [r["sol1"], r["sol2"]], "gold": lab} for i, (r, lab) in enumerate(zip(recs, labels))]
 
 
-def arc_easy_items():
+def arc_easy_items(path=None):
     from datasets import Dataset
 
-    ds = Dataset.from_file(str(ARC_EASY_TEST))
+    ds = Dataset.from_file(str(path or ARC_EASY_TEST))
     items = []
     for d in ds:
         labs = list(d["choices"]["label"])

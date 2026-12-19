@@ -18,6 +18,10 @@ FIG = ROOT / "figures" / "v1"
 DATA = ROOT / "data" / "processed"
 MANIFESTS = ROOT / "manifests"
 MASTER_SEED = 20261219
+# Pilot v2 (PILOT_V2_PLAN.md): separate result / cache / figure trees; v1 paths above are unchanged.
+RES2 = ROOT / "results" / "pilot_v2"
+CACHE2 = ROOT / "cache" / "pilot_v2"
+FIG2 = ROOT / "figures" / "v2"
 
 
 def seed_for(*parts) -> int:
