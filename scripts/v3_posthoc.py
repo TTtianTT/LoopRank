@@ -43,6 +43,7 @@ def load_a4(ckpt):
     m.eval()
     for p in m.parameters():
         p.requires_grad_(False)
+    m.stack_fn = torch.compile(m.stack, dynamic=False)
     return m, cfg, sd
 
 
@@ -52,6 +53,7 @@ def compressed_from(a4: LoopLM, cfg, r, U):
     assert missing == ["U_raw"] and not unexpected, (missing, unexpected)
     for n, p in m.named_parameters():
         p.requires_grad_(n == "U_raw")
+    m.stack_fn = torch.compile(m.stack, dynamic=False)
     return m
 
 
