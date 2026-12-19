@@ -73,6 +73,17 @@ def main():
             nm = f"{n}-s{a.seed}"
             out.append(write(stage, nm, base(arch=ARCH[n], lr=a.lr, steps=a.steps, seed=a.seed, compile=a.compile,
                                              save_tokens_m=save if n == "A4" else [])))
+    elif a.what == "s18":
+        # Stage 18 (R1): 1B tokens = 15,360 steps; A3-FM = 19,417 steps (equal training FLOPs to A4)
+        ev = [50, 100, 200, 300, 500, 750]
+        for n in a.archs.split(","):
+            arch_key, steps, evn = n, 15360, ev
+            if n == "A3-FM":
+                arch_key, steps, evn = "A3", 19417, ev + [1000]
+            save = [11520 * 65536 / 1e6] if n == "A4" else []      # 75 % stable checkpoint for P5
+            out.append(write("s18", f"{n}-s{a.seed}", base(arch=ARCH[arch_key], lr=a.lr, steps=steps, seed=a.seed,
+                                                            compile=True, eval_tokens_m=evn, save_tokens_m=save,
+                                                            log_every=50)))
     else:
         raise SystemExit(f"unknown {a.what}")
     for p in out:

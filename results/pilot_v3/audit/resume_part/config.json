@@ -1,0 +1,52 @@
+{
+ "name": "resume_part",
+ "stage": "audit",
+ "arch": {
+  "kind": "C",
+  "loops": 4,
+  "r": 64,
+  "gate": "token",
+  "fixed_U": false,
+  "identity_U": false,
+  "gate_init_c": 0.0
+ },
+ "lm": {
+  "vocab": 32000,
+  "d": 512,
+  "n_layers": 6,
+  "n_heads": 8,
+  "ffn": 1408,
+  "max_len": 512,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-06,
+  "init_std": 0.02
+ },
+ "seed": 0,
+ "lr": 0.0006,
+ "steps": 40,
+ "batch_seqs": 16,
+ "warmup": 5,
+ "decay_frac": 0.25,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "eval_tokens_m": [],
+ "save_tokens_m": [
+  0.16384
+ ],
+ "compile": false,
+ "eval_sets": [
+  "dev3"
+ ],
+ "eval_bs": 64,
+ "log_every": 1,
+ "init_from": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/audit/resume_full/tok0.16384M.pt",
+ "init_U": null,
+ "resume_step": 20,
+ "profile_steps": 0,
+ "max_steps_this_job": 0,
+ "keep_final_optimizer": false
+}

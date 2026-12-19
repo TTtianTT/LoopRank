@@ -282,6 +282,11 @@ def train(cfg: RunConfig, device="cuda", log=print):
                    "iface_gnorm": float(acc["ign"] / acc["n"]) if model.U_raw is not None else None,
                    "train_s": gpu_time + (time.time() - t0), "wall_s": time.time() - t_start,
                    "peak_mem_gb": torch.cuda.max_memory_allocated() / 2**30}
+            if cfg.profile_steps:
+                try:
+                    rec["gpu_util_pct"] = torch.cuda.utilization()
+                except Exception:  # noqa: BLE001  (pynvml not installed)
+                    rec["gpu_util_pct"] = None
             logf.write(json.dumps(rec) + "\n")
             logf.flush()
             acc = {"loss": 0.0, "gn": 0.0, "n": 0, "ign": 0.0}

@@ -35,6 +35,10 @@ import torch
 import torch.nn.functional as Fn
 from torch import nn
 
+# cuDNN SDPA raises "No valid execution plans built" on B300 with torch 2.11 (GPU audit, job 87600); every v3 run
+# uses the Flash (or memory-efficient) SDPA backend instead. Identical for all architectures.
+torch.backends.cuda.enable_cudnn_sdp(False)
+
 
 @dataclass
 class LMConfig:
@@ -126,7 +130,7 @@ class Block(nn.Module):
         H, hd = self.cfg.n_heads, self.cfg.head_dim
         q, k, v = self.qkv(self.n1(x)).view(B, n, 3, H, hd).permute(2, 0, 3, 1, 4)
         q, k = apply_rope(q, cos[:n], sin[:n]), apply_rope(k, cos[:n], sin[:n])
-        a = Fn.scaled_dot_product_attention(q, k, v, is_causal=True)
+        a = Fn.scaled_dot_product_attention(q.contiguous(), k.contiguous(), v.contiguous(), is_causal=True)
         x = x + self.o(a.transpose(1, 2).reshape(B, n, d))
         g, u = self.gu(self.n2(x)).chunk(2, -1)
         return x + self.down(Fn.silu(g) * u)
@@ -310,7 +314,7 @@ class LoopLM(nn.Module):
         lg = self.logits(h)
         if labels is None:
             return lg, tr
-        loss = Fn.cross_entropy(_hi(lg).view(-1, lg.shape[-1]), labels.view(-1), ignore_index=-100, reduction=reduction)
+        loss = Fn.cross_entropy(_hi(lg).reshape(-1, lg.shape[-1]), labels.reshape(-1), ignore_index=-100, reduction=reduction)
         return loss, lg, tr
 
     def describe(self):

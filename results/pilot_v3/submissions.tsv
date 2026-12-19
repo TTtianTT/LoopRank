@@ -1,0 +1,12 @@
+submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	dependency	command	log
+2026-12-19T21:57:09+08:00	87587	l3-prep-debug	0	00:30:00	ce1feb282d5b91acaea440e66c7fdd699da6150f	1			scripts/v3_prep_data.py --limit-docs 40000	logs/slurm-l3-prep-debug-87587.out
+2026-12-19T21:59:12+08:00	87590	l3-prep-data	0	01:30:00	ce1feb282d5b91acaea440e66c7fdd699da6150f	2			scripts/v3_prep_data.py	logs/slurm-l3-prep-data-87590.out
+2026-12-19T22:01:13+08:00	87597	l3-pytest	0	00:20:00	ce1feb282d5b91acaea440e66c7fdd699da6150f	2			scripts/v3_pytest.py	logs/slurm-l3-pytest-87597.out
+2026-12-19T22:02:21+08:00	87599	l3-pytest	0	00:20:00	ce1feb282d5b91acaea440e66c7fdd699da6150f	2			scripts/v3_pytest.py	logs/slurm-l3-pytest-87599.out
+2026-12-19T22:04:01+08:00	87600	l3-gpu-audit	1	00:20:00	27354d9fdbe153b9fbf5ab323b1980f770b76e5b	0			scripts/v3_gpu_audit.py	logs/slurm-l3-gpu-audit-87600.out
+2026-12-19T22:05:31+08:00	87601	l3-gpu-audit	1	00:20:00	27354d9fdbe153b9fbf5ab323b1980f770b76e5b	2			scripts/v3_gpu_audit.py	logs/slurm-l3-gpu-audit-87601.out
+2026-12-19T22:08:06+08:00	87604	l3-gpu-audit	1	00:20:00	27354d9fdbe153b9fbf5ab323b1980f770b76e5b	2			scripts/v3_gpu_audit.py	logs/slurm-l3-gpu-audit-87604.out
+2026-12-19T22:11:51+08:00	87606	l3-smoke	1	00:40:00	27354d9fdbe153b9fbf5ab323b1980f770b76e5b	3			scripts/v3_train.py configs/pilot_v3/runs/smoke/A4-eager.json configs/pilot_v3/runs/smoke/B64-eager.json configs/pilot_v3/runs/smoke/C64-eager.json configs/pilot_v3/runs/smoke/A4-compile.json configs/pilot_v3/runs/smoke/B64-compile.json configs/pilot_v3/runs/smoke/C64-compile.json	logs/slurm-l3-smoke-87606.out
+2026-12-19T22:14:40+08:00	87610	l3-an-smoke	0	00:05:00	27354d9fdbe153b9fbf5ab323b1980f770b76e5b	3			scripts/v3_analyze_smoke.py	logs/slurm-l3-an-smoke-87610.out
+2026-12-19T22:31:10+08:00	87619	l3-lrsweep-A4	1	00:30:00	27354d9fdbe153b9fbf5ab323b1980f770b76e5b	5			scripts/v3_train.py configs/pilot_v3/runs/lrsweep/A4-lr0.0003.json configs/pilot_v3/runs/lrsweep/A4-lr0.0006.json configs/pilot_v3/runs/lrsweep/A4-lr0.001.json configs/pilot_v3/runs/lrsweep/A4-lr0.002.json	logs/slurm-l3-lrsweep-A4-87619.out
+2026-12-19T22:31:10+08:00	87620	l3-lrsweep-B64	1	00:30:00	27354d9fdbe153b9fbf5ab323b1980f770b76e5b	5			scripts/v3_train.py configs/pilot_v3/runs/lrsweep/B64-lr0.0003.json configs/pilot_v3/runs/lrsweep/B64-lr0.0006.json configs/pilot_v3/runs/lrsweep/B64-lr0.001.json configs/pilot_v3/runs/lrsweep/B64-lr0.002.json	logs/slurm-l3-lrsweep-B64-87620.out

@@ -1,0 +1,33 @@
+{
+ "stage": "smoke",
+ "lm": {},
+ "seed": 0,
+ "lr": 0.0006,
+ "steps": 1536,
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "eval_tokens_m": [],
+ "save_tokens_m": [],
+ "compile": false,
+ "eval_sets": [
+  "dev3"
+ ],
+ "eval_bs": 64,
+ "log_every": 5,
+ "arch": {
+  "kind": "C",
+  "loops": 4,
+  "r": 64,
+  "gate": "token"
+ },
+ "max_steps_this_job": 40,
+ "profile_steps": 10,
+ "name": "C64-eager"
+}

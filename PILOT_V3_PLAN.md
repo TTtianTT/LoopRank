@@ -587,3 +587,44 @@ teacher-forced 前向不等同于自回归解码速度。
 ## 17. 修订记录（APPEND-ONLY）
 
 - **R0（2026-12-19，计划初稿，无任何 v3 数据）**：本文件。
+- **R1（2026-12-19 22:20，screening 冻结）**：
+  - **修订时已看到的数据**：
+    - CPU 审计 60/60 通过（`results/pilot_v3/audit/pytest_cpu.log`）；GPU 审计全部通过（`gpu_audit.json`）。
+    - smoke 吞吐量（`results/pilot_v3/smoke/smoke_analysis.json`，40 步，种子 0，lr 6e-4）。
+    - 数据 token 统计：train3 共 1,708,930,819 token、1,442,414 篇文档。
+    - **未看到任何 dev3 / confirm3 / cross3 上的模型评测。**
+  - **实现调整**：
+    1. cuDNN 的 SDPA 后端在 B300 上报错（作业 87600），所有架构统一关闭，改用 Flash。
+    2. GPU 上 flash-attention 的 backward 不是逐位确定的。B0 与 A2 的梯度只在重跑噪声范围内一致：相对差 0.0030，同一计算重跑也是 0.0030。CPU fp64 下逐位一致。
+  - **compile**：A4、B64、C64 的稳态加速分别为 2.36×、2.33×、2.33×（规则要求 ≥ 1.15×），且输出与 eager 一致（相对 L2 差 0.007，bf16 噪声量级）。因此**所有架构都只编译共享循环体 F_θ**。首个模型的编译耗时约 13 s，单独报告。
+  - **吞吐量（B300，compile，65,536 token/步）**：
+
+    | 架构 | token/s | 实测 TFLOPs | 峰值显存 | 每步时间 |
+    |---|---|---|---|---|
+    | A4 | 715k | 428 | 53.3 GB | fwd 32.3 ms + bwd 59.8 ms + opt 1.9 ms |
+    | B64 | 700k | — | — | 每步多 QR retraction 0.38 ms |
+    | C64 | 698k | — | — | — |
+
+    A3、A2 按 FLOPs 估计约为 904k、1228k token/s，screening 中会实测。每个模型的 GPU-h（不含评测）：100M 约 0.04，500M 约 0.20，1B 约 0.39。
+  - **冻结的 screening（Stage 16）**：
+    - 规模：种子 0，100M token（1536 步），lr\* 由 §6 的 LR 规则决定，此修订之后不再更改。
+    - P0、P1、P2 共 16 个运行全部执行，预算足够，不按优先级裁剪：
+      - P0：A3、A4、B32、B64、B128、C64、D64；
+      - P1：A2、B16、B256、C32、C128、C64-const；
+      - P2：D1-64、D2-64、C64-scale。
+    - A4 额外保存 75M token 处带 optimizer 的 checkpoint，供 Stage 17 的 P5 使用。
+  - **LR 选择**：按 §6 原方案，A4 与 B64 × {3e-4, 6e-4, 1e-3, 2e-3}，50M token（768 步），种子 100。
+  - **Stage 18 的 token 预算冻结为 1B**：
+    - 15,360 步 = 1.007B token，单 epoch 内无重复（train3 每 epoch 26,075 步）。
+    - A3-FM 用 19,417 步（1.273B token），按每 token 训练 FLOPs 598.5M / 473.5M = 1.2641 与 A4 等 FLOPs。B64、C64 的 FLOPs 比 A4 多 0.13–0.14%，如实报告。
+    - 评测点：50、100、200、300、500、750M token，以及 stable 末端与最终。
+    - 种子 0、1、2。
+    - §10 规则 1–5 照旧，另加 A2（3 个种子），为深度曲线 A2/A3/A4 提供同规模基线。
+  - **Stage 17 的确认规模**：
+    - 每个 Stage 18 的 A4 种子都做 P1、P2；P2 训练 1536 步。
+    - 每个种子都做 P5：从 75%（11,520 步）处的 stable checkpoint 插入 r64 瓶颈，继续到 15,360 步。
+  - **预算估计**：
+    - 审计、smoke、LR：0.6；screening 加 Stage 17 探索：1.2；
+    - Stage 18：8 个配置 × 3 个种子 × 约 0.4 ≈ 9.5；
+    - Stage 17 确认：约 0.6；Stage 19、20：约 0.5；预留 ≥ 3。
+    - 合计 ≤ 16 GPU-h。

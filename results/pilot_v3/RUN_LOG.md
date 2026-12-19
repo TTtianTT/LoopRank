@@ -22,3 +22,17 @@ including failed/cancelled ones, is listed in `jobs.csv` / `submissions.tsv`.
 87431 (`l2-an-final`, 17:25). Four CPU-only jobs followed (87432 `figs`, 87433 `figs`, 87434 `mc-table`,
 87435 `budget`): final total 49 jobs (17 GPU + 32 CPU), GPU-hours unchanged at 5.5494. `jobs.csv` lists 87435 as
 RUNNING because it recorded itself; sacct: COMPLETED in 3 s. The v2 report is left unchanged.
+
+## Stage 14–15 (Slurm)
+
+| job | what | result |
+|---|---|---|
+| 87587 | data prep debug (CPU, 40k docs) | ok (2.4M tok/s tokenization; 13-gram audit works) |
+| 87590 | data prep full (CPU, 32 cores) | ok, 31 min. 1,455,000 FineWeb-Edu docs, 1.723B tokens; 7,799 exact duplicates dropped; train3 = 1,442,414 docs / 1,708,930,819 tokens; dev3 959 docs / 0.986M valid tokens, confirm3 1,841 / 1.946M, stat3 1,890 / 1.966M, cross3 (C4) 1,930 / 1.001M. Near-duplicate rule (≥ 50 % of 13-grams in train3) removed 19 / 43 / 35 / 1 eval docs. dev3 ends 1.4 % below its 1.0M target because the removal happened after selection (rule fixed in advance; not topped up) |
+| 87597 | CPU unit tests | 8 failed: loss upcast fp64 logits to fp32 (FD tests); fixed |
+| 87599 | CPU unit tests | **60/60 passed** |
+| 87600 | GPU audit | **failed**: cuDNN SDPA "No valid execution plans built" on B300 → cuDNN SDPA disabled globally (Flash used) |
+| 87601 | GPU audit | B0-vs-A2 gradient not bitwise equal on GPU (flash backward nondeterministic) + label `.view` bug in overfit → check changed to "within rerun noise", `.reshape` |
+| 87604 | GPU audit | **all checks pass** (resume check ran against the debug-prep train3/dev3, which existed at the time; it is a code check) |
+| 87606 | smoke A4/B64/C64 × eager/compile, 40 steps | compile 2.33–2.36× faster, equivalent (rel 0.007): **compile for all**. A4 715k tok/s (428 TFLOPs), 53 GB peak |
+| 87607 | smoke analysis (CPU) | `results/pilot_v3/smoke/smoke_analysis.json` |

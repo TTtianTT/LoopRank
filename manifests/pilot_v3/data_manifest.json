@@ -1,0 +1,136 @@
+{
+ "tokenizer": {
+  "file": "data/raw/tok_llama2_32k/tokenizer.json",
+  "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e",
+  "vocab": 32000,
+  "source": "TinyLlama/TinyLlama_v1.1@ff3c701f2424c7625fdefb9dd470f45ef18b02d6 (Llama-2 32K SP-BPE)",
+  "bos": 1,
+  "eos": 2,
+  "doc_format": "[BOS] + encode(text, add_special_tokens=False)"
+ },
+ "sources": {
+  "000_00000.parquet": {
+   "sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+   "dataset": "HuggingFaceFW/fineweb-edu sample/10BT",
+   "bytes": 2152819114,
+   "n_docs": 726000
+  },
+  "001_00000.parquet": {
+   "sha256": "3fcf2dc69cd52503986276d3d2d26a8c356d0f2ea28a0de4fdbda8cf87755693",
+   "dataset": "HuggingFaceFW/fineweb-edu sample/10BT",
+   "bytes": 2152222432,
+   "n_docs": 729000
+  },
+  "c4-validation.00000-of-00008.json.gz": {
+   "sha256": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+   "dataset": "allenai/c4 en validation shard 0",
+   "n_docs": 45576
+  }
+ },
+ "rules": {
+  "split_seed": 202612193,
+  "eval_doc_len": [
+   64,
+   8192
+  ],
+  "targets": {
+   "dev3": 1000000,
+   "confirm3": 2000000,
+   "stat3": 2000000
+  },
+  "ngram": 13,
+  "near_dup_max_overlap": 0.5,
+  "dedup": "blake2b-128 of lower-cased, whitespace-collapsed text; first occurrence kept"
+ },
+ "dedup": {
+  "n_docs": 1455000,
+  "n_exact_dup_dropped": 7799,
+  "n_docs_with_copies": 15551,
+  "tokens_total": 1722795094,
+  "tokens_dropped": 8857887
+ },
+ "overlap": {
+  "dev3": {
+   "mean_13gram_frac_in_train3": 0.03913046638571621,
+   "max": 0.9966887417218543,
+   "n_ge_0.5_removed": 19,
+   "n_ge_0.2": 48
+  },
+  "confirm3": {
+   "mean_13gram_frac_in_train3": 0.04625406009696557,
+   "max": 1.0,
+   "n_ge_0.5_removed": 43,
+   "n_ge_0.2": 123
+  },
+  "stat3": {
+   "mean_13gram_frac_in_train3": 0.03834193044383209,
+   "max": 0.9951338199513382,
+   "n_ge_0.5_removed": 35,
+   "n_ge_0.2": 90
+  },
+  "cross3": {
+   "mean_13gram_frac_in_train3": 0.0036810956797933875,
+   "max": 0.5324675324675324,
+   "n_ge_0.5_removed": 1,
+   "n_ge_0.2": 9
+  },
+  "between_eval_sets_13gram_frac": {
+   "dev3|confirm3": 0.0005535124682492045,
+   "dev3|stat3": 0.00034124805381969306,
+   "dev3|cross3": 5.078096038983528e-06,
+   "confirm3|stat3": 0.00031760092581177227,
+   "confirm3|cross3": 2.8918934139410573e-05,
+   "stat3|cross3": 2.333039336564762e-05
+  }
+ },
+ "sets": {
+  "dev3": {
+   "file": "cache/pilot_v3/data/dev3.npz",
+   "sha256": "6a2aa13ca87bf964cab1bddf19709cb6f8dabe942f81960e65afcd2f019f15c7",
+   "n_docs": 959,
+   "n_tokens_incl_bos": 986689,
+   "n_valid_tokens": 985730,
+   "doc_ids_sha256": "7d3c610fcbad6985f13e837fe9f0320197b043f33f065df6ab6a821896f3979c",
+   "removed_near_dup": 19
+  },
+  "confirm3": {
+   "file": "cache/pilot_v3/data/confirm3.npz",
+   "sha256": "a12a2e3b16a120ae1bb084d38e704fb3088433e2ca901a05420118f0f44fcfc8",
+   "n_docs": 1841,
+   "n_tokens_incl_bos": 1947882,
+   "n_valid_tokens": 1946041,
+   "doc_ids_sha256": "a835a82e60d3ea425131b603c4c9b861b8841bd0d821f4146704e005f99a6423",
+   "removed_near_dup": 43
+  },
+  "stat3": {
+   "file": "cache/pilot_v3/data/stat3.npz",
+   "sha256": "c17f382a19f36b315664d935b3485d60c53be1d295f6107bf1087f9600abd100",
+   "n_docs": 1890,
+   "n_tokens_incl_bos": 1967938,
+   "n_valid_tokens": 1966048,
+   "doc_ids_sha256": "79bc3506c985ced51436301f6a3a9727559ee909b2097f07baa9b04f6a1480b2",
+   "removed_near_dup": 35
+  },
+  "cross3": {
+   "file": "cache/pilot_v3/data/cross3.npz",
+   "sha256": "6699dde7162ad10774c3a506b1e390a47e866502719165fbd16567f538c39ef6",
+   "n_docs": 1930,
+   "n_tokens_incl_bos": 1002640,
+   "n_valid_tokens": 1000710,
+   "doc_ids_sha256": "45748b46f44ed3c4a34464997a21028edc70011d6d6aba5b48c37df403e663ff",
+   "removed_near_dup": 1,
+   "source": "c4-validation.00000-of-00008.json.gz"
+  },
+  "train3": {
+   "file": "cache/pilot_v3/data/train3.u16",
+   "n_docs": 1442414,
+   "n_tokens": 1708930819,
+   "n_windows_513": 3337755,
+   "sha256": "081da5ef279914c7aa6c77dea1d3765665d883043845cef703c42c8f3463e662",
+   "doc_ids_sha256": "443a2dc745d9faa3e3737fbc6d138217837c73b5cf04e5991fdae7d4bfb2e3fa",
+   "mean_doc_len": 1184.7713756244739
+  }
+ },
+ "fineweb_score_mean_train3": 3.005700653990463,
+ "elapsed_s": 1897.8566920757294
+}
