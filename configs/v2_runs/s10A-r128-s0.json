@@ -1,0 +1,35 @@
+{
+ "job": "s10A-r128-s0",
+ "streams": [
+  {
+   "key": "A",
+   "dataset": "wt_calib_big",
+   "seed": 0,
+   "bs": 8
+  }
+ ],
+ "runs": [
+  {
+   "name": "M1-r128-T0-s0",
+   "family": "M1",
+   "r": 128,
+   "init": "pca",
+   "stream": "A",
+   "max_steps": 1000,
+   "lr_frame": 0.01
+  },
+  {
+   "name": "M1-r128-T1-s0",
+   "family": "M1",
+   "r": 128,
+   "init": "pca",
+   "stream": "A",
+   "max_steps": 4000,
+   "lr_frame": 0.01
+  }
+ ],
+ "es_set": "es2",
+ "eval_every": 50,
+ "patience": 8,
+ "group": 4
+}
