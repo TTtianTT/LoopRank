@@ -21,6 +21,28 @@ Pre-registered rules: A Strong Go ✗, B Go ✗ (best: learned r128, +6.0 % PPL,
 (R = 0.947) beats every compressed 4-loop configuration. Details, the 15 questions, NOT RUN items and limitations:
 [`PILOT_V1_REPORT.md`](PILOT_V1_REPORT.md).
 
+## Pilot v2 (branch `cc/pilot-v2`)
+
+* Plan + amendments A1–A7 (each pushed before the results it affects): [`PILOT_V2_PLAN.md`](PILOT_V2_PLAN.md)
+* Frozen confirmation configuration: `configs/pilot_v2_confirm.json` (pushed in `a770c8a` before any confirmation job)
+* Report (Chinese, 12 questions, decisions A–G): [`PILOT_V2_REPORT.md`](PILOT_V2_REPORT.md)
+* Run log and GPU ledger: `results/pilot_v2/RUN_LOG.md`, `results/pilot_v2/budget.json`, `results/pilot_v2/jobs.csv`
+* Results: `results/pilot_v2/{explore,confirm,hs_diag}/` · Figures: `figures/v2/` (PDF + PNG)
+
+**Outcome (confirm2 = unseen WikiText, cross2 = C4; 5.55 of 8 GPU-h).**
+
+| Decision | Outcome |
+|---|---|
+| A: more data + steps | ✓ (marginal): −20.6 % [19.0, 22.2] residual ΔNLL for M1 r128; not saturated; does not transfer to C4 |
+| B: untied encoder/decoder | ✗: +1.3 % at T2, +6.1 % at 4000 steps; M3 r64 is worse than M1 r128 at equal parameters |
+| C: scale-only explanation | ✓ at r128 (per-direction scale explains all of M3's gain) |
+| D: depth-confounded super-additivity | ✓: zero update is 7–8× super-additive; projections are sub-additive, and loops contract their errors |
+| E: geometric explanation of random projections | ✓: held-out R² 0.88; worst rank 768 |
+| F: Architecture Go | Strong Go ✗; Go only as a point estimate on confirm2 (M3 r128: +4.3 % PPL, R 0.86, −1.9 pp downstream); not replicated on C4; still clearly worse than full 3 loops |
+
+The HellaSwag anomaly is not a scoring bug: the scorer agrees 100 % with lm-eval-harness without BOS. PCA
+selectively raises the likelihood of wrong endings.
+
 ## Layout
 
 ```
