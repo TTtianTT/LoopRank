@@ -51,11 +51,20 @@ def ngram_hashes(ss: D.SeqSet, n=NGRAM):
     return out
 
 
+_REF = {}
+
+
 def overlap(eval_ss, ref_ss):
-    """Fraction of eval n-grams present in ref (token-weighted) and share of eval sequences with any / >=50% overlap."""
+    """Fraction of eval n-grams present in ref (token-weighted) and share of eval sequences with any / >=50% overlap.
+    One sorted lookup for all eval n-grams; reference n-gram sets are cached per object."""
     ev = ngram_hashes(eval_ss)
-    ref = np.unique(np.concatenate(ngram_hashes(ref_ss)))
-    hit = [np.isin(h, ref) for h in ev]
+    if id(ref_ss) not in _REF:       # every reference set object lives for the whole run (held in allref)
+        _REF[id(ref_ss)] = np.unique(np.concatenate(ngram_hashes(ref_ss)))
+    ref = _REF[id(ref_ss)]
+    flat = np.concatenate(ev)
+    pos = np.searchsorted(ref, flat).clip(max=len(ref) - 1)
+    hit_flat = ref[pos] == flat
+    hit = np.split(hit_flat, np.cumsum([len(h) for h in ev])[:-1])
     tot = sum(len(h) for h in ev)
     frac = sum(int(x.sum()) for x in hit) / max(tot, 1)
     any_ = float(np.mean([x.any() for x in hit if len(x)]))
@@ -163,7 +172,12 @@ def main():
     for name, (seqs, rule) in sets.items():
         ss = D.to_seqset(name, seqs, pad)
         path = DATA / f"{name}.npz"
-        ss.save(path)
+        if path.exists():         # re-run: never rewrite a split other jobs may be reading; verify determinism instead
+            old = D.SeqSet.load(path)
+            assert (np.array_equal(old.ids, ss.ids) and np.array_equal(old.lengths, ss.lengths)
+                    and np.array_equal(old.doc, ss.doc.astype("U")) and np.array_equal(old.chunk, ss.chunk)), name
+        else:
+            ss.save(path)
         v2[name] = ss
         man["sets"][name] = {"rule": rule, "n_seqs": len(seqs), "n_docs": len(docsets[name]),
                              "n_valid_tokens": ss.n_valid_tokens, "mean_len": float(ss.lengths.mean()),

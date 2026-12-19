@@ -29,11 +29,16 @@ def flatten(items):
 
 
 @torch.no_grad()
-def score(lm, items, policies, batch_tokens=16384, pad_id=0):
-    """Returns {policy_name: ll [n_rows]} (sum of continuation log-probs) and the row table."""
+def score(lm, items, policies, batch_tokens=16384, pad_id=0, on_batch=None, first=None):
+    """Returns {policy_name: ll [n_rows]} (sum of continuation log-probs) and the row table.
+    Optional (v2 diagnostics; defaults leave the v1 scorer unchanged):
+      on_batch(sel_rows, ids, am, rows) is called before the policies of each batch run (e.g. to set position masks);
+      first: dict that receives {policy_name: ll of the first continuation token [n_rows]}."""
     rows = flatten(items)
     order = np.argsort([-len(r[2]) for r in rows], kind="stable")
     out = {p.name: np.zeros(len(rows), np.float64) for p in policies}
+    if first is not None:
+        first.update({p.name: np.zeros(len(rows), np.float64) for p in policies})
     i = 0
     while i < len(order):
         L = len(rows[order[i]][2])
@@ -54,6 +59,8 @@ def score(lm, items, policies, batch_tokens=16384, pad_id=0):
                 pp.append(q - 1)
                 tt.append(seq[q])
                 owner.append(b)
+        if on_batch is not None:
+            on_batch(sel, ids, am, rows)
         ctx = lm.prepare(ids, am)
         ctx["valid"] = ctx["attention_mask"].bool()
         traj = natural_trajectory(lm, ctx)
@@ -61,12 +68,17 @@ def score(lm, items, policies, batch_tokens=16384, pad_id=0):
         pp_t = torch.tensor(pp, device=lm.device)
         tt_t = torch.tensor(tt, device=lm.device)
         own = torch.tensor(owner, device=lm.device)
+        if first is not None:     # row of position q-1 predicts token q; the first continuation token is q = cont_start
+            isfirst = torch.tensor([q + 1 == rows[sel[b]][3] for b, q in zip(rr, pp)], device=lm.device)
         for pol in policies:
             h, _ = run_policy(lm, ctx, traj, pol)
             lp = torch.log_softmax(lm.readout(h[rr_t, pp_t]).float(), -1)
             tok = lp.gather(-1, tt_t.unsqueeze(-1)).squeeze(-1)
             ll = torch.zeros(len(sel), device=lm.device, dtype=torch.float64).index_add_(0, own, tok.double())
             out[pol.name][sel] = ll.cpu().numpy()
+            if first is not None:
+                f1 = torch.zeros(len(sel), device=lm.device, dtype=torch.float64).index_add_(0, own[isfirst], tok[isfirst].double())
+                first[pol.name][sel] = f1.cpu().numpy()
         del traj
     return out, rows
 
