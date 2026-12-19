@@ -1,0 +1,39 @@
+{
+ "env": {
+  "time": "2026-12-19 17:14:32",
+  "host": "node04",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "slurm_job_id": "87424",
+  "slurm_job_name": "l2-c2-lm",
+  "git": {
+   "commit": "54a8b532a6674413622c36bf32191c8e42310694",
+   "dirty_files": [
+    "M figures/v2/fig1_random_rank_damage.pdf",
+    " M figures/v2/fig1_random_rank_damage.png",
+    " M figures/v2/fig2_parallel_orthogonal_heatmap.pdf",
+    " M figures/v2/fig2_parallel_orthogonal_heatmap.png",
+    " M figures/v2/fig3_depth_nonadditivity.pdf",
+    " M figures/v2/fig4_training_scaling.pdf",
+    " M figures/v2/fig4_training_scaling.png",
+    " M figures/v2/fig5_orthogonal_scaled_untied.pdf",
+    " M figures/v2/fig5_orthogonal_scaled_untied.png",
+    " M figures/v2/fig6_performance_vs_dimension.pdf",
+    " M figures/v2/fig6_performance_vs_dimension.png",
+    " M figures/v2/fig7_performance_vs_parameters.pdf",
+    " M figures/v2/fig7_performance_vs_parameters.png",
+    " M results/pilot_v2/submissions.tsv"
+   ]
+  },
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA B200",
+  "gpu_count_visible": 1,
+  "cudnn": 91900,
+  "driver": "615.71.09"
+ },
+ "peak_mem_gb": 13.438328742980957,
+ "script": "v2_confirm",
+ "ouro26": true
+}

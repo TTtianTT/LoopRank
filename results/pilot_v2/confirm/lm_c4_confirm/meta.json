@@ -1,0 +1,9 @@
+{
+ "frozen_config_sha256": "a21b9d7ea487112eb07c757f2ae4c5aae7dca8fa3316148e462857e0db4b6446",
+ "run_commit": "a770c8ad615b9714eeb3164e7a0daf8cfa5e9d07",
+ "t0": "2026-12-19 17:05:49",
+ "set": "c4_confirm",
+ "role": "historical v1 confirmation (replication only)",
+ "n_policies": 60,
+ "seconds": 55.85031604766846
+}

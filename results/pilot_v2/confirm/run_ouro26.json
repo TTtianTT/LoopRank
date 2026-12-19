@@ -1,0 +1,8 @@
+{
+ "frozen_config_sha256": "a21b9d7ea487112eb07c757f2ae4c5aae7dca8fa3316148e462857e0db4b6446",
+ "run_commit": "54a8b532a6674413622c36bf32191c8e42310694",
+ "t0": "2026-12-19 17:13:22",
+ "model": "ByteDance/Ouro-2.6B",
+ "frozen_backbone_ok": true,
+ "elapsed_s": 88.32465195655823
+}

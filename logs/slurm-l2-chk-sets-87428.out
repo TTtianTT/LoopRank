@@ -1,0 +1,10 @@
+JOB 87428 l2-chk-sets on node04 start 2026-12-19T17:17:12+08:00 (CPU only)
+GIT 54a8b532a6674413622c36bf32191c8e42310694 dirty=14
+CMD: scripts/v2_check_sets.py
+lm_c4_confirm            docs  128 tokens   57989 full4 2.565929 static 2.897345 D 0.331415 first docs ['c4val0-000173', 'c4val0-000260', 'c4val0-000740']
+lm_confirm2              docs  384 tokens  196224 full4 1.951180 static 2.255664 D 0.304483 first docs ['wt103-train-00086', 'wt103-train-00404', 'wt103-train-00431']
+lm_cross2                docs  384 tokens  170597 full4 2.541671 static 2.846182 D 0.304511 first docs ['c4val0-000246', 'c4val0-000483', 'c4val0-000606']
+lm_wt_confirm            docs   62 tokens   60800 full4 2.168555 static 2.492861 D 0.324306 first docs ['wt103-test-000', 'wt103-test-001', 'wt103-test-002']
+ouro26_lm_confirm2       docs  384 tokens  196224 full4 1.828922 static 1.984169 D 0.155247 first docs ['wt103-train-00086', 'wt103-train-00404', 'wt103-train-00431']
+ouro26_lm_cross2         docs  384 tokens  170597 full4 2.436164 static 2.585486 D 0.149322 first docs ['c4val0-000246', 'c4val0-000483', 'c4val0-000606']
+END 2026-12-19T17:17:14+08:00

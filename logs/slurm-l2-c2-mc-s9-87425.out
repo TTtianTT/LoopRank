@@ -1,0 +1,17 @@
+JOB 87425 l2-c2-mc-s9 on node04 start 2026-12-19T17:05:25+08:00
+GIT a770c8ad615b9714eeb3164e7a0daf8cfa5e9d07 dirty=1
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_chain.py scripts/v2_confirm.py --mc scripts/v2_sweep.py --set confirm2 --families s7,s9,s9upd,s9cal --confirm --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd,results/pilot_v2/explore/sweep_dev2_s9if --tag s9
+=== STEP scripts/v2_confirm.py --mc
+mc2_arc_easy 2819 items 100.0168924331665
+mc2_hellaswag 3000 items 245.43116450309753
+mc2_piqa 2000 items 47.801690101623535
+done 416.036386013031 frozen backbone ok True
+=== END rc=0 420s
+=== STEP scripts/v2_sweep.py --set confirm2 --families s7,s9,s9upd,s9cal --confirm --s9-ifaces M3-r128-T3-s0,M1-r128-T3-s0 --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd,results/pilot_v2/explore/sweep_dev2_s9if --tag s9
+278 policies on confirm2 (['s7', 's9', 's9upd', 's9cal'])
+[s9] batch 1 52.9s
+[s9] batch 2 105.3s
+[s9] batch 3 157.7s
+[s9] batch 4 210.3s
+[s9] batch 5 262.7s

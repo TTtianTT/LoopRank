@@ -1,0 +1,12 @@
+[
+ {
+  "step": "scripts/v2_confirm.py --lm",
+  "rc": 0,
+  "seconds": 454.3776090145111
+ },
+ {
+  "step": "scripts/v2_confirm.py --ouro26",
+  "rc": 0,
+  "seconds": 91.70830512046814
+ }
+]
