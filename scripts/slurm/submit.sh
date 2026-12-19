@@ -6,6 +6,9 @@
 # --pilot v1 (default, unchanged): job prefix lr-, budget 10 GPU-h, ledger results/pilot_v1/submissions.tsv, partition B300q.
 # --pilot v2: job prefix l2-, budget 8 GPU-h (Pilot v2 only), ledger results/pilot_v2/submissions.tsv, partition B200q
 #   (B300q was fully drained when Pilot v2 started; see PILOT_V2_PLAN.md §3).
+# --pilot v3: job prefix l3-, budget 20 GPU-h (Pilot v3 only), ledger results/pilot_v3/submissions.tsv, partition B300q.
+#   v3 change (PILOT_V3_PLAN.md §2): --wait-slot no longer holds the submit lock while it waits; every retry
+#   re-acquires the lock and re-checks budget + cap from scratch, so a waiting GPU submission cannot block others.
 #
 # Guards (checked under a single flock so two submitters can never race):
 #   1. Global GPU cap: sum of GPUs over ALL of this user's jobs in squeue (running + pending + array tasks,
@@ -43,6 +46,7 @@ done
 case "$PILOT" in
   v1) PREFIX=lr-; BUDGET_GPU_H=10.0; SINCE=2026-12-19T00:00; LEDGER=results/pilot_v1/submissions.tsv; DEF_PART=B300q ;;
   v2) PREFIX=l2-; BUDGET_GPU_H=8.0;  SINCE=2026-12-19T00:00; LEDGER=results/pilot_v2/submissions.tsv; DEF_PART=B200q ;;
+  v3) PREFIX=l3-; BUDGET_GPU_H=20.0; SINCE=2026-12-19T00:00; LEDGER=results/pilot_v3/submissions.tsv; DEF_PART=B300q ;;
   *) echo "unknown pilot $PILOT" >&2; exit 2 ;;
 esac
 [[ -n "$PART" ]] || PART=$DEF_PART
@@ -84,27 +88,26 @@ budget_state() {   # prints: consumed_gpu_h remaining_reserved_gpu_h
 }
 
 if (( STATUS == 1 )); then read -r U R <<<"$(budget_state)"; echo "pilot=${PILOT} consumed=${U} reserved=${R} user_gpus_all_projects=$(user_gpus) cap=${GPU_CAP} budget=${BUDGET_GPU_H}"; exit 0; fi
-exec 9>"$LOCK"
-flock -w 600 9 || { echo "could not acquire submit lock" >&2; exit 4; }
-
 NEW_GPU_H=$(awk -v s="$(tsec "$TIME")" -v g="$NEED_GPU" 'BEGIN{printf "%.4f", g*s/3600}')
-read -r USED RES <<<"$(budget_state)"
-PROJ=$(awk -v a="$USED" -v b="$RES" -v c="$NEW_GPU_H" 'BEGIN{printf "%.4f", a+b+c}')
-echo "[budget] consumed=${USED} GPU-h  reserved(running/pending)=${RES}  new(max)=${NEW_GPU_H}  projected=${PROJ} / ${BUDGET_GPU_H}"
-if awk -v p="$PROJ" -v b="$BUDGET_GPU_H" 'BEGIN{exit !(p > b)}'; then
-  echo "REFUSED: projected GPU-hours exceed the Pilot ${PILOT} budget" >&2; exit 3
-fi
-
-if (( NEED_GPU > 0 )); then
-  while true; do
-    UG=$(user_gpus)
-    if [[ "$UG" == "ERR" ]]; then echo "REFUSED: squeue failed, cannot verify the global GPU cap" >&2; exit 6; fi
-    echo "[gpu-cap] user GPUs (running+pending, all projects) = ${UG}; requested ${NEED_GPU}; cap ${GPU_CAP}"
-    if (( UG + NEED_GPU <= GPU_CAP )); then break; fi
-    if (( WAIT == 0 )); then echo "REFUSED: global GPU cap reached" >&2; exit 5; fi
-    sleep 60
-  done
-fi
+exec 9>"$LOCK"
+while true; do
+  flock -w 600 9 || { echo "could not acquire submit lock" >&2; exit 4; }
+  read -r USED RES <<<"$(budget_state)"
+  PROJ=$(awk -v a="$USED" -v b="$RES" -v c="$NEW_GPU_H" 'BEGIN{printf "%.4f", a+b+c}')
+  echo "[budget] consumed=${USED} GPU-h  reserved(running/pending)=${RES}  new(max)=${NEW_GPU_H}  projected=${PROJ} / ${BUDGET_GPU_H}"
+  if awk -v p="$PROJ" -v b="$BUDGET_GPU_H" 'BEGIN{exit !(p > b)}'; then
+    echo "REFUSED: projected GPU-hours exceed the Pilot ${PILOT} budget" >&2; exit 3
+  fi
+  (( NEED_GPU == 0 )) && break
+  UG=$(user_gpus)
+  if [[ "$UG" == "ERR" ]]; then echo "REFUSED: squeue failed, cannot verify the global GPU cap" >&2; exit 6; fi
+  echo "[gpu-cap] user GPUs (running+pending, all projects) = ${UG}; requested ${NEED_GPU}; cap ${GPU_CAP}"
+  if (( UG + NEED_GPU <= GPU_CAP )); then break; fi
+  if (( WAIT == 0 )); then echo "REFUSED: global GPU cap reached" >&2; exit 5; fi
+  flock -u 9          # v3: release the lock while waiting so CPU submissions are never blocked
+  sleep 60
+done
+# the lock is still held here and is released when this script exits (after sbatch + ledger write)
 
 TEMPLATE=scripts/slurm/gpu_job.sbatch; (( CPU == 1 )) && TEMPLATE=scripts/slurm/cpu_job.sbatch
 ARGS=(--parsable --job-name="${PREFIX}${NAME}" --time="$TIME" --partition="$PART")
