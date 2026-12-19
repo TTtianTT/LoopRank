@@ -54,6 +54,16 @@ class Stream:
         am = (torch.arange(L).unsqueeze(0) < torch.as_tensor(self.ss.lengths[sel]).unsqueeze(1)).long()
         return sel, ids, am
 
+    def skip(self, n):
+        """Advance by n batches without materialising them (continuation of an earlier run on the same stream:
+        the continued run then sees exactly the batches the earlier run would have seen next)."""
+        for _ in range(n):
+            if len(self.order) < self.bs:
+                self.order = self.order + list(self.rng.permutation(len(self.ss.lengths)))
+            self.seen.update(int(i) for i in self.order[:self.bs])
+            self.order = self.order[self.bs:]
+            self.steps += 1
+
 
 @dataclass
 class Run:

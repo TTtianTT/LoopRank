@@ -285,3 +285,21 @@ def test_trace_closed_matches_run_policy_and_inject_mode():
     hz, stz = trace(lm, ctx, post, pre, Policy("z", {1: Transition("zero")}))
     e = float((post[2] - post[3]).norm(dim=-1).sum())
     assert abs(stz["out_t3_err"] - e) < 1e-9
+
+
+def test_stream_skip_equals_drawing():
+    from looprank.data import SeqSet
+    from looprank.trainer import Stream
+
+    rng = np.random.default_rng(0)
+    n, L = 37, 9
+    ss = SeqSet("toy_stream", rng.integers(1, 50, (n, L)), np.full(n, L), np.array([f"d{i}" for i in range(n)]), np.zeros(n, int))
+    a, b = Stream("A", ss, 3, 4), Stream("A", ss, 3, 4)
+    for _ in range(23):
+        a.next()
+    b.skip(23)
+    for _ in range(15):
+        sa, ia, _ = a.next()
+        sb, ib, _ = b.next()
+        assert np.array_equal(sa, sb) and torch.equal(ia, ib)
+    assert a.seen == b.seen and a.steps == b.steps

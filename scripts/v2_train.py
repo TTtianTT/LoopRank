@@ -73,6 +73,8 @@ def main():
         ss = SeqSet.load(DATA / f"{s['dataset']}.npz")
         assert (ss.lengths == ss.lengths.max()).all(), "training streams must be full-length (no padding)"
         streams[s["key"]] = Stream(s["key"], ss, int(s["seed"]), int(s.get("bs", 8)))
+        if int(s.get("skip", 0)):
+            streams[s["key"]].skip(int(s["skip"]))
     assert cfg.get("es_set", "es2") not in FORBIDDEN
     es = SeqSet.load(DATA / f"{cfg.get('es_set', 'es2')}.npz")
     runs = []
