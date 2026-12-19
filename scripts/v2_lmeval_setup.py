@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_PY = "/dataset1/zailong/envs/peft-sft-lab/bin/python"
 SITE = ROOT / ".venv-lmeval" / "site"
 WHEELS = ROOT / ".venv-lmeval" / "wheels"
-VERSION = "0.4.8"
+VERSION = "0.4.13"   # 0.4.8 imports every model module eagerly and fails on transformers 4.54 (AutoModelForVision2Seq)
 NEVER = {"torch", "transformers", "datasets", "accelerate", "numpy", "tokenizers", "safetensors", "huggingface_hub", "peft"}
 PIPNAME = {"sqlitedict": "sqlitedict", "pytablewriter": "pytablewriter", "evaluate": "evaluate", "sacrebleu": "sacrebleu",
            "rouge_score": "rouge-score", "more_itertools": "more-itertools", "jsonlines": "jsonlines",
