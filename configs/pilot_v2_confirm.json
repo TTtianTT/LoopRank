@@ -1,0 +1,929 @@
+{
+ "analysis": {
+  "bootstrap": 2000,
+  "near_dup_sensitivity_confirm2": "exclude sequences with >=50% 13-gram overlap with train2 (A6)",
+  "primary_checkpoint": "best_kl (es2)",
+  "unit": "document (LM) / item (MC)"
+ },
+ "confirm_arms": [
+  "M1-r128-T0-v1lr",
+  "M1-r128-T2",
+  "M1-r128-T3",
+  "M1-r128-T3-v1lr",
+  "M1-r32-T0-v1lr",
+  "M1-r32-T2",
+  "M1-r64-T2",
+  "M1tok-r128-T2",
+  "M2d-r128-T2",
+  "M2d-r32-T2",
+  "M2d-r64-T2",
+  "M2g-r128-T2",
+  "M2g-r64-T2",
+  "M3-r128-T2",
+  "M3-r128-T3",
+  "M3-r32-T2",
+  "M3-r64-T2",
+  "M3a-r128-T2",
+  "M3a-r64-T2",
+  "M4-r128-T2",
+  "M5-r128-T2",
+  "M6-r128-T2"
+ ],
+ "decision_rules": "PILOT_V2_PLAN.md \u00a711 (+ \u00a713 A2, A5, A6)",
+ "freeze": {
+  "code_commit_at_freeze": "1b8286b3f903f8ea54f3c419e756a2cffe10ac4b",
+  "config_sha256": "d6a32e662e1dfd1db4d39ea2f8e1154f89a338ef80a00203c8df4bac86a8e2c2"
+ },
+ "ifaces": {
+  "M1-r128-T0-s0": {
+   "arm": "M1-r128-T0-v1lr",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T0-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M1-r128-T0-s1-v1lr": {
+   "arm": "M1-r128-T0-v1lr",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T0-s1-v1lr.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M1-r128-T0-s2-v1lr": {
+   "arm": "M1-r128-T0-v1lr",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T0-s2-v1lr.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M1-r128-T2-s0": {
+   "arm": "M1-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M1-r128-T2-s1": {
+   "arm": "M1-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M1-r128-T2-s2": {
+   "arm": "M1-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M1-r128-T3-s0": {
+   "arm": "M1-r128-T3",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T3-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M1-r128-T3-s0-v1lr": {
+   "arm": "M1-r128-T3-v1lr",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T3-s0-v1lr.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M1-r128-T3-s1": {
+   "arm": "M1-r128-T3",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T3-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M1-r128-T3-s1-v1lr": {
+   "arm": "M1-r128-T3-v1lr",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T3-s1-v1lr.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M1-r128-T3-s2": {
+   "arm": "M1-r128-T3",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T3-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M1-r128-T3-s2-v1lr": {
+   "arm": "M1-r128-T3-v1lr",
+   "file": "cache/pilot_v2/ifaces/M1-r128-T3-s2-v1lr.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M1-r32-T0-s0-v1lr": {
+   "arm": "M1-r32-T0-v1lr",
+   "file": "cache/pilot_v2/ifaces/M1-r32-T0-s0-v1lr.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M1-r32-T2-s0": {
+   "arm": "M1-r32-T2",
+   "file": "cache/pilot_v2/ifaces/M1-r32-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M1-r64-T2-s0": {
+   "arm": "M1-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M1-r64-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M1-r64-T2-s1": {
+   "arm": "M1-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M1-r64-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M1-r64-T2-s2": {
+   "arm": "M1-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M1-r64-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M1tok-r128-T2-s0": {
+   "arm": "M1tok-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M1tok-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M2d-r128-T2-s0": {
+   "arm": "M2d-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M2d-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M2d-r128-T2-s1": {
+   "arm": "M2d-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M2d-r128-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M2d-r128-T2-s2": {
+   "arm": "M2d-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M2d-r128-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M2d-r32-T2-s0": {
+   "arm": "M2d-r32-T2",
+   "file": "cache/pilot_v2/ifaces/M2d-r32-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M2d-r64-T2-s0": {
+   "arm": "M2d-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M2d-r64-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M2d-r64-T2-s1": {
+   "arm": "M2d-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M2d-r64-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M2d-r64-T2-s2": {
+   "arm": "M2d-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M2d-r64-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M2g-r128-T2-s0": {
+   "arm": "M2g-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M2g-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M2g-r128-T2-s1": {
+   "arm": "M2g-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M2g-r128-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M2g-r128-T2-s2": {
+   "arm": "M2g-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M2g-r128-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M2g-r64-T2-s0": {
+   "arm": "M2g-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M2g-r64-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M2g-r64-T2-s1": {
+   "arm": "M2g-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M2g-r64-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M2g-r64-T2-s2": {
+   "arm": "M2g-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M2g-r64-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M3-r128-T2-s0": {
+   "arm": "M3-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M3-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M3-r128-T2-s1": {
+   "arm": "M3-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M3-r128-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M3-r128-T2-s2": {
+   "arm": "M3-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M3-r128-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M3-r128-T3-s0": {
+   "arm": "M3-r128-T3",
+   "file": "cache/pilot_v2/ifaces/M3-r128-T3-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M3-r128-T3-s1": {
+   "arm": "M3-r128-T3",
+   "file": "cache/pilot_v2/ifaces/M3-r128-T3-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M3-r128-T3-s2": {
+   "arm": "M3-r128-T3",
+   "file": "cache/pilot_v2/ifaces/M3-r128-T3-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M3-r32-T2-s0": {
+   "arm": "M3-r32-T2",
+   "file": "cache/pilot_v2/ifaces/M3-r32-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M3-r64-T2-s0": {
+   "arm": "M3-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M3-r64-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M3-r64-T2-s1": {
+   "arm": "M3-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M3-r64-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M3-r64-T2-s2": {
+   "arm": "M3-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M3-r64-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M3a-r128-T2-s0": {
+   "arm": "M3a-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M3a-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M3a-r128-T2-s1": {
+   "arm": "M3a-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M3a-r128-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M3a-r128-T2-s2": {
+   "arm": "M3a-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M3a-r128-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M3a-r64-T2-s0": {
+   "arm": "M3a-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M3a-r64-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M3a-r64-T2-s1": {
+   "arm": "M3a-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M3a-r64-T2-s1.pt",
+   "seed": 1,
+   "which": "best_kl"
+  },
+  "M3a-r64-T2-s2": {
+   "arm": "M3a-r64-T2",
+   "file": "cache/pilot_v2/ifaces/M3a-r64-T2-s2.pt",
+   "seed": 2,
+   "which": "best_kl"
+  },
+  "M4-r128-T2-s0": {
+   "arm": "M4-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M4-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M5-r128-T2-s0": {
+   "arm": "M5-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M5-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  },
+  "M6-r128-T2-s0": {
+   "arm": "M6-r128-T2",
+   "file": "cache/pilot_v2/ifaces/M6-r128-T2-s0.pt",
+   "seed": 0,
+   "which": "best_kl"
+  }
+ },
+ "input_sha256": {
+  "cache/pilot_v1/bases/learned_r128_cpca_big.pt": "162d3c2d27840627e6b582c0cd9552aa4a841cc78061acd19ba2a9c09ff9f418",
+  "cache/pilot_v1/bases/learned_r32_cpca_x.pt": "32cbbf526dc74531756e9ee938307c4afc70aafb7f61d93628e2b8ce9886f0ef",
+  "cache/pilot_v1/bases/learned_r64_cpca_big.pt": "b8e232b6210f21629ce1d97b8cbc70c0a36b2f69685e9cd83aa6065a57b1f25c",
+  "cache/pilot_v1/moments/ouro26_wt_calib.pt": "6d55ecebf3b30f0eb0700235ef93a8ad75af9b19dc5dc3a7df313ce5bc8bc8e5",
+  "cache/pilot_v1/moments/wt_calib.pt": "fe7f51fd979d5eeef33479f3edf11ec6487fb283e2bc18c11d756e3c9408bcbf",
+  "cache/pilot_v2/ifaces/M1-r128-T0-s0.pt": "485ce1daa31962442aadda95a95dd1514c84821ae090757f1eb29df45a0e8c11",
+  "cache/pilot_v2/ifaces/M1-r128-T0-s1-v1lr.pt": "7a408f7a45c479f37906b054e98f4cc00a0b1ec9eeefe15d00f510e7e9afb30c",
+  "cache/pilot_v2/ifaces/M1-r128-T0-s2-v1lr.pt": "013d62c231b067297fbf23a525f9fb51bac28b68f22acde4a479d39c9fa46cb8",
+  "cache/pilot_v2/ifaces/M1-r128-T2-s0.pt": "1f48ec2e234e6c23ac2e7122302d5a8c39ec11b7a7283e269ebf71f1c6c2f256",
+  "cache/pilot_v2/ifaces/M1-r128-T2-s1.pt": "7009431ec86a3690db9011f56a7548f3ab8b14280c9a62ded5f2cb2d801d4f07",
+  "cache/pilot_v2/ifaces/M1-r128-T2-s2.pt": "a1862c578885e4e3ae268a8feff1503e80b6a87deeedb338fbe8842572e4b0a0",
+  "cache/pilot_v2/ifaces/M1-r128-T3-s0-v1lr.pt": "bca08f6348c820e006134da81de5129b453cb1f8533e4fd58def5a33508e2d2c",
+  "cache/pilot_v2/ifaces/M1-r128-T3-s0.pt": "32d0ed6ee7cd6c8998b40773dc394ab4541f4459484b482fb0413dbe567b1a67",
+  "cache/pilot_v2/ifaces/M1-r128-T3-s1-v1lr.pt": "555f8bbda6d5d08d8e01c7576b2413aa98a162d95eaa6255aaf51af916064748",
+  "cache/pilot_v2/ifaces/M1-r128-T3-s1.pt": "1a4cb8f0d8752578ec822294b3105632c0fc20bf6437ab072d26694d9e7e10f9",
+  "cache/pilot_v2/ifaces/M1-r128-T3-s2-v1lr.pt": "954b1184575a34c61f69b8b63c277ed3467cd983a34adf793ebf7c10d894acfb",
+  "cache/pilot_v2/ifaces/M1-r128-T3-s2.pt": "3f346ab9f738178c54b9ada98e712da5eccb5273dfd155e4382f5a6be42c0fe9",
+  "cache/pilot_v2/ifaces/M1-r32-T0-s0-v1lr.pt": "60c000e0659bc159102c6dc8220fa26c370d136455c274cc092ae1e7365eeb14",
+  "cache/pilot_v2/ifaces/M1-r32-T2-s0.pt": "96bdc2cbd324a0136dff8ab5848255f94f1ac2bc6bdc9c2ee1e22a3ded9e94cb",
+  "cache/pilot_v2/ifaces/M1-r64-T2-s0.pt": "34a0d25723afc752a587440a923420d119fdba3d59e314c2a8f648c4c9c3bfe4",
+  "cache/pilot_v2/ifaces/M1-r64-T2-s1.pt": "c1dc609576cd4f0bc8160e57bd2bbbe6620eed58be4e400e5c3f863c581e4027",
+  "cache/pilot_v2/ifaces/M1-r64-T2-s2.pt": "eac4ab6fac5630a1133e93800062e84438f78091803efee28093f98cb54b14c6",
+  "cache/pilot_v2/ifaces/M1tok-r128-T2-s0.pt": "ae32906072cd6e08cd5c72fd1fdb4eb071ab565ff29b4d02ed94cc717e91ba63",
+  "cache/pilot_v2/ifaces/M2d-r128-T2-s0.pt": "2d1f255a4404a8cdcfe956188789e20424fac9375f625a37d01bbdff592c8c56",
+  "cache/pilot_v2/ifaces/M2d-r128-T2-s1.pt": "d8efd04224b68b34beaf25e9e13b97890555969d96f60c23dda804c13c8c4c51",
+  "cache/pilot_v2/ifaces/M2d-r128-T2-s2.pt": "481cb9d6576e97ce9b9d7496382c91d6696817c812ce5ac9fe100cb031882ef3",
+  "cache/pilot_v2/ifaces/M2d-r32-T2-s0.pt": "88dbb121a038e040106d71a2b6d9a9e23ce9946afd62539bb5ae45db586e13e9",
+  "cache/pilot_v2/ifaces/M2d-r64-T2-s0.pt": "e18c0898d69d1ed30b9aa83d3404bcf4ecc6a486939c69d1e788daf6faf0a518",
+  "cache/pilot_v2/ifaces/M2d-r64-T2-s1.pt": "7cca0a06ace5ba45106d94fa2b5ce9233e3adfc6132f2b20e253ee48ea49c614",
+  "cache/pilot_v2/ifaces/M2d-r64-T2-s2.pt": "231cf1cd9c7625d32c7fe26e910fe6c047d123a4e188a4212e91697bcee4d971",
+  "cache/pilot_v2/ifaces/M2g-r128-T2-s0.pt": "734096b6de428e0992466da63220ac896d38640561b21d5d3a03f736d705a6ec",
+  "cache/pilot_v2/ifaces/M2g-r128-T2-s1.pt": "dcbf733278f06e4297dae2ca5f7d7da419503b7619f4d2cc62c41c5766091204",
+  "cache/pilot_v2/ifaces/M2g-r128-T2-s2.pt": "29e50d069a7761413a52e70613786eadd30c7204711d139d7cf8c722b09ea229",
+  "cache/pilot_v2/ifaces/M2g-r64-T2-s0.pt": "18de0603f789c04e0c9017a52b0b44dd609d0bfb82b90cdd408ac31c21a05112",
+  "cache/pilot_v2/ifaces/M2g-r64-T2-s1.pt": "dcb81ebfd26eb754294ed20bb10d943eecc4525cf1d86b88f9414cfc42eac2f8",
+  "cache/pilot_v2/ifaces/M2g-r64-T2-s2.pt": "f2afdcef5868104e827d59fab68f96dad6ced0523e5587503c01e069ad277db8",
+  "cache/pilot_v2/ifaces/M3-r128-T2-s0.pt": "413c33abda66107c997c6ff0ff0acbc258a98d8351da2b71b7b0caa7204dd58c",
+  "cache/pilot_v2/ifaces/M3-r128-T2-s1.pt": "1881bd8514a8ba98a098d8004933136f6ce07ef8b501a2fee4ec7640328c72d0",
+  "cache/pilot_v2/ifaces/M3-r128-T2-s2.pt": "7661b1ac7a9475e6f23329be8ce5221c5b6fc06d6ca9c3b77f57245be4ac4f29",
+  "cache/pilot_v2/ifaces/M3-r128-T3-s0.pt": "7d54a4352115e9ecf73aa1698eac85f53cdf51712bdb177966247ce1517b4430",
+  "cache/pilot_v2/ifaces/M3-r128-T3-s1.pt": "4bbc90d15dbb4fcaedf08bb2fa2538c4e9cf8a98bb97a33c545ad916e8caffdf",
+  "cache/pilot_v2/ifaces/M3-r128-T3-s2.pt": "74f4ab66c75a9544f3466fd844606383e248be63b7231f1ca71b6c4844f2e27b",
+  "cache/pilot_v2/ifaces/M3-r32-T2-s0.pt": "2a8f7bcd5d9b41a77482b5e764236417fe25d4834ec30a9bb7514736d91a022e",
+  "cache/pilot_v2/ifaces/M3-r64-T2-s0.pt": "9af095fc4f890417f9024faf16875ae86ca5ff0e081db3d391081a55ad480f52",
+  "cache/pilot_v2/ifaces/M3-r64-T2-s1.pt": "2646b26d9b7cf2da9bc1c2e2284471d518fd20980ad953544c4bf968174c29ec",
+  "cache/pilot_v2/ifaces/M3-r64-T2-s2.pt": "10aa32158e6f1e85aeb7405aa768ab0733c46f16c27517a367e1601b54efc251",
+  "cache/pilot_v2/ifaces/M3a-r128-T2-s0.pt": "c9a3e6ccc87adc0290e5faea36c54d734391b5f52a0648751a9e637bbea3cb0a",
+  "cache/pilot_v2/ifaces/M3a-r128-T2-s1.pt": "6edefe133b61cf5d0b5476f9e7a3ab03b8b6da13f266525f78f4558c77b7c479",
+  "cache/pilot_v2/ifaces/M3a-r128-T2-s2.pt": "b2f4501c5848f160fb5ab0764c4ab9b25c6d9be4145e910773d7cab452021fea",
+  "cache/pilot_v2/ifaces/M3a-r64-T2-s0.pt": "1c69faa14210051e6ceb847b7c210dd61de1f408e6165dc160bf3bb871517311",
+  "cache/pilot_v2/ifaces/M3a-r64-T2-s1.pt": "c527932e0c12696600981d9eda6e70f19f7d8b13ff55530edfe8cb9fc45daa01",
+  "cache/pilot_v2/ifaces/M3a-r64-T2-s2.pt": "3caa783a87a139af3c02c27f8efce3975970bf03c197e294bb3fe4ea2020d145",
+  "cache/pilot_v2/ifaces/M4-r128-T2-s0.pt": "9f73383a5e0dfb63413d723b459cfa3c3dee798b805db6736f8a455e5fc394ff",
+  "cache/pilot_v2/ifaces/M5-r128-T2-s0.pt": "d9629ff515431f7bc784f473a7ff674a231bfed1c1a93743877113dbc2ebb708",
+  "cache/pilot_v2/ifaces/M6-r128-T2-s0.pt": "8b09cf8713e592dfdd5240b50454588d735808f8405a2c37d46c1a4477241fe5",
+  "cache/pilot_v2/ifaces/ouro26-M1-r128-T2-s0.pt": "dd69b18ac809a676d9b6eadbb129c0653a7889e426bef530d4d1fba4765eefc6",
+  "cache/pilot_v2/ifaces/ouro26-M3-r128-T2-s0.pt": "ecd1a6d053df56c28f3b4663f8ef3aa998c1bb84dcd0f0b3e43f86be4dddee9c",
+  "data/processed/c4_confirm.npz": "b702fb3ec9f74ae097fb80616c96487406d0580150322726bda9c1408f8a9f9b",
+  "data/processed/confirm2.npz": "9961a6740b62ff3fcc05712bd8f44fcf7567e033378a86838c9b4715dff16c91",
+  "data/processed/cross2.npz": "30b13e13e43999824fd4b55f8319c21d192accbf7be7cca57361328a7eccdcb6",
+  "data/processed/mc2_arc_easy.jsonl.gz": "f60ae2780ad6df772ccfb507c35a2fef7f048190105ed5c7d6d8eaa7604b3eaf",
+  "data/processed/mc2_hellaswag.jsonl.gz": "327253ce398548d3ea537523239348fb8dd94846aa49752ed3545edc1be10b5a",
+  "data/processed/mc2_piqa.jsonl.gz": "fdc760ab63adde95b0707b2a764908fbb837ea48ba234a790d4fd18b6b25fd91",
+  "data/processed/wt_confirm.npz": "6d86e982c8335f73f153ed5dd49758305783975520213e95bf04fed8632546a5",
+  "manifests/data_manifest_v2.json": "4ac26f772447bbcefba84ce29b33b46808009f17493fb774428eea13d460d5b1"
+ },
+ "lm_policies": [
+  {
+   "kind": "full",
+   "name": "BASE|full4",
+   "t": 4
+  },
+  {
+   "kind": "full",
+   "name": "BASE|full3",
+   "t": 3
+  },
+  {
+   "kind": "full",
+   "name": "BASE|full2",
+   "t": 2
+  },
+  {
+   "kind": "static",
+   "name": "BASE|static"
+  },
+  {
+   "key": "cpool23",
+   "kind": "pca",
+   "name": "PCA|r32",
+   "rank": 32
+  },
+  {
+   "key": "cpool23",
+   "kind": "pca",
+   "name": "PCA|r64",
+   "rank": 64
+  },
+  {
+   "key": "cpool23",
+   "kind": "pca",
+   "name": "PCA|r128",
+   "rank": 128
+  },
+  {
+   "file": "learned_r32_cpca_x.pt",
+   "kind": "v1",
+   "name": "V1|r32"
+  },
+  {
+   "file": "learned_r64_cpca_big.pt",
+   "kind": "v1",
+   "name": "V1|r64"
+  },
+  {
+   "file": "learned_r128_cpca_big.pt",
+   "kind": "v1",
+   "name": "V1|r128"
+  },
+  {
+   "iface": "M1-r128-T0-s0",
+   "kind": "iface",
+   "name": "IF|M1-r128-T0-s0"
+  },
+  {
+   "iface": "M1-r128-T0-s1-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T0-s1-v1lr"
+  },
+  {
+   "iface": "M1-r128-T0-s2-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T0-s2-v1lr"
+  },
+  {
+   "iface": "M1-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M1-r128-T2-s0"
+  },
+  {
+   "iface": "M1-r128-T2-s1",
+   "kind": "iface",
+   "name": "IF|M1-r128-T2-s1"
+  },
+  {
+   "iface": "M1-r128-T2-s2",
+   "kind": "iface",
+   "name": "IF|M1-r128-T2-s2"
+  },
+  {
+   "iface": "M1-r128-T3-s0",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s0"
+  },
+  {
+   "iface": "M1-r128-T3-s1",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s1"
+  },
+  {
+   "iface": "M1-r128-T3-s2",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s2"
+  },
+  {
+   "iface": "M1-r128-T3-s0-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s0-v1lr"
+  },
+  {
+   "iface": "M1-r128-T3-s1-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s1-v1lr"
+  },
+  {
+   "iface": "M1-r128-T3-s2-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s2-v1lr"
+  },
+  {
+   "iface": "M1-r32-T0-s0-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r32-T0-s0-v1lr"
+  },
+  {
+   "iface": "M1-r32-T2-s0",
+   "kind": "iface",
+   "name": "IF|M1-r32-T2-s0"
+  },
+  {
+   "iface": "M1-r64-T2-s0",
+   "kind": "iface",
+   "name": "IF|M1-r64-T2-s0"
+  },
+  {
+   "iface": "M1-r64-T2-s1",
+   "kind": "iface",
+   "name": "IF|M1-r64-T2-s1"
+  },
+  {
+   "iface": "M1-r64-T2-s2",
+   "kind": "iface",
+   "name": "IF|M1-r64-T2-s2"
+  },
+  {
+   "iface": "M1tok-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M1tok-r128-T2-s0"
+  },
+  {
+   "iface": "M2d-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M2d-r128-T2-s0"
+  },
+  {
+   "iface": "M2d-r128-T2-s1",
+   "kind": "iface",
+   "name": "IF|M2d-r128-T2-s1"
+  },
+  {
+   "iface": "M2d-r128-T2-s2",
+   "kind": "iface",
+   "name": "IF|M2d-r128-T2-s2"
+  },
+  {
+   "iface": "M2d-r32-T2-s0",
+   "kind": "iface",
+   "name": "IF|M2d-r32-T2-s0"
+  },
+  {
+   "iface": "M2d-r64-T2-s0",
+   "kind": "iface",
+   "name": "IF|M2d-r64-T2-s0"
+  },
+  {
+   "iface": "M2d-r64-T2-s1",
+   "kind": "iface",
+   "name": "IF|M2d-r64-T2-s1"
+  },
+  {
+   "iface": "M2d-r64-T2-s2",
+   "kind": "iface",
+   "name": "IF|M2d-r64-T2-s2"
+  },
+  {
+   "iface": "M2g-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M2g-r128-T2-s0"
+  },
+  {
+   "iface": "M2g-r128-T2-s1",
+   "kind": "iface",
+   "name": "IF|M2g-r128-T2-s1"
+  },
+  {
+   "iface": "M2g-r128-T2-s2",
+   "kind": "iface",
+   "name": "IF|M2g-r128-T2-s2"
+  },
+  {
+   "iface": "M2g-r64-T2-s0",
+   "kind": "iface",
+   "name": "IF|M2g-r64-T2-s0"
+  },
+  {
+   "iface": "M2g-r64-T2-s1",
+   "kind": "iface",
+   "name": "IF|M2g-r64-T2-s1"
+  },
+  {
+   "iface": "M2g-r64-T2-s2",
+   "kind": "iface",
+   "name": "IF|M2g-r64-T2-s2"
+  },
+  {
+   "iface": "M3-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M3-r128-T2-s0"
+  },
+  {
+   "iface": "M3-r128-T2-s1",
+   "kind": "iface",
+   "name": "IF|M3-r128-T2-s1"
+  },
+  {
+   "iface": "M3-r128-T2-s2",
+   "kind": "iface",
+   "name": "IF|M3-r128-T2-s2"
+  },
+  {
+   "iface": "M3-r128-T3-s0",
+   "kind": "iface",
+   "name": "IF|M3-r128-T3-s0"
+  },
+  {
+   "iface": "M3-r128-T3-s1",
+   "kind": "iface",
+   "name": "IF|M3-r128-T3-s1"
+  },
+  {
+   "iface": "M3-r128-T3-s2",
+   "kind": "iface",
+   "name": "IF|M3-r128-T3-s2"
+  },
+  {
+   "iface": "M3-r32-T2-s0",
+   "kind": "iface",
+   "name": "IF|M3-r32-T2-s0"
+  },
+  {
+   "iface": "M3-r64-T2-s0",
+   "kind": "iface",
+   "name": "IF|M3-r64-T2-s0"
+  },
+  {
+   "iface": "M3-r64-T2-s1",
+   "kind": "iface",
+   "name": "IF|M3-r64-T2-s1"
+  },
+  {
+   "iface": "M3-r64-T2-s2",
+   "kind": "iface",
+   "name": "IF|M3-r64-T2-s2"
+  },
+  {
+   "iface": "M3a-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M3a-r128-T2-s0"
+  },
+  {
+   "iface": "M3a-r128-T2-s1",
+   "kind": "iface",
+   "name": "IF|M3a-r128-T2-s1"
+  },
+  {
+   "iface": "M3a-r128-T2-s2",
+   "kind": "iface",
+   "name": "IF|M3a-r128-T2-s2"
+  },
+  {
+   "iface": "M3a-r64-T2-s0",
+   "kind": "iface",
+   "name": "IF|M3a-r64-T2-s0"
+  },
+  {
+   "iface": "M3a-r64-T2-s1",
+   "kind": "iface",
+   "name": "IF|M3a-r64-T2-s1"
+  },
+  {
+   "iface": "M3a-r64-T2-s2",
+   "kind": "iface",
+   "name": "IF|M3a-r64-T2-s2"
+  },
+  {
+   "iface": "M4-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M4-r128-T2-s0"
+  },
+  {
+   "iface": "M5-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M5-r128-T2-s0"
+  },
+  {
+   "iface": "M6-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M6-r128-T2-s0"
+  }
+ ],
+ "lm_sets": {
+  "c4_confirm": "historical v1 confirmation (replication only)",
+  "confirm2": "main (WikiText-103 train articles never used in v1)",
+  "cross2": "cross-corpus (C4, unused by v1)",
+  "wt_confirm": "historical v1 confirmation (replication only)"
+ },
+ "mc_arms": [
+  "M1-r128-T0-v1lr",
+  "M1-r128-T3-v1lr",
+  "M1-r128-T3",
+  "M3-r128-T3",
+  "M1tok-r128-T2",
+  "M4-r128-T2",
+  "M6-r128-T2",
+  "M5-r128-T2"
+ ],
+ "mc_policies": [
+  {
+   "kind": "full",
+   "name": "BASE|full4",
+   "t": 4
+  },
+  {
+   "kind": "full",
+   "name": "BASE|full3",
+   "t": 3
+  },
+  {
+   "kind": "full",
+   "name": "BASE|full2",
+   "t": 2
+  },
+  {
+   "key": "cpool23",
+   "kind": "pca",
+   "name": "PCA|r128",
+   "rank": 128
+  },
+  {
+   "file": "learned_r128_cpca_big.pt",
+   "kind": "v1",
+   "name": "V1|r128"
+  },
+  {
+   "iface": "M1-r128-T0-s0",
+   "kind": "iface",
+   "name": "IF|M1-r128-T0-s0"
+  },
+  {
+   "iface": "M1-r128-T0-s1-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T0-s1-v1lr"
+  },
+  {
+   "iface": "M1-r128-T0-s2-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T0-s2-v1lr"
+  },
+  {
+   "iface": "M1-r128-T3-s0-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s0-v1lr"
+  },
+  {
+   "iface": "M1-r128-T3-s1-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s1-v1lr"
+  },
+  {
+   "iface": "M1-r128-T3-s2-v1lr",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s2-v1lr"
+  },
+  {
+   "iface": "M1-r128-T3-s0",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s0"
+  },
+  {
+   "iface": "M1-r128-T3-s1",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s1"
+  },
+  {
+   "iface": "M1-r128-T3-s2",
+   "kind": "iface",
+   "name": "IF|M1-r128-T3-s2"
+  },
+  {
+   "iface": "M3-r128-T3-s0",
+   "kind": "iface",
+   "name": "IF|M3-r128-T3-s0"
+  },
+  {
+   "iface": "M3-r128-T3-s1",
+   "kind": "iface",
+   "name": "IF|M3-r128-T3-s1"
+  },
+  {
+   "iface": "M3-r128-T3-s2",
+   "kind": "iface",
+   "name": "IF|M3-r128-T3-s2"
+  },
+  {
+   "iface": "M1tok-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M1tok-r128-T2-s0"
+  },
+  {
+   "iface": "M4-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M4-r128-T2-s0"
+  },
+  {
+   "iface": "M6-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M6-r128-T2-s0"
+  },
+  {
+   "iface": "M5-r128-T2-s0",
+   "kind": "iface",
+   "name": "IF|M5-r128-T2-s0"
+  }
+ ],
+ "mc_tasks": {
+  "mc2_arc_easy": {
+   "file": "data/processed/mc2_arc_easy.jsonl.gz",
+   "role": "fresh downstream (unused splits)"
+  },
+  "mc2_hellaswag": {
+   "file": "data/processed/mc2_hellaswag.jsonl.gz",
+   "role": "fresh downstream (unused splits)"
+  },
+  "mc2_piqa": {
+   "file": "data/processed/mc2_piqa.jsonl.gz",
+   "role": "fresh downstream (unused splits)"
+  }
+ },
+ "model": {
+  "id": "ByteDance/Ouro-1.4B",
+  "param_fingerprint": "6845136ef2f584ea77722d5e6b1b89ed1ae5b9999d32650e79362bd5ef224540",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1"
+ },
+ "ouro26": {
+  "calib": "ouro26_wt_calib",
+  "ifaces": {
+   "ouro26-M1-r128-T2-s0": {
+    "file": "cache/pilot_v2/ifaces/ouro26-M1-r128-T2-s0.pt",
+    "seed": 0,
+    "which": "best_kl"
+   },
+   "ouro26-M3-r128-T2-s0": {
+    "file": "cache/pilot_v2/ifaces/ouro26-M3-r128-T2-s0.pt",
+    "seed": 0,
+    "which": "best_kl"
+   }
+  },
+  "lm_policies": [
+   {
+    "kind": "full",
+    "name": "BASE|full4",
+    "t": 4
+   },
+   {
+    "kind": "full",
+    "name": "BASE|full3",
+    "t": 3
+   },
+   {
+    "kind": "full",
+    "name": "BASE|full2",
+    "t": 2
+   },
+   {
+    "kind": "static",
+    "name": "BASE|static"
+   },
+   {
+    "key": "cpool23",
+    "kind": "pca",
+    "name": "PCA|r128",
+    "rank": 128
+   },
+   {
+    "iface": "ouro26-M1-r128-T2-s0",
+    "kind": "iface",
+    "name": "IF|ouro26-M1-r128-T2-s0"
+   },
+   {
+    "iface": "ouro26-M3-r128-T2-s0",
+    "kind": "iface",
+    "name": "IF|ouro26-M3-r128-T2-s0"
+   }
+  ],
+  "lm_sets": [
+   "confirm2",
+   "cross2"
+  ],
+  "model": {
+   "id": "ByteDance/Ouro-2.6B",
+   "param_fingerprint": "3104ce28ed29a29d26b9470a5df2f4c486b160747393c4ed0b00c98e48c7e684",
+   "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd"
+  }
+ },
+ "pad_id": 0,
+ "pilot": "v2",
+ "selection": {
+  "M2_best_r128": "M2d-r128-T2",
+  "M2_best_r32": "M2d-r32-T2",
+  "M2_best_r64": "M2g-r64-T2",
+  "T_star_r128_any": "M1-r128-T3-v1lr",
+  "T_star_r128_prereg": "M1-r128-T3-v1lr",
+  "T_star_r32_any": "M1-r32-T2"
+ },
+ "v1_files": {
+  "learned_r128_cpca_big.pt": "cache/pilot_v1/bases/learned_r128_cpca_big.pt",
+  "learned_r32_cpca_x.pt": "cache/pilot_v1/bases/learned_r32_cpca_x.pt",
+  "learned_r64_cpca_big.pt": "cache/pilot_v1/bases/learned_r64_cpca_big.pt"
+ }
+}
