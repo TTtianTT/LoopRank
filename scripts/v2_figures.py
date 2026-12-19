@@ -258,11 +258,11 @@ def fig5():
                             ha="center")
     ax.axhline(0, color=INK2, lw=0.8)
     ax.axhline(20, color=INK2, lw=0.8, ls="--")
-    ax.text(len(keys) - 0.5, 20.8, "decision B threshold (20%)", fontsize=6.5, color=INK2, ha="right")
+    ax.text(-0.4, 18.8, "decision B threshold (20%)", fontsize=6.5, color=INK2, ha="left")
     ax.set_xticks(range(len(keys)))
     ax.set_xticklabels([k.replace("_", "\n").replace("T2", "1000 steps").replace("T3", "4000 steps") for k in keys])
     ax.set_ylabel("reduction of M1's residual ΔNLL (%)")
-    ax.legend(fontsize=6.5, loc="upper left")
+    ax.legend(fontsize=6.5, loc="center left")
     ax.set_title("a  paired gain over M1 (same rank, same budget; dev2)", loc="left", fontsize=9)
     q = t[(t.budget == "T2") & (t.tag.fillna("") == "") & t.family.isin(["M1"] + fams)]
     for f in ["M1"] + fams:
@@ -310,6 +310,12 @@ def fig6():
         lo = [p[1]["R_lo"] if isinstance(p[1], pd.Series) else p[1].R_lo for p in pts]
         hi = [p[1]["R_hi"] if isinstance(p[1], pd.Series) else p[1].R_hi for p in pts]
         ax.errorbar(rs, R, yerr=[np.subtract(R, lo), np.subtract(hi, R)], fmt="-o", color=c, label=lab, capsize=2)
+    for arm, f, lab, dx in (("M1-r128-T3-v1lr", "M1", "M1, 4000 steps (T*)", -4), ("M3-r128-T3", "M3", "M3, 4000 steps", 4)):
+        q = t[t.arm == arm]
+        if len(q):
+            row = q.iloc[0]
+            ax.errorbar([128 + dx], [row.R], yerr=[[row.R - row.R_lo], [row.R_hi - row.R]], fmt="D", mfc="white", color=FAM[f],
+                        capsize=2, ms=5, label=lab)
     if lm is not None and "BASE|full3" in lm.index:
         ax.axhline(lm.loc["BASE|full3", "R"], color=INK, lw=1, ls="--")
         ax.text(34, lm.loc["BASE|full3", "R"] + 0.01, "full 3 loops (no bottleneck)", fontsize=7, color=INK)
@@ -320,7 +326,7 @@ def fig6():
     ax.minorticks_off()
     ax.set_xlabel("recurrent dynamic dimension r (persistent state is d + r)")
     ax.set_ylabel(f"retention R ({src})")
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=7, loc="center right")
     ax.set_title("Retention of the loop benefit vs dynamic dimension", loc="left", fontsize=9)
     fig.tight_layout()
     save(fig, "fig6_performance_vs_dimension")
@@ -339,11 +345,16 @@ def fig7():
     fig, ax = plt.subplots(figsize=(6.2, 3.6))
     mk = {32: "v", 64: "s", 128: "o"}
     for f in ("M1", "M2g", "M2d", "M3a", "M3"):
-        q = t[t.family == f]
+        q = t[(t.family == f)]
         for row in q.itertuples():
             ax.errorbar(row.n_trainable, row.dnll, yerr=[[row.dnll - row.dnll_lo], [row.dnll_hi - row.dnll]],
                         fmt=mk.get(row.r, "o"), color=FAM[f], capsize=2, ms=5)
         ax.plot([], [], "o", color=FAM[f], label=f)
+    for row in t[t.family.isin(["M4", "M5", "M6", "M1const", "M1loop", "M1tok"])].itertuples():
+        ax.plot(row.n_trainable, row.dnll, "o", mfc="white", color=INK, ms=5)
+        ax.annotate(row.family, (row.n_trainable, row.dnll), xytext=(4, -3), textcoords="offset points", fontsize=6.5,
+                    color=INK)
+    ax.plot([], [], "o", mfc="white", color=INK, label="P1 variant (r128, 1 seed)")
     for r, m in mk.items():
         ax.plot([], [], m, color=INK2, label=f"r = {r}")
     ax.set_xscale("log")
