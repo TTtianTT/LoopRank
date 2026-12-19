@@ -51,6 +51,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lm", action="store_true")
     ap.add_argument("--mc", action="store_true")
+    ap.add_argument("--ouro26", action="store_true", help="P1: Ouro-2.6B block of the frozen config (LM sets only)")
     ap.add_argument("--sets", default="", help="subset of the frozen lm_sets (default: all)")
     ap.add_argument("--tasks", default="", help="subset of the frozen mc_tasks (default: all)")
     a = ap.parse_args()
@@ -61,9 +62,11 @@ def main():
         got = sha256_file(ROOT / rel)
         if got != h:
             raise RuntimeError(f"input hash mismatch for {rel}: {got} != {h}")
-    assert cfg["model"]["revision"] == MODEL_REVISIONS[cfg["model"]["id"]]
     out = RES2 / "confirm"
     out.mkdir(parents=True, exist_ok=True)
+    if a.ouro26:
+        return run_ouro26(cfg, fz, out, t0)
+    assert cfg["model"]["revision"] == MODEL_REVISIONS[cfg["model"]["id"]]
     model = load_model(cfg["model"]["id"])
     fp0 = param_fingerprint(model)
     assert fp0 == cfg["model"]["param_fingerprint"], "backbone fingerprint differs from the frozen one"
@@ -117,6 +120,36 @@ def main():
     tag = ("lm" if a.lm else "") + ("mc" if a.mc else "") + (f"_{a.sets or a.tasks}".replace(",", "+") if (a.sets or a.tasks) else "")
     write_json(out / f"run_{tag}.json", {**meta, "frozen_backbone_ok": ok, "elapsed_s": time.time() - t0})
     job_info({"script": "v2_confirm", "lm": a.lm, "mc": a.mc})
+    print("done", time.time() - t0, "frozen backbone ok", ok)
+
+
+def run_ouro26(cfg, fz, out, t0):
+    oc = cfg["ouro26"]
+    assert oc is not None, "no Ouro-2.6B block in the frozen config"
+    assert oc["model"]["revision"] == MODEL_REVISIONS[oc["model"]["id"]]
+    model = load_model(oc["model"]["id"])
+    fp0 = param_fingerprint(model)
+    assert fp0 == oc["model"]["param_fingerprint"], "2.6B backbone fingerprint differs from the frozen one"
+    lm = OuroLoop(model)
+    bank = BasisBank(oc["calib"])
+    ifaces = {n: load_interface(ROOT / s["file"], which=s["which"])[0].eval() for n, s in oc["ifaces"].items()}
+    pols = [build(s, bank, {}, ifaces) for s in oc["lm_policies"]]
+    meta = {"frozen_config_sha256": fz["file_sha256"], "run_commit": fz["run_commit"], "t0": time.strftime("%F %T"),
+            "model": oc["model"]["id"]}
+    for name in oc["lm_sets"]:
+        d = out / f"ouro26_lm_{name}"
+        if (d / "per_doc.parquet").exists():
+            raise RuntimeError(f"{d} exists: confirmation runs once")
+        d.mkdir(parents=True, exist_ok=True)
+        ss = SeqSet.load(DATA / f"{name}.npz")
+        tt = time.time()
+        df, dg = evaluate(lm, ss, lambda idx, B: pols, batch_size=16, track=True, log_every=1, tag=name)
+        df.to_parquet(d / "per_doc.parquet")
+        dg.to_parquet(d / "diag.parquet")
+        write_json(d / "meta.json", {**meta, "set": name, "n_policies": len(pols), "seconds": time.time() - tt})
+    ok = fp0 == param_fingerprint(model)
+    write_json(out / "run_ouro26.json", {**meta, "frozen_backbone_ok": ok, "elapsed_s": time.time() - t0})
+    job_info({"script": "v2_confirm", "ouro26": True})
     print("done", time.time() - t0, "frozen backbone ok", ok)
 
 

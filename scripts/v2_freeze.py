@@ -30,6 +30,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--extra", default="", help="comma-separated arm names (dev2-selected extra variants)")
     ap.add_argument("--mc-arms", default="", help="comma-separated arm names scored on the downstream tasks")
+    ap.add_argument("--ouro26", default="", help="comma-separated Ouro-2.6B run names (P1 replication, §10.4)")
     a = ap.parse_args()
     arms = pd.read_csv(AN / "arms.csv")
     runs = pd.read_csv(AN / "runs.csv")
@@ -75,6 +76,19 @@ def main():
     files = [DATA / f"{s}.npz" for s in lm_sets] + [ROOT / m["file"] for m in mc_tasks.values()]
     files += [ROOT / "manifests" / "data_manifest_v2.json", CACHE / "moments" / "wt_calib.pt"]
     files += [CACHE / "bases" / f for f in V1_REFS.values()] + [ROOT / s["file"] for s in ifaces.values()]
+    o26 = None
+    if a.ouro26:
+        o_runs = [x for x in a.ouro26.split(",") if x]
+        recs = {n: json.loads((RES2 / "explore" / "train" / f"{n}.json").read_text()) for n in o_runs}
+        fps = {r["backbone_fingerprint"] for r in recs.values()}
+        assert len(fps) == 1 and all(r["model"] == "ByteDance/Ouro-2.6B" and r["frozen_backbone_ok"] for r in recs.values())
+        o_if = {n: {"file": rel(CACHE2 / "ifaces" / f"{n}.pt"), "which": "best_kl", "seed": 0} for n in o_runs}
+        o26 = {"model": {"id": "ByteDance/Ouro-2.6B", "revision": MODEL_REVISIONS["ByteDance/Ouro-2.6B"],
+                         "param_fingerprint": fps.pop()},
+               "calib": "ouro26_wt_calib", "lm_sets": ["confirm2", "cross2"], "ifaces": o_if,
+               "lm_policies": lm_pol[:4] + [{"name": "PCA|r128", "kind": "pca", "key": "cpool23", "rank": 128}]
+               + [{"name": f"IF|{n}", "kind": "iface", "iface": n} for n in o_runs]}
+        files += [CACHE / "moments" / "ouro26_wt_calib.pt"] + [ROOT / v["file"] for v in o_if.values()]
     smoke = json.loads((RES2 / "smoke" / "smoke.json").read_text())
     cfg = {
         "pilot": "v2",
@@ -83,6 +97,7 @@ def main():
         "pad_id": 0, "lm_sets": lm_sets, "mc_tasks": mc_tasks, "lm_policies": lm_pol, "mc_policies": mc_pol,
         "ifaces": ifaces, "v1_files": {f: rel(CACHE / "bases" / f) for f in V1_REFS.values()},
         "input_sha256": {rel(f): sha256_file(f) for f in files},
+        "ouro26": o26,
         "selection": sel, "confirm_arms": sorted(confirm_arms), "mc_arms": mc_arms,
         "analysis": {"bootstrap": 2000, "unit": "document (LM) / item (MC)", "primary_checkpoint": "best_kl (es2)",
                      "near_dup_sensitivity_confirm2": "exclude sequences with >=50% 13-gram overlap with train2 (A6)"},
