@@ -64,7 +64,7 @@ def fig1():
     ax.axvline(1024, color=INK2, lw=0.8, ls=":")
     ax.text(1040, 0.07, "d/2", color=INK2, fontsize=7.5)
     ax.axhline(st["G1"]["diff"], color=INK2, lw=0.8)
-    ax.text(1250, st["G1"]["diff"] + 0.02, "skip loop-2 update (= 3 loops)", color=INK2, fontsize=7)
+    ax.text(1080, st["G1"]["diff"] + 0.02, "skip loop-2 update (= 3 loops)", color=INK2, fontsize=7)
     ax.set_xlabel("rank r of the Haar projection at b1 (d = 2048)")
     ax.set_ylabel("ΔNLL vs full 4 loops (nats/token, dev2)")
     ax.set_xlim(0, 2048)
@@ -94,7 +94,7 @@ def fig2():
     A = [0, 0.25, 0.5, 0.75, 1.0]
     B = [0, 0.1, 0.25, 0.5, 0.75, 1.0]
     Z = np.array([[st["E"]["grid_dnll"][f"a{a}_b{b}"] for a in A] for b in B])
-    fig, ax = plt.subplots(figsize=(5.6, 4.0))
+    fig, ax = plt.subplots(figsize=(5.6, 4.4))
     im = ax.imshow(np.clip(Z, 1e-4, None), origin="lower", cmap="Blues", norm=PowerNorm(0.35, vmin=0, vmax=Z.max()),
                    extent=(-0.125, 1.125, -0.5, len(B) - 0.5), aspect="auto")
     for i, b in enumerate(B):
@@ -115,7 +115,7 @@ def fig2():
         if r in (128, 512, 1024, 1536):
             ax.annotate(str(r), (x, y), xytext=(0, -10), textcoords="offset points", fontsize=6.5, color=INK, ha="center")
     ax.grid(False)
-    ax.legend(fontsize=7, loc="upper right")
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.13), frameon=False)
     cb = fig.colorbar(im, ax=ax, shrink=0.85)
     cb.set_label("ΔNLL vs full (dev2, b1)")
     ax.set_title("Parallel vs orthogonal perturbation of the loop-2 update", loc="left", fontsize=9)
@@ -193,6 +193,7 @@ def fig4():
     axs[0].set_xscale("log")
     axs[0].set_xlabel("optimizer steps (bs 8 × 512 tokens)")
     axs[0].set_ylabel("es2 KL(p_full ‖ p_bn)")
+    axs[0].set_ylim(0.055, 0.105)
     axs[0].legend(fontsize=6.5)
     axs[0].set_title("a  M1 r128: held-out KL (dot = selected checkpoint)", loc="left", fontsize=9)
     axs[1].axhline(0, color=INK2, lw=0.8)
@@ -229,26 +230,52 @@ def _arms_table():
 
 # ----------------------------------------------------------------------------------------------------- Figure 5
 def fig5():
+    st = jload(AN / "stage11.json")
     src, t = _arms_table()
-    if t is None:
+    if st is None or t is None:
         SKIPPED.append("fig5")
         return
-    fams = ["M1", "M2g", "M2d", "M3a", "M3"]
+    fams = ["M2g", "M2d", "M3a", "M3"]
     lab = {"M1": "M1 orthogonal (tied)", "M2g": "M2g + global scale", "M2d": "M2d + per-direction scale",
            "M3a": "M3a untied orthonormal", "M3": "M3 untied general low-rank"}
-    t = t[(t.budget == "T2") & (t.tag.fillna("") == "") & t.family.isin(fams)]
-    ranks = sorted(t.r.unique())
-    fig, ax = plt.subplots(figsize=(7.0, 3.5))
+    keys = [k for k in ("r32_T2", "r64_T2", "r128_T2", "r128_T3") if k in st]
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.7), gridspec_kw={"width_ratios": [1.35, 1]})
     for k, f in enumerate(fams):
-        q = t[t.family == f].set_index("r").reindex(ranks)
-        x = np.arange(len(ranks)) + (k - 2) * 0.13
-        ax.errorbar(x, q.dnll, yerr=[q.dnll - q.dnll_lo, q.dnll_hi - q.dnll], fmt="o", color=FAM[f], capsize=2, ms=4,
-                    label=lab[f])
-    ax.set_xticks(range(len(ranks)))
-    ax.set_xticklabels([f"r = {r}" for r in ranks])
-    ax.set_ylabel(f"ΔNLL vs full 4 loops ({src})")
-    ax.legend(fontsize=7, ncol=2)
-    ax.set_title("Same rank, same budget (train2, 1000 steps): orthogonal vs scaled vs untied", loc="left", fontsize=9)
+        xs, ys, lo, hi, ns = [], [], [], [], []
+        for g, key in enumerate(keys):
+            rec = st[key].get(f)
+            if isinstance(rec, dict) and rec.get("rel_reduction") is not None:
+                xs.append(g + (k - 1.5) * 0.15)
+                ys.append(100 * rec["rel_reduction"])
+                lo.append(100 * rec["lo"])
+                hi.append(100 * rec["hi"])
+                ns.append(rec["n_seeds"])
+        if xs:
+            ys, lo, hi = map(np.array, (ys, lo, hi))
+            ax.errorbar(xs, ys, yerr=[ys - lo, hi - ys], fmt="o", color=FAM[f], capsize=2, ms=4, label=lab[f])
+            for x, y, n in zip(xs, hi, ns):
+                ax.annotate(f"n={n}", (x, y), xytext=(0, 3), textcoords="offset points", fontsize=5.5, color=INK2,
+                            ha="center")
+    ax.axhline(0, color=INK2, lw=0.8)
+    ax.axhline(20, color=INK2, lw=0.8, ls="--")
+    ax.text(len(keys) - 0.5, 20.8, "decision B threshold (20%)", fontsize=6.5, color=INK2, ha="right")
+    ax.set_xticks(range(len(keys)))
+    ax.set_xticklabels([k.replace("_", "\n").replace("T2", "1000 steps").replace("T3", "4000 steps") for k in keys])
+    ax.set_ylabel("reduction of M1's residual ΔNLL (%)")
+    ax.legend(fontsize=6.5, loc="upper left")
+    ax.set_title("a  paired gain over M1 (same rank, same budget; dev2)", loc="left", fontsize=9)
+    q = t[(t.budget == "T2") & (t.tag.fillna("") == "") & t.family.isin(["M1"] + fams)]
+    for f in ["M1"] + fams:
+        z = q[q.family == f].sort_values("r")
+        if len(z):
+            ax2.plot(z.r, z.dnll, "-o", color=FAM[f], ms=3.5, label=lab[f].split(" ")[0])
+    ax2.set_xscale("log", base=2)
+    ax2.set_xticks([32, 64, 128])
+    ax2.set_xticklabels(["32", "64", "128"])
+    ax2.set_xlabel("recurrent dimension r")
+    ax2.set_ylabel(f"ΔNLL vs full 4 loops ({src})")
+    ax2.legend(fontsize=6.5)
+    ax2.set_title("b  absolute ΔNLL (seed mean, 1000 steps)", loc="left", fontsize=9)
     fig.tight_layout()
     save(fig, "fig5_orthogonal_scaled_untied")
 
