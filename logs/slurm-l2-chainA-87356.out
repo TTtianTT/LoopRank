@@ -1,0 +1,10 @@
+JOB 87356 l2-chainA on node04 start 2026-12-19T14:10:26+08:00
+GIT fff23bff2322b4307fd0e5522d16ce6b3040606d dirty=2
+NVIDIA B200, 183359 MiB, 615.71.09
+CMD: scripts/v2_chain.py scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r128-T0-s0,M1-r128-T1-s0,M1-r128-T2-s0-v1lr,M1-r128-T2-s0,M2g-r128-T2-s0,M2d-r128-T2-s0,M3a-r128-T2-s0,M3-r128-T2-s0 --v1-learned learned_r32_cpca_x,learned_r64_cpca_big,learned_r128_cpca_big --tag if_r128s0 scripts/v2_sweep.py --set dev2 --families s9upd --tag s9upd scripts/v2_sweep.py --set dev2 --families s9cal --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd --tag s9cal scripts/v2_traj.py --set dev2 --tag traj scripts/v2_hs_diag.py --n 1200 scripts/v2_lmeval_check.py --n 200
+=== STEP scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r128-T0-s0,M1-r128-T1-s0,M1-r128-T2-s0-v1lr,M1-r128-T2-s0,M2g-r128-T2-s0,M2d-r128-T2-s0,M3a-r128-T2-s0,M3-r128-T2-s0 --v1-learned learned_r32_cpca_x,learned_r64_cpca_big,learned_r128_cpca_big --tag if_r128s0
+23 policies on dev2 (['if'])
+[if_r128s0] batch 1 7.4s
+[if_r128s0] batch 2 13.0s
+[if_r128s0] batch 3 18.6s
+[if_r128s0] batch 4 24.2s

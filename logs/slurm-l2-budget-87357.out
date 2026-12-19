@@ -1,0 +1,35 @@
+JOB 87357 l2-budget on node04 start 2026-12-19T13:43:05+08:00 (CPU only)
+GIT 6ca8425d977dd590b84bfca88bc2035423e747f9 dirty=2
+CMD: scripts/v2_budget.py
+{
+ "budget_gpu_h": 8.0,
+ "consumed_gpu_h": 1.16,
+ "remaining_gpu_h": 6.84,
+ "n_jobs": 22,
+ "n_gpu_jobs": 9,
+ "n_cpu_jobs": 13,
+ "by_state_gpu_h": {
+  "COMPLETED": 0.9944,
+  "RUNNING": 0.1656
+ },
+ "failed_or_cancelled": [
+  {
+   "job_id": "87313",
+   "name": "l2-prep",
+   "state": "CANCELLED by 2006",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "87317",
+   "name": "l2-pytest",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  }
+ ],
+ "max_concurrent_gpus_note": "enforced at submission by scripts/slurm/submit.sh (all projects, running+pending <= 2)",
+ "partitions": [
+  "B200q"
+ ],
+ "peak_concurrent_gpus_this_pilot": 2
+}
+END 2026-12-19T13:43:07+08:00

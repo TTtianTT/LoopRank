@@ -1,0 +1,105 @@
+{
+ "budget_gpu_h": 8.0,
+ "consumed_gpu_h": 1.16,
+ "remaining_gpu_h": 6.84,
+ "n_jobs": 22,
+ "n_gpu_jobs": 9,
+ "n_cpu_jobs": 13,
+ "by_state_gpu_h": {
+  "COMPLETED": 0.9944,
+  "RUNNING": 0.1656
+ },
+ "failed_or_cancelled": [
+  {
+   "job_id": "87313",
+   "name": "l2-prep",
+   "state": "CANCELLED by 2006",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "87317",
+   "name": "l2-pytest",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  }
+ ],
+ "max_concurrent_gpus_note": "enforced at submission by scripts/slurm/submit.sh (all projects, running+pending <= 2)",
+ "partitions": [
+  "B200q"
+ ],
+ "gpu_jobs": [
+  {
+   "job_id": "87319",
+   "name": "l2-smoke",
+   "state": "COMPLETED",
+   "elapsed_s": 107,
+   "gpus": 1,
+   "gpu_h": 0.0297
+  },
+  {
+   "job_id": "87320",
+   "name": "l2-lrprobe",
+   "state": "COMPLETED",
+   "elapsed_s": 289,
+   "gpus": 1,
+   "gpu_h": 0.0803
+  },
+  {
+   "job_id": "87321",
+   "name": "l2-s78",
+   "state": "COMPLETED",
+   "elapsed_s": 606,
+   "gpus": 1,
+   "gpu_h": 0.1683
+  },
+  {
+   "job_id": "87324",
+   "name": "l2-lrprobe2",
+   "state": "COMPLETED",
+   "elapsed_s": 179,
+   "gpus": 1,
+   "gpu_h": 0.0497
+  },
+  {
+   "job_id": "87326",
+   "name": "l2-s10A-r128-s0",
+   "state": "COMPLETED",
+   "elapsed_s": 956,
+   "gpus": 1,
+   "gpu_h": 0.2656
+  },
+  {
+   "job_id": "87330",
+   "name": "l2-lrprobe3",
+   "state": "COMPLETED",
+   "elapsed_s": 273,
+   "gpus": 1,
+   "gpu_h": 0.0758
+  },
+  {
+   "job_id": "87336",
+   "name": "l2-s9",
+   "state": "COMPLETED",
+   "elapsed_s": 171,
+   "gpus": 1,
+   "gpu_h": 0.0475
+  },
+  {
+   "job_id": "87339",
+   "name": "l2-s10B-r128-s0",
+   "state": "COMPLETED",
+   "elapsed_s": 999,
+   "gpus": 1,
+   "gpu_h": 0.2775
+  },
+  {
+   "job_id": "87348",
+   "name": "l2-s10C-r128-s0",
+   "state": "RUNNING",
+   "elapsed_s": 596,
+   "gpus": 1,
+   "gpu_h": 0.1656
+  }
+ ],
+ "peak_concurrent_gpus_this_pilot": 2
+}

@@ -1,0 +1,23 @@
+job_id,name,partition,state,start,end,elapsed_s,gpus,gpu_h,node,exit,command,git_commit
+87313,l2-prep,B200q,CANCELLED by 2006,2026-12-19T12:46:28,2026-12-19T13:20:48,2060,0,0.0,node04,0:0,scripts/v2_prep.py,bea8f1b26dc9db62951bff30b657001ebcab134b
+87317,l2-pytest,B200q,FAILED,2026-12-19T12:54:30,2026-12-19T12:54:44,14,0,0.0,node04,1:0,-m pytest tests -q -x -p no:cacheprovider,b17bc0c559d35cdd1d5625680684656a0c896765
+87318,l2-pytest,B200q,COMPLETED,2026-12-19T12:55:45,2026-12-19T12:55:54,9,0,0.0,node04,0:0,-m pytest tests -q -p no:cacheprovider,c02e41aa43b617ec0d66ae2b9b64bd153d47b97c
+87319,l2-smoke,B200q,COMPLETED,2026-12-19T12:55:49,2026-12-19T12:57:36,107,1,0.029722222222222223,node04,0:0,scripts/v2_smoke.py,c02e41aa43b617ec0d66ae2b9b64bd153d47b97c
+87320,l2-lrprobe,B200q,COMPLETED,2026-12-19T12:58:18,2026-12-19T13:03:07,289,1,0.08027777777777778,node04,0:0,scripts/v2_train.py --config configs/v2_runs/lrprobe.json,3f3eeab4f3c4cb88b11e74121e4b0148283864a6
+87321,l2-s78,B200q,COMPLETED,2026-12-19T12:58:19,2026-12-19T13:08:25,606,1,0.16833333333333333,node04,0:0,"scripts/v2_sweep.py --set dev2 --families s7,s8b1 --tag s78",3f3eeab4f3c4cb88b11e74121e4b0148283864a6
+87324,l2-lrprobe2,B200q,COMPLETED,2026-12-19T13:04:33,2026-12-19T13:07:32,179,1,0.04972222222222222,node04,0:0,scripts/v2_train.py --config configs/v2_runs/lrprobe2.json,4b5ea968187258f46115d9a39b22cf33552fb5ef
+87326,l2-s10A-r128-s0,B200q,COMPLETED,2026-12-19T13:08:01,2026-12-19T13:23:57,956,1,0.26555555555555554,node04,0:0,scripts/v2_train.py --config configs/v2_runs/s10A-r128-s0.json,d0d687b087f2aaa25eb330434a84d01637de98f0
+87330,l2-lrprobe3,B200q,COMPLETED,2026-12-19T13:09:04,2026-12-19T13:13:37,273,1,0.07583333333333334,node04,0:0,scripts/v2_train.py --config configs/v2_runs/lrprobe3.json,d0d687b087f2aaa25eb330434a84d01637de98f0
+87331,l2-an-s78,B200q,COMPLETED,2026-12-19T13:09:08,2026-12-19T13:09:14,6,0,0.0,node04,0:0,"scripts/v2_analyze_dev.py --stages 7,8",d0d687b087f2aaa25eb330434a84d01637de98f0
+87336,l2-s9,B200q,COMPLETED,2026-12-19T13:13:39,2026-12-19T13:16:30,171,1,0.0475,node04,0:0,scripts/v2_sweep.py --set dev2 --families s9 --tag s9,d0d687b087f2aaa25eb330434a84d01637de98f0
+87339,l2-s10B-r128-s0,B200q,COMPLETED,2026-12-19T13:16:32,2026-12-19T13:33:11,999,1,0.2775,node04,0:0,scripts/v2_train.py --config configs/v2_runs/s10B-r128-s0.json,52858317657e10eace209dd4c9e2d94a9a1fe991
+87348,l2-s10C-r128-s0,B200q,RUNNING,2026-12-19T13:33:11,Unknown,596,1,0.16555555555555557,node04,0:0,scripts/v2_train.py --config configs/v2_runs/s10C-r128-s0.json,4fddb285e6c5717a81514175a1dfb3b40b2ea646
+87349,l2-lmeval-setup,B200q,COMPLETED,2026-12-19T13:24:34,2026-12-19T13:24:36,2,0,0.0,node04,0:0,scripts/v2_lmeval_setup.py,4fddb285e6c5717a81514175a1dfb3b40b2ea646
+87350,l2-prep,B200q,COMPLETED,2026-12-19T13:33:11,2026-12-19T13:37:18,247,0,0.0,node04,0:0,scripts/v2_prep.py,4fddb285e6c5717a81514175a1dfb3b40b2ea646
+87351,l2-lmeval-setup,B200q,COMPLETED,2026-12-19T13:27:34,2026-12-19T13:29:00,86,0,0.0,node04,0:0,scripts/v2_lmeval_setup.py,0565347b6a6b37f4704e66f409847b8c23981632
+87352,l2-an-s9,B200q,COMPLETED,2026-12-19T13:28:04,2026-12-19T13:28:09,5,0,0.0,node04,0:0,scripts/v2_analyze_dev.py --stages 9,0565347b6a6b37f4704e66f409847b8c23981632
+87353,l2-lmeval-setup,B200q,COMPLETED,2026-12-19T13:31:34,2026-12-19T13:32:27,53,0,0.0,node04,0:0,scripts/v2_lmeval_setup.py,61bade3add08e41206df140dd32241d38600895c
+87354,l2-lmeval-setup,B200q,COMPLETED,2026-12-19T13:33:11,2026-12-19T13:34:29,78,0,0.0,node04,0:0,scripts/v2_lmeval_setup.py,61bade3add08e41206df140dd32241d38600895c
+87355,l2-lmeval-setup,B200q,COMPLETED,2026-12-19T13:35:26,2026-12-19T13:37:58,152,0,0.0,node04,0:0,scripts/v2_lmeval_setup.py,6bb44f92bd35e5f862481bf34bb573a3e30ec43f
+87356,l2-chainA,B200q,PENDING,Unknown,Unknown,0,0,0.0,None assigned,0:0,"scripts/v2_chain.py scripts/v2_sweep.py --set dev2 --families if --ifaces M1-r128-T0-s0,M1-r128-T1-s0,M1-r128-T2-s0-v1lr,M1-r128-T2-s0,M2g-r128-T2-s0,M2d-r128-T2-s0,M3a-r128-T2-s0,M3-r128-T2-s0 --v1-learned learned_r32_cpca_x,learned_r64_cpca_big,learned_r128_cpca_big --tag if_r128s0 scripts/v2_sweep.py --set dev2 --families s9upd --tag s9upd scripts/v2_sweep.py --set dev2 --families s9cal --calib results/pilot_v2/explore/sweep_dev2_s9,results/pilot_v2/explore/sweep_dev2_s9upd --tag s9cal scripts/v2_traj.py --set dev2 --tag traj scripts/v2_hs_diag.py --n 1200 scripts/v2_lmeval_check.py --n 200",6bb44f92bd35e5f862481bf34bb573a3e30ec43f
+87357,l2-budget,B200q,RUNNING,2026-12-19T13:43:04,Unknown,3,0,0.0,node04,0:0,scripts/v2_budget.py,6ca8425d977dd590b84bfca88bc2035423e747f9

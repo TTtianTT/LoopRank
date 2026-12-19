@@ -1,0 +1,59 @@
+{
+ "config": {
+  "job": "s10C-r128-s0",
+  "streams": [
+   {
+    "key": "B",
+    "dataset": "train2",
+    "seed": 0,
+    "bs": 8
+   }
+  ],
+  "runs": [
+   {
+    "name": "M1-r128-T3-s0-v1lr",
+    "family": "M1",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 4000,
+    "lr_frame": 0.01
+   },
+   {
+    "name": "M1-r128-T3-s0",
+    "family": "M1",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 4000,
+    "lr_frame": 0.003
+   },
+   {
+    "name": "M3-r128-T3-s0",
+    "family": "M3",
+    "r": 128,
+    "init": "pca",
+    "stream": "B",
+    "max_steps": 4000,
+    "lr_frame": 0.001,
+    "lr_core": 0.003
+   }
+  ],
+  "es_set": "es2",
+  "eval_every": 50,
+  "patience": 8,
+  "group": 4
+ },
+ "elapsed_s": 2202.6365551948547,
+ "units_total": 94400.0,
+ "steps_total": 4000,
+ "frozen_backbone_ok": true,
+ "git": {
+  "commit": "fff23bff2322b4307fd0e5522d16ce6b3040606d",
+  "dirty_files": [
+   "M logs/slurm-l2-s10C-r128-s0-87348.out",
+   " M results/pilot_v2/submissions.tsv"
+  ]
+ },
+ "wall_s": 2228.5349576473236
+}
