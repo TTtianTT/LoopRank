@@ -349,3 +349,26 @@ v3 实测（B300，编译）：A4 约 715k token/s；1B token 的 4 轮运行约
   - 选择规则（§5.3）不变：只看 dev4 上三个种子均值的 relPPL(S256 vs B256)。
   - 分析脚本先写好再看结果：`scripts/v4_analyze_screen.py` 与 `scripts/v4_analyze_s23.py`。统计方法在 `src/looprank/pretrain/stats4.py`：文档级配对 bootstrap，基于种子平均后的逐文档 NLL；每个种子的配对差与 t 区间单独报告；对 S256 vs B256 做 TOST，界为 ±0.5% 和 ±1%。
   - 提交队列 `scripts/slurm/v4_s23_queue.sh`：链 A 跑 S256 和 D256 的种子 0/1；链 B 等数据作业 87808 完成后，先做 dev4 评测，再跑 S256-s2、D256-s2、S128、S384。
+- **R3（2026-12-20 13:45，Stage 24 预注册与配置冻结；在任何 Stage 23 结果之前）**：
+  - 修订时已看到的数据与 R2 相同：只看过 Stage 22 的 dev3 最终 NLL 与吞吐。尚未看到任何 Stage 23 结果，也未看到任何 dev4、confirm4、cross4 数据。
+  - 冻结的配置是 `configs/pilot_v4/runs/s24/`（`scripts/v4_make_runs.py s24`），种子 3、4、5，包括：
+    - A4、S256、B256：45,776 步，2,999,975,936 token；
+    - A3-FM（与 S256 等训练 FLOPs）：57,867 步；
+    - A3-FM-B256（与 B256 等训练 FLOPs）：58,172 步。
+    - 两种 A3-FM 只训练与主候选匹配的那一种（§6.3）。
+    - 其余设定：train4，窗口排列 tag 4；WSD 衰减占最后 20%（各模型按自己的总步数计）；评测点 100M/250M/500M/750M/1B/1.5B/2B/2.5B，加 stable_end 与 final，A3-FM 另加 3.0B/3.5B；dev4 与 dev3 每个点都评测；在 1B token 处与 stable 末端只保存模型 checkpoint（不含优化器）。
+  - 提交顺序（`scripts/slurm/v4_s24_queue.sh`）：
+    1. 先等数据作业完成，并确认 train4 的 steps_per_epoch ≥ 58,172（单 epoch）。
+    2. 再做 Stage 23 的 dev4 评测与 CPU 分析，由 `s23_selection.json` 按 §5.3 的规则确定主候选与次要配置。
+    3. 依次提交 A4-s3 → 主候选-s3 → 匹配的 A3-FM-s3 → 对种子 4、5 重复（A4 → 主候选 → A3-FM）→ 次要配置的种子 3、4、5。
+    - 次要配置只在满足以下条件时提交：已消耗 + 已预留 + 本运行的 time limit（1.58 h）+ 2.4 GPU-h（Stage 25 0.6、Stage 26 0.5、确认评测 0.3、余量 1.0）≤ 25。否则跳过并在报告中写明。
+  - 每个运行的成本估计：按 v3 实测的 1B 吞吐线性外推到 3B，A4 约 1.20 h，S256 约 1.20 h，B256 约 1.24 h，A3-FM 约 1.23 h；time limit 1:35:00；12 个运行约 14.7 GPU-h。
+  - Stage 24 主要检验（confirm4，3B 最终 checkpoint，种子 3–5，在确认冻结 `configs/pilot_v4/confirm.json` 推送之后才评测）：
+    - 判定 C：主候选 vs A4（等 token）。
+    - 判定 D：主候选 vs 匹配的 A3-FM（严格等训练 FLOPs）。
+    - 判定 B：S256 vs B256 等价性（TOST，±0.5%，三个种子都在界内）。
+    - 次要配置 vs A3-FM 的比较标注 FLOPs 差（+0.53% 或 −0.53%），不称为严格等 FLOPs。
+    - cross4 只用于判定 C 和 D 的跨语料复现条件，以及描述性报告。
+    - 中间评测点（100M–2.5B）只用 dev4，作为描述性的样本效率曲线；它们不是独立的 1B schedule 结果。
+    - 等 GPU 时间：用实测 train_s 在 stable 阶段的 dev4 曲线上对数插值，不外推。
+  - 若某个运行发散：从头重试一次（与 §6.2 相同）；再失败则标为 FAILED，相关比较报告为 Inconclusive。

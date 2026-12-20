@@ -80,7 +80,7 @@ def main():
         ev = [100, 250, 500, 750, 1000, 1500, 2000, 2500]
         for n in a.archs.split(","):
             if n == "A3-FM":
-                key, steps, evn, nm = "A3", fm_steps(a.fm_match), ev + [3000, 3500], f"A3-FM{a.fm_match[1:] if a.fm_match != 'S256' else ''}"
+                key, steps, evn, nm = "A3", fm_steps(a.fm_match), ev + [3000, 3500], ("A3-FM" if a.fm_match == "S256" else f"A3-FM-{a.fm_match}")
             else:
                 key, steps, evn, nm = n, STEPS_3B, ev, n
             out.append(write("s24", f"{nm}-s{a.seed}", base(arch=ARCH[key], seed=a.seed, steps=steps, log_every=50,
