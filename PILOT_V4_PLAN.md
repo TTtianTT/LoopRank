@@ -337,3 +337,8 @@ v3 实测（B300，编译）：A4 约 715k token/s；1B token 的 4 轮运行约
 - **R0（2026-12-20，计划初稿）**：本文件。
   - 修订时已看到的数据：v3 的全部结果与报告；v4 CPU 单元测试（job 87779，109/109 通过，含 D2 勘误确认与 fp64 下 B ≡ Bu）。
   - **未看到任何 v4 训练结果，也未看到任何 dev4、confirm4、cross4 上的评测**（这些数据集此时尚未构造完成）。
+- **R1（2026-12-20 11:55，Stage 22 screening 冻结，任何 screening 训练之前）**：
+  - 修订时已看到的数据：CPU 测试（87779）与 GPU 审计（87780，全部通过，含 Stage 21 的 B ≡ Bu 数值结果，见 `PILOT_V4_MODEL_AUDIT.md`）；数据准备的 debug 运行（87777，仅新分片前 20k 篇文档）的去重统计。**未看到任何 v4 训练结果，也未看到任何模型在 dev4、confirm4、cross4 上的评测。**
+  - 冻结的 screening：`configs/pilot_v4/runs/screen/*.json`，即 §4.4 的 18 个新运行，与 v3 screening 配置逐字段相同（`scripts/v4_make_runs.py screen`，除 v4 的记录字段外与 `configs/pilot_v3/runs/screen/B256-s0.json` 无差异）。
+  - 评测集的实施细节：完整数据准备尚未完成（dev4 未生成），为了不让 GPU 空闲，screening 训练中只评测 dev3（与 v3 screening 相同）。训练结束后，用同一个脚本 `scripts/v4_eval.py` 在 dev4 上评测全部 screening 最终 checkpoint（18 个新运行与复用的 v3 运行），**Stage 22 的选择统计以 dev4 为准**，dev3 曲线只用于样本效率的描述。
+  - 执行：两条单卡链，各 9 个运行（链 1：S16–S448；链 2：D256、D2c-64、D2c-256、D1-256、D2-256、S256-first、S256-interleave、Bu256、B256 重跑），time limit 各 45 min。

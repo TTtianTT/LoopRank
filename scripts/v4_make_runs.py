@@ -65,11 +65,13 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--fm-match", default="S256")
     ap.add_argument("--name-suffix", default="")
+    ap.add_argument("--eval-sets", default=None, help="comma list; default dev4,dev3")
     a = ap.parse_args()
     out = []
+    ev_sets = a.eval_sets.split(",") if a.eval_sets else ["dev4", "dev3"]
     if a.what == "screen":
         for n in (a.archs.split(",") if a.archs else SCREEN_NEW):
-            out.append(write("screen", f"{n}{a.name_suffix}-s0", base(arch=ARCH[n], seed=0)))
+            out.append(write("screen", f"{n}{a.name_suffix}-s0", base(arch=ARCH[n], seed=0, eval_sets=ev_sets)))
     elif a.what == "s23":
         for n in a.archs.split(","):
             out.append(write("s23", f"{n}-s{a.seed}", base(arch=ARCH[n], seed=a.seed, steps=15360, log_every=50,
