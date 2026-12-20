@@ -49,3 +49,51 @@ S256-interleave vs S256 by +0.31 % — these are the same function / same archit
 - B ≡ Bu: Bu256 vs B256 +0.01 % [−0.15, +0.16].
 - D2 erratum: D2_correct (x = P y) −64 +14.26 %, −256 +7.04 % vs A4; D2_legacy (P(y − b)) −64 +7.12 %, −256 +0.61 %;
   D1 (b + P y) −64 −1.40 %, −256 −1.79 %. Removing the anchor entirely (D2c) is worse than the legacy variant.
+
+## Stage 23 (1B validation, seeds 0–2, v3 protocol: train3, window order tag 3; selection on dev4)
+
+| job | what | result |
+|---|---|---|
+| 87809 | lane A: S256-s0, D256-s0, S256-s1, D256-s1 (1B each) | all COMPLETED, ~24 min per run |
+| 87810 (part 2) | lane B: S256-s2, D256-s2, S128-s0, S384-s0 | all COMPLETED |
+| 87958 | s23-evalA: dev4 / confirm3 / cross3 | **covered only S256-s0, S256-s2, D256-s0** (see "queue stall") |
+| 87959 | an-s23 (CPU) | S256 had 2 dev4 seeds ⇒ the analysis (correctly) wrote no `primary`; the queue waited |
+| 87960 | Stage 24 A4-s3 (3B; does not depend on the selection) | COMPLETED, 4,317 s wall, 706k tok/s, dev4 final 2.9574 |
+| 88246 | s23-evalA2: all 8 Stage 23 runs (5 new, 3 skipped as already done) | ok |
+| 88247 | an-s23b (CPU) | `analysis/s23.json`, `s23_selection.json`: **S256 vs B256 dev4 +0.81 % > +0.5 % ⇒ primary = B256, secondary = S256, FLOPs-matched baseline = A3-FM-B256 (58,172 steps)** |
+
+**Queue stall (2026-12-20 14:42 → 2026-12-21 02:27, 11 h 45 min wall, 0 GPU-h).** `v4_s24_queue.sh` built the evalA name list
+before `--wait-slot` blocked for a GPU slot, so evalA (started 14:41) evaluated only the runs finished at 13:57. The
+selection then had 2 of 3 S256 seeds and wrote no `primary`; the queue's `until … primary` loop waited with no job in the
+queue. Fixed by `scripts/slurm/v4_s24_resume.sh` (evaluates every Stage 23 run, fails loudly if the selection is missing,
+then submits the remaining Stage 24 runs in the original order; A4-s3 not resubmitted). The rule, thresholds and data were
+not changed; the selection used all 3 seeds as pre-registered. Wall-clock loss only.
+
+dev4, 1B tokens, seed-averaged per-document NLL, paired document bootstrap (B = 2000); per-seed Δ NLL in nats
+(Exploratory: selection set). B256, A4, A3-FM, A3, A2 are the v3 Stage 18 runs re-evaluated by v4 code (identical train3
+window order; v4 code reproduces their v3 dev3 NLL exactly, job 87780):
+
+| pair | dev4 relPPL [95 % CI] | x better | per-seed Δ NLL |
+|---|---|---|---|
+| S256 vs B256 | +0.81 % [+0.70, +0.91] | 0/3 | +0.0089, +0.0111, +0.0041 |
+| S256 vs D256 | +0.02 % [−0.07, +0.11] | 1/3 | −0.0012, +0.0011, +0.0008 |
+| S256 vs A4 | −0.80 % [−0.91, −0.70] | 3/3 | −0.0083, −0.0070, −0.0089 |
+| S256 vs A3-FM | +0.47 % [+0.37, +0.58] | 0/3 | +0.0048, +0.0073, +0.0021 |
+| D256 vs B256 | +0.78 % [+0.69, +0.87] | 0/3 | +0.0101, +0.0100, +0.0033 |
+| B256 vs A4 | −1.59 % [−1.69, −1.49] | 3/3 | −0.0172, −0.0181, −0.0129 |
+| B256 vs A3-FM | −0.33 % [−0.44, −0.22] | 3/3 | −0.0041, −0.0038, −0.0020 |
+| S128 vs S256 (seed 0) | +0.22 % [+0.05, +0.40] | 0/1 | +0.0022 |
+| S384 vs S256 (seed 0) | +0.19 % [+0.03, +0.36] | 0/1 | +0.0019 |
+
+dev4 NLL (seed mean): A2 3.0988, A3 3.0784, A4 3.0662, D64 3.0642, B64 3.0601, C64 3.0598, S128 3.0583 (1 seed),
+S256 3.0581, S384 3.0580 (1 seed), D256 3.0579, A3-FM 3.0534, B256 3.0501. confirm3 and cross3 (historical recheck) give
+the same signs: S256 vs B256 +0.82 % / +0.83 %, S256 vs A4 −0.77 % / −0.66 %, S256 vs A3-FM +0.50 % / +0.36 %,
+S256 vs D256 +0.08 % / +0.13 %.
+
+## Stage 24 (3B, train4, tag 4, seeds 3–5) — in progress
+
+| job | run | status |
+|---|---|---|
+| 87960 | A4-s3 | COMPLETED (1.20 GPU-h) |
+| 88248 | B256-s3 | submitted 02:27 |
+| 88249 | A3-FM-B256-s3 | submitted 02:27 |

@@ -1,0 +1,7 @@
+{
+ "rule": "PLAN \u00a75.3: relPPL(S256 vs B256) on dev4, 3-seed mean of final checkpoints, \u2264 +0.5% \u21d2 S256 primary; else B256 primary. Both are trained in Stage 24 if the budget allows.",
+ "rel_ppl_S256_vs_B256_dev4": 0.008063482154089828,
+ "primary": "B256",
+ "secondary": "S256",
+ "a3fm_steps": 58172
+}

@@ -1,0 +1,1127 @@
+{
+ "rows": {
+  "A4-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A4-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A4-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A3-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 4.766279827193856e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A3-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 4.766279827193856e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A3-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 4.766279827193856e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A3-FM-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1272512512,
+   "train_flops_total": 6.025185898738483e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 19417,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A3-FM-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1272512512,
+   "train_flops_total": 6.025185898738483e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 19417,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A3-FM-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1272512512,
+   "train_flops_total": 6.025185898738483e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 19417,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A2-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 3.507373373128704e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A2-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 3.507373373128704e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "A2-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 3.507373373128704e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B256-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.056893447824998e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B256-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.056893447824998e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B256-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.056893447824998e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B64-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.033105341959373e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B64-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.033105341959373e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B64-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.033105341959373e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B16-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.027165563250278e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B16-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.027165563250278e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "B16-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.027165563250278e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "D64-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.033102764978995e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "D64-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.033102764978995e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "D64-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.033102764978995e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "C64-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.03411809524777e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "C64-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.03411809524777e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "C64-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "cache/pilot_v3/data/train3.u16 (v3 default)"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.03411809524777e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "S256-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "S256-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "S256-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "D256-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.056852216138957e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "D256-s1": {
+   "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.056852216138957e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "D256-s2": {
+   "init_backbone_fp": "f4dc5a4fc6ce43a5b5b8949465f5700b301d0de3d8f38cceef334bbcf74705e8",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.056852216138957e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "S128-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  },
+  "S384-s0": {
+   "init_backbone_fp": "0da21c9267fb912a7d2dd0959349db26057e81c8d534ab17092fda976e70b082",
+   "n_train_windows": 3337755,
+   "train_files": [
+    "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"
+   ],
+   "stream_tag": 3,
+   "tokens_seen": 1006632960,
+   "train_flops_total": 6.025186281259008e+17,
+   "device": "NVIDIA B300 SXM6 AC",
+   "torch": "2.11.0+cu128",
+   "status": "COMPLETED",
+   "lr": 0.001,
+   "steps": 15360,
+   "batch_seqs": 128,
+   "warmup": 100,
+   "decay_frac": 0.2,
+   "wd": 0.1,
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "clip": 1.0,
+   "compile": true,
+   "lm": {}
+  }
+ },
+ "checks": {
+  "A4-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A4-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A4-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A3-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A3-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A3-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A3-FM-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A3-FM-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A3-FM-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A2-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A2-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "A2-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B256-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B256-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B256-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B64-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B64-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B64-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B16-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B16-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "B16-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "D64-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "D64-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "D64-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "C64-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "C64-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "C64-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "S256-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "S256-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "S256-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "D256-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "D256-s1": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "D256-s2": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "S128-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  },
+  "S384-s0": {
+   "same_init_as_seed_group": true,
+   "same_stream": true,
+   "same_hparams": true,
+   "completed": true
+  }
+ },
+ "all_ok": true
+}

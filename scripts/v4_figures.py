@@ -36,7 +36,7 @@ SKIPPED = []
 def save(fig, name):
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=200)
+        fig.savefig(OUT / f"{name}.{ext}", dpi=200, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
     print("wrote", name, flush=True)
 
@@ -87,7 +87,7 @@ def fig02():
     a.set_xlabel("recurrent fraction r / d   (0 ≡ A2, 1 ≡ A4)")
     a.set_ylabel("dev4 relPPL vs A4 (%)")
     a.set_title("(a) 100M tokens, seed 0 (screening; exploratory)", fontsize=9.5, loc="left")
-    a.legend(fontsize=7.5, loc="center right")
+    a.legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(0.0, 0.92), framealpha=0.9)
     a.text(0.02, 0.03, "single runs; same-function reruns differ by up to 0.3 %", transform=a.transAxes, fontsize=7, color=INK2)
     a = ax[1]
     if s23 is not None:
@@ -139,7 +139,7 @@ def fig03():
     sc, s23 = lj(AN / "screen.json"), lj(AN / "s23.json")
     if not need("fig03_learned_fixed", sc):
         return
-    fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.6))
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.0), gridspec_kw={"wspace": 0.9})
     a = ax[0]
     groups = [("r = 64", ["B64", "D64", "S64"]), ("r = 256", ["B256", "B256(v4)", "Bu256", "D256", "S256", "S256-first", "S256-interleave"])]
     y = 0
@@ -158,13 +158,14 @@ def fig03():
         y -= 0.6
     a.set_yticks(yt, yl, fontsize=8)
     a.set_xlabel("dev4 relPPL vs A4 (%), 95 % doc-bootstrap CI")
-    a.set_title("(a) 100M, seed 0: learned U vs fixed Haar U vs coordinate split", fontsize=9.5, loc="left")
+    a.set_title("(a) 100M, seed 0 (B: learned U, D: fixed Haar U, S: coordinate split)", fontsize=9, loc="right")
     a = ax[1]
     if s23 is not None:
         y = 0
         yt, yl = [], []
         for key, lab in (("dev4|S256 vs B256", "S256 − B256"), ("dev4|S256 vs D256", "S256 − D256"), ("dev4|D256 vs B256", "D256 − B256"),
-                         ("dev4|S256 vs A4", "S256 − A4"), ("dev4|B256 vs A4", "B256 − A4"), ("dev4|D256 vs A4", "D256 − A4")):
+                         ("dev4|S256 vs A4", "S256 − A4"), ("dev4|B256 vs A4", "B256 − A4"), ("dev4|D256 vs A4", "D256 − A4"),
+                         ("dev4|S256 vs A3-FM", "S256 − A3-FM (eq. FLOPs)"), ("dev4|B256 vs A3-FM", "B256 − A3-FM (eq. FLOPs)")):
             v = s23["pairs"].get(key)
             if not v:
                 continue
@@ -173,11 +174,11 @@ def fig03():
             a.scatter([100 * r for r in v["per_seed_rel_ppl"]], [y] * len(v["per_seed_rel_ppl"]), s=18, facecolor="white",
                       edgecolor=COL["S"], zorder=3)
             yt.append(y)
-            yl.append(f"{lab}  ({v['n_x_better']}/3 seeds)")
+            yl.append(f"{lab}  ({v['n_x_better']}/{v['n_seeds']} better)")
             y -= 1
         a.axvline(0, color=INK2, lw=0.8)
         a.set_yticks(yt, yl, fontsize=8)
-        a.set_xlabel("dev4 relPPL (%), seed-averaged; dots = per seed")
+        a.set_xlabel("dev4 relPPL (%), seed-avg. 95 % CI; dots = per seed")
         a.set_title("(b) 1B, seeds 0–2 (Stage 23)", fontsize=9.5, loc="left")
     else:
         a.axis("off")
