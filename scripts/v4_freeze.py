@@ -43,6 +43,10 @@ def verify():
         n += 1
         if sha(m["ckpt"]) != m["ckpt_sha256"]:
             bad.append(m["name"])
+    for m in fz.get("mech_ckpts", []):
+        n += 1
+        if sha(m["ckpt"]) != m["ckpt_sha256"]:
+            bad.append(m["name"] + ":" + m["tag"])
     for k, v in fz["data"].items():
         n += 1
         if sha(ROOT / v["file"]) != v["sha256"]:
@@ -78,6 +82,15 @@ def main():
                 continue
             models.append({"name": n, "set": "1B", "config": a, "seed": s, "role": "1B", "ckpt": str(ck),
                            "ckpt_sha256": sha(ck), "train_status": st, "out": "confirm1b"})
+    # Stage 25 gradient diagnostics (PLAN §7.3): the 1B-token intermediate model-only checkpoints of the 3B runs
+    mech = []
+    for s in (3, 4, 5):
+        for a in ("A4", "B256", "S256"):
+            ck = CK4 / "s24" / f"{a}-s{s}" / "model_tok1000M.pt"
+            if ck.exists() and status(RES4, "s24", f"{a}-s{s}") == "COMPLETED":
+                mech.append({"name": f"{a}-s{s}", "tag": "model_tok1000M", "ckpt": str(ck), "ckpt_sha256": sha(ck)})
+            else:
+                problems.append((f"{a}-s{s}:model_tok1000M", "MISSING"))
     man = json.loads((ROOT / "manifests" / "pilot_v4" / "data_manifest.json").read_text())
     data = {}
     for k in ("confirm4", "cross4", "stat4", "dev4"):
@@ -86,7 +99,8 @@ def main():
                    "manifest_sha256": man["sets"].get(k, {}).get("sha256")}
         assert data[k]["sha256"] == data[k]["manifest_sha256"], k
     git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-    fz = {"frozen": True, "git_head_at_freeze": git, "selection": sel, "fm": fm, "models": models, "problems": problems,
+    fz = {"frozen": True, "git_head_at_freeze": git, "selection": sel, "fm": fm, "models": models, "mech_ckpts": mech,
+          "problems": problems,
           "data": data, "code_sha256": {c: sha(ROOT / c) for c in CODE},
           "rules": "PILOT_V4_PLAN.md §9 (statistics), §10 Decisions B, C, D, E.1 (unchanged since R0), R3 (Stage 24 tests); "
                    "implemented in scripts/v4_analyze_s24.py --confirm",

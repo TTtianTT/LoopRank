@@ -435,12 +435,12 @@ def main():
     if a.freeze:
         import hashlib
         fz = json.loads(Path(a.freeze).read_text())
-        frozen = {e["ckpt"]: e["ckpt_sha256"] for e in fz["models"]}
+        frozen = {str(Path(e["ckpt"]).resolve()): e["ckpt_sha256"] for e in fz["models"] + fz.get("mech_ckpts", [])}
     for spec in a.models.split(","):
         name, ckpt = spec.split("=")
         if a.freeze:
             h = hashlib.sha256(open(ckpt, "rb").read()).hexdigest()
-            assert frozen.get(ckpt) == h, f"{name}: checkpoint not frozen or hash mismatch"
+            assert frozen.get(str(Path(ckpt).resolve())) == h, f"{name}: checkpoint not frozen or hash mismatch"
         t0 = time.time()
         res = {"name": name, "ckpt": ckpt, "set": a.set, "stat": a.stat}
         if a.what in ("interv", "all"):
