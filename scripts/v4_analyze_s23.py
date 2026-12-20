@@ -21,7 +21,7 @@ from looprank.pretrain.stats4 import boot_weights, compare, dump, nll, tost  # n
 
 RES3, RES4 = ROOT / "results" / "pilot_v3", ROOT / "results" / "pilot_v4"
 AN = RES4 / "analysis"
-NEW = {"S256": [0, 1, 2], "D256": [0, 1, 2], "S128": [0], "S384": [0]}
+NEW = {"S256": [0, 1, 2], "D256": [0, 1, 2], "S128": [0, 1, 2], "S384": [0, 1, 2]}   # S128/S384 s1, s2: PLAN R5 (if run)
 REUSE = {n: [0, 1, 2] for n in ("A4", "A3", "A3-FM", "A2", "B256", "B64", "B16", "D64", "C64")}
 SETS = ("dev4", "dev3", "confirm3", "cross3")
 
@@ -88,11 +88,12 @@ def main():
             W[st] = boot_weights(len(p[0]))
     for st in W:
         for name, seeds in {**REUSE, **NEW}.items():
-            ps = [perdoc(name, s, st) for s in seeds]
-            if any(p is None for p in ps):
+            have = [s for s in seeds if perdoc(name, s, st) is not None]
+            if not have:
                 continue
+            ps = [perdoc(name, s, st) for s in have]
             res["table"][f"{st}|{name}"] = {"per_seed": [nll(p) for p in ps], "mean": float(np.mean([nll(p) for p in ps])),
-                                            "seeds": seeds}
+                                            "seeds": have}
         PAIRS = [("S256", "B256"), ("S256", "D256"), ("S256", "A4"), ("S256", "A3-FM"), ("D256", "B256"), ("S256", "A3"),
                  ("S256", "A2"), ("B256", "A4"), ("B256", "A3-FM"), ("D256", "A4"), ("D256", "A3-FM")]
         for x, y in PAIRS:
@@ -105,12 +106,16 @@ def main():
                 c["tost_0.5"] = tost(c, 0.005)
                 c["tost_1.0"] = tost(c, 0.010)
             res["pairs"][f"{st}|{x} vs {y}"] = c
-        for x in ("S128", "S384"):            # single seed (0) vs seed 0 of the others
-            for y in ("S256", "A4", "B256"):
+        for x in ("S128", "S384"):            # seed 0 (Stage 23 matrix) and, if run (R5), all seeds present for both
+            for y in ("S256", "A4", "B256", "A2"):
                 xs, ys = [perdoc(x, 0, st)], [perdoc(y, 0, st)]
                 if any(p is None for p in xs + ys):
                     continue
                 res["pairs"][f"{st}|{x} vs {y} (seed 0)"] = compare(xs, ys, W[st], labels=[x, y])
+                both = [s for s in (0, 1, 2) if perdoc(x, s, st) is not None and perdoc(y, s, st) is not None]
+                if len(both) >= 2:
+                    res["pairs"][f"{st}|{x} vs {y} (seeds {','.join(map(str, both))})"] = compare(
+                        [perdoc(x, s, st) for s in both], [perdoc(y, s, st) for s in both], W[st], labels=[x, y])
     dump(res, AN / "s23.json")
     sel = {"rule": "PLAN §5.3: relPPL(S256 vs B256) on dev4, 3-seed mean of final checkpoints, ≤ +0.5% ⇒ S256 primary; "
                    "else B256 primary. Both are trained in Stage 24 if the budget allows."}
