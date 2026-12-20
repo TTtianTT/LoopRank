@@ -8,7 +8,10 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA3 = ROOT / "cache" / "pilot_v3" / "data"
+DATA4 = ROOT / "cache" / "pilot_v4" / "data"
 SEQ = 512
+# Pilot v4 (PILOT_V4_PLAN.md §5): train4 = train3 stream followed by the new-shard training stream (same format).
+TRAIN_FILES = {"train3": [DATA3 / "train3.u16"], "train4": [DATA3 / "train3.u16", DATA4 / "train4_ext.u16"]}
 _TOKENS = {}
 
 
@@ -19,19 +22,24 @@ class TrainStream:
     with seed s therefore sees exactly the same batches in the same order (no repetition within one epoch).
     """
 
-    def __init__(self, path=None, seed=0, batch_seqs=128, seq=SEQ, in_memory=True):
-        path = Path(path or DATA3 / "train3.u16")
-        key = (str(path), path.stat().st_mtime_ns)
+    def __init__(self, path=None, seed=0, batch_seqs=128, seq=SEQ, in_memory=True, data="train3", stream_tag=3):
+        """``data`` selects the token stream (train3 = v3; train4 = train3 ++ train4_ext, v4 Stage 24) unless ``path``
+        is given. ``stream_tag`` enters the permutation seed: 3 reproduces every v3 run exactly; v4 long runs use 4."""
+        paths = [Path(path)] if path else [Path(q) for q in TRAIN_FILES[data]]
+        key = tuple((str(q), q.stat().st_mtime_ns) for q in paths)
         if in_memory:
             if key not in _TOKENS:                      # one copy per process (chains of runs share it)
                 _TOKENS.clear()
-                _TOKENS[key] = np.fromfile(path, dtype=np.uint16)
+                arrs = [np.fromfile(q, dtype=np.uint16) for q in paths]
+                _TOKENS[key] = arrs[0] if len(arrs) == 1 else np.concatenate(arrs)
             self.tokens = _TOKENS[key]
         else:
-            self.tokens = np.memmap(path, dtype=np.uint16, mode="r")
+            assert len(paths) == 1, "memmap supports a single file"
+            self.tokens = np.memmap(paths[0], dtype=np.uint16, mode="r")
+        self.paths = [str(q) for q in paths]
         self.seq, self.B, self.seed = seq, batch_seqs, seed
         self.n_windows = (len(self.tokens) - 1) // seq
-        self.perm = np.random.default_rng(np.random.SeedSequence([20261219, 3, int(seed)])).permutation(self.n_windows)
+        self.perm = np.random.default_rng(np.random.SeedSequence([20261219, int(stream_tag), int(seed)])).permutation(self.n_windows)
         self.ar = np.arange(seq + 1)
 
     @property
@@ -64,6 +72,8 @@ class EvalSet:
         p = Path(name_or_path)
         if not p.suffix:
             p = DATA3 / f"{name_or_path}.npz"
+            if not p.exists():
+                p = DATA4 / f"{name_or_path}.npz"
         z = np.load(p, allow_pickle=False)
         self.name = p.stem
         toks, offs = z["tokens"], z["offsets"]

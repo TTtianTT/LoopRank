@@ -25,6 +25,19 @@ optimizer step (retraction, see ``retract_``). Interface / gate arithmetic is fl
 residual stream is float32 and all matmuls inside F run in bf16 under autocast.
 
 r = 0 makes B exactly the 2-loop model (x ≡ b); r = d with ``identity_U`` makes B exactly the T-loop model (x ≡ y).
+
+Pilot v4 additions (PILOT_V4_PLAN.md §3; the v3 code path above is unchanged and is still used for every v3 kind when
+no boundary hook is given):
+
+    D2  (legacy)       the v3 implementation of "D2": x = U Uᵀ (y − b)  (NOT the planned x = U Uᵀ y; PILOT_V3_ERRATA.md)
+    D2c (corrected)    x = U Uᵀ y at both restricted boundaries (no anchor; loop 2 still reads b)
+    Bu  (update form)  x ← x + U Uᵀ (F(x) − x)   — equal to B in exact arithmetic when UᵀU = I (no stored anchor)
+    S   (channel split) x ← concat(x[..., :d−r], F(x)[..., d−r:])   (split='last'; 'first' / 'interleave' / 'perm'
+                       use other fixed coordinate sets).  Zero extra parameters; F always runs on all d channels.
+                       S_r ≡ B_r with U fixed to the coordinate frame of the dynamic channels.
+
+All kinds share the same boundary indexing: boundary t = 1 produces the state read by loop 3, t = 2 the state read by
+loop 4 (T = 4); the first loop (b = F(e)) and the last loop (read by the LM head) are always full.
 """
 from __future__ import annotations
 
@@ -59,18 +72,23 @@ class LMConfig:
 
 @dataclass
 class ArchConfig:
-    kind: str = "A"            # A | B | C | D1 | D2   (D3 = kind 'B' with fixed_U=True)
+    kind: str = "A"            # A | B | C | D1 | D2 (legacy) | D2c | Bu | S   (D3 = kind 'B' with fixed_U=True)
     loops: int = 4
     r: int = 0
     gate: str | None = None    # C only: token | const | scale
     fixed_U: bool = False      # D3
     identity_U: bool = False   # boundary test only: r = d and x ≡ y exactly
     gate_init_c: float = 0.0   # initial gate bias (token/const): σ(0) = 0.5
+    split: str = "last"        # S only: which r coordinates are dynamic: last | first | interleave | perm
+    split_seed: int = 0        # S with split='perm': seed of the fixed random coordinate subset
 
     def name(self):
         if self.kind == "A":
             return f"A{self.loops}"
-        base = {"B": "B", "C": "C", "D1": "D1-", "D2": "D2-"}[self.kind]
+        if self.kind == "S":
+            sfx = "" if self.split == "last" else f"-{self.split}"
+            return f"S{self.r}{sfx}" + ("" if self.loops == 4 else f"-T{self.loops}")
+        base = {"B": "B", "C": "C", "D1": "D1-", "D2": "D2-", "D2c": "D2c-", "Bu": "Bu"}[self.kind]
         if self.kind == "B" and self.fixed_U:
             base = "D"
         g = "" if self.kind != "C" or self.gate == "token" else f"{self.gate}"
@@ -164,6 +182,27 @@ def haar_frame(d, r, gen: torch.Generator):
     return orth(G).float()
 
 
+def split_mask(d, r, split="last", seed=0):
+    """Boolean [d] mask of the r dynamic coordinates of the S architecture (True = updated at restricted boundaries)."""
+    m = torch.zeros(d, dtype=torch.bool)
+    if r == 0:
+        return m
+    if split == "last":
+        m[d - r:] = True
+    elif split == "first":
+        m[:r] = True
+    elif split == "interleave":
+        idx = torch.linspace(0, d - 1, r).round().long() if r != d // 2 else torch.arange(1, d, 2)
+        m[idx] = True
+    elif split == "perm":
+        g = torch.Generator().manual_seed(int(seed) + 7_000_003)
+        m[torch.randperm(d, generator=g)[:r]] = True
+    else:
+        raise ValueError(split)
+    assert int(m.sum()) == r
+    return m
+
+
 # ------------------------------------------------------------------------------------------------ the language model
 class LoopLM(nn.Module):
     def __init__(self, cfg: LMConfig, arch: ArchConfig, seed: int = 0, iface_seed: int | None = None, U_init=None):
@@ -172,7 +211,7 @@ class LoopLM(nn.Module):
         gate parameters use an independent generator (``iface_seed``, default seed + 1_000_003)."""
         super().__init__()
         self.cfg, self.arch = cfg, arch
-        assert arch.kind in ("A", "B", "C", "D1", "D2")
+        assert arch.kind in ("A", "B", "C", "D1", "D2", "D2c", "Bu", "S")
         if arch.kind != "A":
             assert arch.loops >= 2 and 0 <= arch.r <= cfg.d
         if arch.kind == "C":
@@ -187,7 +226,7 @@ class LoopLM(nn.Module):
         self.U_raw = None
         r = arch.r
         gi = torch.Generator().manual_seed(int(iface_seed if iface_seed is not None else seed + 1_000_003))
-        if arch.kind != "A" and r > 0 and not arch.identity_U:
+        if arch.kind not in ("A", "S") and r > 0 and not arch.identity_U:
             U0 = haar_frame(cfg.d, r, gi) if U_init is None else orth(torch.as_tensor(U_init, dtype=torch.float64)).float()
             self.U_raw = nn.Parameter(U0.clone(), requires_grad=not arch.fixed_U)
         if arch.kind == "C":
@@ -200,6 +239,9 @@ class LoopLM(nn.Module):
                 self.Ag = nn.Parameter(torch.zeros(r, r))
                 self.cg = nn.Parameter(torch.zeros(r))
         self.stack_fn = self.stack          # may be replaced by a compiled version (same parameters)
+        if arch.kind == "S":
+            assert arch.split in ("last", "first", "interleave", "perm"), arch.split
+            self.register_buffer("dyn_mask", split_mask(cfg.d, r, arch.split, arch.split_seed), persistent=False)
 
     def __setattr__(self, name, value):
         # stack_fn is an alias of self.stack (or its torch.compile wrapper): keep it out of _modules so that it never
@@ -259,13 +301,18 @@ class LoopLM(nn.Module):
         s = 2 * torch.sigmoid(u @ self.Ag.to(u.dtype).t() + self.cg.to(u.dtype))
         return s * u, s
 
-    def hidden(self, ids, z_hook=None, trace=False):
+    def hidden(self, ids, z_hook=None, trace=False, bhook=None):
         """Returns (final post-norm hidden [B,n,d], trace dict or None).
 
         z_hook(t, z, info) -> z : optional intervention on the dynamic state z_{t+1} produced at recurrent boundary
         t (t = 1: state passed into loop 3; t = 2: into loop 4 for T = 4). ``info`` holds u, b, y and the gate.
+        bhook(t, x, info) -> x : (v4) intervention on the full d-dim state x passed into loop t + 2, for every kind
+        except C; info = {"x_prev": state read by the loop that produced y, "y": F output, "b": first-loop output}.
         """
         a = self.arch
+        if bhook is not None or a.kind in ("D2c", "Bu", "S"):
+            assert z_hook is None, "z_hook is a v3 interface; use bhook with the v4 kinds"
+            return self._hidden_v4(ids, bhook, trace)
         tr = {} if trace else None
         e = self.emb(ids)
         if a.kind == "A":
@@ -319,11 +366,86 @@ class LoopLM(nn.Module):
                     x = bf + z @ U.t()
         raise AssertionError("unreachable")
 
+    # -------------------------------------------------------------------------------------------- v4 path
+    def boundary(self, x, y, b, U=None):
+        """State passed to the next loop at a restricted boundary (kind-specific). x: state read by the loop that
+        produced y; b: first-loop output (anchor); U: the frame (computed once per forward, as in the v3 path).
+        Interface arithmetic in float32 outside autocast (as in v3)."""
+        a = self.arch
+        if a.kind == "A" or a.identity_U:
+            return y
+        if a.kind == "S":
+            d, r = self.cfg.d, a.r
+            if r == 0:                                  # static-only: the state never changes (== b)
+                return x
+            if r == d:                                  # every channel recurs: exactly the standard loop
+                return y
+            if a.split == "last":
+                return torch.cat([x[..., :d - r], y[..., d - r:]], -1)
+            if a.split == "first":
+                return torch.cat([y[..., :r], x[..., r:]], -1)
+            return torch.where(self.dyn_mask, y, x)
+        if a.r == 0:
+            return b if a.kind in ("B", "D1", "D2", "D2c") else x     # Bu with r = 0 keeps x (== b)
+        with torch.autocast("cuda", enabled=False):
+            U = self.U() if U is None else U
+            xf, yf, bf = _hi(x), _hi(y), _hi(b)
+            U = U.to(yf.dtype)
+            if a.kind == "B":
+                return bf + ((yf - bf) @ U) @ U.t()
+            if a.kind == "Bu":
+                return xf + ((yf - xf) @ U) @ U.t()
+            if a.kind == "D1":
+                return bf + (yf @ U) @ U.t()
+            if a.kind == "D2":                          # legacy v3 behaviour (PILOT_V3_ERRATA.md)
+                return ((yf - bf) @ U) @ U.t()
+            if a.kind == "D2c":
+                return (yf @ U) @ U.t()
+        raise ValueError(f"boundary not defined for kind {a.kind}")
+
+    def _hidden_v4(self, ids, bhook=None, trace=False):
+        a = self.arch
+        assert a.kind != "C", "the v4 path does not implement gates"
+        tr = {} if trace else None
+        e = self.emb(ids)
+        if a.kind == "A":
+            h, b = e, None
+            for t in range(1, a.loops + 1):
+                y = self.F(h)
+                if trace:
+                    tr[f"h{t}"] = y.detach()
+                if t == 1:
+                    b = y
+                if bhook is not None and 2 <= t <= a.loops - 1:
+                    y = bhook(t - 1, y, {"x_prev": h, "y": y, "b": b})
+                    if trace:
+                        tr[f"x{t - 1}"] = y.detach()
+                h = y
+            return h, tr
+        b = self.F(e)
+        if trace:
+            tr["h1"] = b.detach()
+        U = self.U() if (self.U_raw is not None and a.r > 0) else None
+        x = b
+        for t in range(1, a.loops):
+            y = self.F(x)
+            if trace:
+                tr[f"h{t + 1}"] = y.detach()
+            if t == a.loops - 1:
+                return y, tr
+            xn = self.boundary(x, y, b, U)
+            if bhook is not None:
+                xn = bhook(t, xn, {"x_prev": x, "y": y, "b": b})
+            if trace:
+                tr[f"x{t}"] = xn.detach()
+            x = xn
+        raise AssertionError("unreachable")
+
     def logits(self, h):
         return h @ self.emb.weight.t()
 
-    def forward(self, ids, labels=None, z_hook=None, trace=False, reduction="mean"):
-        h, tr = self.hidden(ids, z_hook=z_hook, trace=trace)
+    def forward(self, ids, labels=None, z_hook=None, trace=False, reduction="mean", bhook=None):
+        h, tr = self.hidden(ids, z_hook=z_hook, trace=trace, bhook=bhook)
         lg = self.logits(h)
         if labels is None:
             return lg, tr

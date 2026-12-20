@@ -23,6 +23,9 @@ from .model import ArchConfig, LMConfig, LoopLM, orth
 ROOT = Path(__file__).resolve().parents[3]
 RES3 = ROOT / "results" / "pilot_v3"
 CK3 = ROOT / "cache" / "pilot_v3" / "ckpt"
+RES4 = ROOT / "results" / "pilot_v4"
+CK4 = ROOT / "cache" / "pilot_v4" / "ckpt"
+ROOTS = {"v3": (RES3, CK3), "v4": (RES4, CK4)}
 
 
 @dataclass
@@ -52,6 +55,13 @@ class RunConfig:
     profile_steps: int = 0                           # smoke: time fwd/bwd/opt/QR with synchronisation
     max_steps_this_job: int = 0                      # smoke: stop early (0 = run to the end)
     keep_final_optimizer: bool = False
+    # ---- Pilot v4 (defaults reproduce v3 exactly)
+    pilot: str = "v3"                                # results/pilot_<v>/ and cache/pilot_<v>/ckpt/
+    train_data: str = "train3"                       # train3 | train4 (data.TRAIN_FILES)
+    stream_tag: int = 3                              # window-permutation tag (3 = v3 order; 4 = v4 long runs)
+    save_model_tokens_m: tuple = ()                  # model-only checkpoints (no optimizer state)
+    stable_end_opt: bool = True                      # v3 saved the stable-end checkpoint WITH optimizer state
+    eval_in_decay: bool = False                      # v3 dropped eval points inside the decay phase
 
     @property
     def tokens_per_step(self):
@@ -152,7 +162,7 @@ def diagnostics(model: LoopLM, x, device="cuda"):
 
 
 def _ckpt_path(cfg: RunConfig, tag):
-    p = CK3 / cfg.stage / cfg.name
+    p = ROOTS[cfg.pilot][1] / cfg.stage / cfg.name
     p.mkdir(parents=True, exist_ok=True)
     return p / f"{tag}.pt"
 
@@ -171,7 +181,7 @@ def save_ckpt(model, opt, cfg, step, tag, with_opt):
 def train(cfg: RunConfig, device="cuda", log=print):
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
-    out_dir = RES3 / cfg.stage / cfg.name
+    out_dir = ROOTS[cfg.pilot][0] / cfg.stage / cfg.name
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "config.json").write_text(json.dumps(asdict(cfg), indent=1))
     t_start = time.time()
@@ -204,7 +214,7 @@ def train(cfg: RunConfig, device="cuda", log=print):
             log(f"optimizer state restored for {n_old} groups")
     if cfg.compile:
         model.stack_fn = torch.compile(model.stack, dynamic=False)
-    stream = TrainStream(seed=cfg.seed, batch_seqs=cfg.batch_seqs)
+    stream = TrainStream(seed=cfg.seed, batch_seqs=cfg.batch_seqs, data=cfg.train_data, stream_tag=cfg.stream_tag)
     evals = {n: EvalSet(n) for n in cfg.eval_sets}
     diag_x = evals[cfg.eval_sets[0]].X[:16]
     pc = param_counts(lmc, arch)
@@ -212,14 +222,17 @@ def train(cfg: RunConfig, device="cuda", log=print):
     meta = {"params": pc, "flops": fl, "n_train_windows": stream.n_windows, "steps_per_epoch": stream.steps_per_epoch,
             "device": torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu",
             "torch": torch.__version__, "slurm_job": os.environ.get("SLURM_JOB_ID"), "start_step": start_step,
-            "init_backbone_fp": backbone_fingerprint(model) if not cfg.init_from else None}
+            "init_backbone_fp": backbone_fingerprint(model) if not cfg.init_from else None,
+            "train_files": stream.paths, "stream_tag": cfg.stream_tag}
     log(json.dumps(meta))
     decay_start = int(round(cfg.steps * (1 - cfg.decay_frac)))
     eval_steps = {max(1, int(round(m * 1e6 / cfg.tokens_per_step))): f"{m}M" for m in cfg.eval_tokens_m}
-    eval_steps = {k: v for k, v in eval_steps.items() if start_step < k < decay_start}
+    eval_steps = {k: v for k, v in eval_steps.items() if start_step < k < (cfg.steps if cfg.eval_in_decay else decay_start)
+                  and k != decay_start}
     eval_steps[decay_start] = "stable_end"
     eval_steps[cfg.steps] = "final"
     save_steps = {max(1, int(round(m * 1e6 / cfg.tokens_per_step))): f"tok{m}M" for m in cfg.save_tokens_m}
+    msave_steps = {max(1, int(round(m * 1e6 / cfg.tokens_per_step))): f"model_tok{m:g}M" for m in cfg.save_model_tokens_m}
     logf = open(out_dir / "log.jsonl", "a" if start_step else "w")
     evf = open(out_dir / "evals.jsonl", "a" if start_step else "w")
     gpu_time = 0.0          # training-only wall time (excludes evals / checkpoints)
@@ -232,7 +245,7 @@ def train(cfg: RunConfig, device="cuda", log=print):
     t_first = None
     stop_at = cfg.steps if not cfg.max_steps_this_job else min(cfg.steps, start_step + cfg.max_steps_this_job)
     step = start_step
-    acc = {"loss": 0.0, "gn": 0.0, "n": 0, "ign": 0.0}
+    acc = {"loss": 0.0, "gn": 0.0, "n": 0, "ign": 0.0, "loss2": 0.0, "clip": 0.0}
     while step < stop_at:
         t0 = time.time()
         profiling = cfg.profile_steps and (step - start_step) >= 5 and (step - start_step) < 5 + cfg.profile_steps
@@ -272,6 +285,8 @@ def train(cfg: RunConfig, device="cuda", log=print):
         step += 1
         tokens_seen += cfg.tokens_per_step
         acc["loss"] += loss.detach()
+        acc["loss2"] += loss.detach().float() ** 2
+        acc["clip"] += (gn.detach() > cfg.clip).float()
         acc["gn"] += gn.detach()
         if ign is not None:
             acc["ign"] += ign.detach()
@@ -281,7 +296,9 @@ def train(cfg: RunConfig, device="cuda", log=print):
             rec = {"step": step, "tokens": tokens_seen, "lr": lr, "loss": lval, "gnorm": float(acc["gn"] / acc["n"]),
                    "iface_gnorm": float(acc["ign"] / acc["n"]) if model.U_raw is not None else None,
                    "train_s": gpu_time + (time.time() - t0), "wall_s": time.time() - t_start,
-                   "peak_mem_gb": torch.cuda.max_memory_allocated() / 2**30}
+                   "peak_mem_gb": torch.cuda.max_memory_allocated() / 2**30,
+                   "clip_frac": float(acc["clip"] / acc["n"]),
+                   "loss_var": max(0.0, float(acc["loss2"] / acc["n"]) - lval ** 2)}
             if cfg.profile_steps:
                 try:
                     rec["gpu_util_pct"] = torch.cuda.utilization()
@@ -289,7 +306,7 @@ def train(cfg: RunConfig, device="cuda", log=print):
                     rec["gpu_util_pct"] = None
             logf.write(json.dumps(rec) + "\n")
             logf.flush()
-            acc = {"loss": 0.0, "gn": 0.0, "n": 0, "ign": 0.0}
+            acc = {"loss": 0.0, "gn": 0.0, "n": 0, "ign": 0.0, "loss2": 0.0, "clip": 0.0}
             if not math.isfinite(lval):
                 diverged = True
             min_loss = min(min_loss, lval)
@@ -302,12 +319,15 @@ def train(cfg: RunConfig, device="cuda", log=print):
             if diverged:
                 log(f"DIVERGED at step {step}: loss {lval}")
                 break
-        torch.cuda.synchronize() if (step in eval_steps or step in save_steps or step == stop_at) else None
+        torch.cuda.synchronize() if (step in eval_steps or step in save_steps or step in msave_steps or step == stop_at) else None
         gpu_time += time.time() - t0
         if t_first is None:
             t_first = time.time() - t_start
         if step in save_steps:
             path, dt = save_ckpt(model, opt, cfg, step, save_steps[step], with_opt=True)
+            ckpt_time += dt
+        if step in msave_steps:
+            path, dt = save_ckpt(model, opt, cfg, step, msave_steps[step], with_opt=False)
             ckpt_time += dt
         if step in eval_steps:
             te = time.time()
@@ -328,7 +348,7 @@ def train(cfg: RunConfig, device="cuda", log=print):
             log(f"[{cfg.name}] step {step} {eval_steps[step]} " + " ".join(f"{k}={v:.4f}" for k, v in rec.items()
                                                                            if k.endswith("_nll")))
             if eval_steps[step] == "stable_end":
-                path, dt = save_ckpt(model, opt, cfg, step, "stable_end", with_opt=True)
+                path, dt = save_ckpt(model, opt, cfg, step, "stable_end", with_opt=cfg.stable_end_opt)
                 ckpt_time += dt
     final_tag = "final" if step == cfg.steps and not diverged else f"partial_step{step}"
     if not cfg.max_steps_this_job or step == cfg.steps:

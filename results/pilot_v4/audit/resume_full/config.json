@@ -1,0 +1,60 @@
+{
+ "name": "resume_full",
+ "stage": "audit",
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 256,
+  "gate": null,
+  "fixed_U": false,
+  "identity_U": false,
+  "gate_init_c": 0.0,
+  "split": "last",
+  "split_seed": 0
+ },
+ "lm": {
+  "vocab": 32000,
+  "d": 512,
+  "n_layers": 6,
+  "n_heads": 8,
+  "ffn": 1408,
+  "max_len": 512,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-06,
+  "init_std": 0.02
+ },
+ "seed": 0,
+ "lr": 0.0006,
+ "steps": 40,
+ "batch_seqs": 16,
+ "warmup": 5,
+ "decay_frac": 0.25,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "eval_tokens_m": [],
+ "save_tokens_m": [
+  0.16384
+ ],
+ "compile": false,
+ "eval_sets": [
+  "dev3"
+ ],
+ "eval_bs": 64,
+ "log_every": 1,
+ "init_from": null,
+ "init_U": null,
+ "resume_step": 0,
+ "profile_steps": 0,
+ "max_steps_this_job": 0,
+ "keep_final_optimizer": false,
+ "pilot": "v4",
+ "train_data": "train3",
+ "stream_tag": 3,
+ "save_model_tokens_m": [],
+ "stable_end_opt": true,
+ "eval_in_decay": false
+}

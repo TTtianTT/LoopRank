@@ -15,7 +15,7 @@ def param_counts(cfg: LMConfig, arch: ArchConfig):
     per_layer = 4 * d * d + 3 * d * f + 2 * d
     shared = cfg.n_layers * per_layer + d
     emb = V * d
-    r = arch.r if arch.kind != "A" and not arch.identity_U else 0
+    r = arch.r if arch.kind not in ("A", "S") and not arch.identity_U else 0     # S: zero extra parameters
     iface = d * r
     gate = 0
     if arch.kind == "C":
@@ -34,9 +34,9 @@ def flops_per_token(cfg: LMConfig, arch: ArchConfig, seq=512, tokens_per_step=65
     head = 2 * V * d
     T = arch.loops
     fwd_backbone = T * loop + head
-    r = 0 if arch.kind == "A" or arch.identity_U else arch.r
+    r = 0 if arch.kind in ("A", "S") or arch.identity_U else arch.r   # S: slicing/concat only (memory ops, no FLOPs)
     n_bound = max(T - 2, 0) if arch.kind != "A" else 0
-    iface = n_bound * (2 * d * r + 2 * d * r)            # encode U^T v and decode U z per boundary
+    iface = n_bound * (2 * d * r + 2 * d * r)            # encode U^T v and decode U z per boundary (B, Bu, D1, D2, D2c)
     gate = 0
     if arch.kind == "C":
         gate = n_bound * {"token": 2 * r * 2 * r + 6 * r, "const": 4 * r, "scale": 2 * r * r + 6 * r}[arch.gate]

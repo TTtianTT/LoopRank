@@ -1,0 +1,14 @@
+JOB 87779 l4-pytest on node01 start 2026-12-20T11:42:44+08:00 (CPU only)
+GIT 170ebaf10a772edca195578828b8ff5886cb4a9d dirty=5
+CMD: scripts/v4_pytest.py
+........................................................................ [ 66%]
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+tests/test_v4.py::test_S21_each_kind_matches_its_formula[B]
+  /dataset1/zailong/workspace/LoopRank/tests/test_v4.py:45: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    return float((a - b).abs().max())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+109 passed, 1 warning in 28.13s
+END 2026-12-20T11:43:16+08:00
