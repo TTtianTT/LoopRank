@@ -1,0 +1,17 @@
+{
+ "name": "Bu256-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/Bu256-s0/final.pt",
+ "ckpt_sha256": "65a5819876d5a242b80e36d87fe100a5118a32452369828b80d0e2804ffa15bc",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "Bu",
+  "loops": 4,
+  "r": 256
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.5414871576111184,
+ "dev4_top1": 0.36833620334687733,
+ "eval_s": 1.259427547454834
+}

@@ -1,0 +1,17 @@
+{
+ "name": "S448-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/S448-s0/final.pt",
+ "ckpt_sha256": "d7f8335456dcda76b0ba214266c2ae106c22126197e8efc0647b01ac107c07a2",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 448
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.5558873435613028,
+ "dev4_top1": 0.3668657706474114,
+ "eval_s": 1.2223842144012451
+}

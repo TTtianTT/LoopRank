@@ -1,0 +1,17 @@
+{
+ "name": "D2-64-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/screen/D2-64-s0/final.pt",
+ "ckpt_sha256": "b9bcfd8323627ab54e84a5580f5bc89969b1da1a41eb7a65f9baffa9df31565d",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "D2",
+  "loops": 4,
+  "r": 64
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.6571801118029503,
+ "dev4_top1": 0.3553867433098906,
+ "eval_s": 1.2355403900146484
+}

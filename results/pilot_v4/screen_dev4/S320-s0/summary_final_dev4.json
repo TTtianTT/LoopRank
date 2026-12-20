@@ -1,0 +1,17 @@
+{
+ "name": "S320-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/S320-s0/final.pt",
+ "ckpt_sha256": "81b0851e9398600f6a4f3702f62bd09c4205b442d7ed952ae2ae5901eaed6651",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 320
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.547761725159812,
+ "dev4_top1": 0.36779095211544127,
+ "eval_s": 1.2414350509643555
+}

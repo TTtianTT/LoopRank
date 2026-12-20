@@ -1,0 +1,17 @@
+{
+ "name": "B16-s1",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B16-s1/final.pt",
+ "ckpt_sha256": "a19f5ec4f7b8e3448226bcf905db811e37bbd889d0d662df2ea3a592672a29a7",
+ "hash_verified": false,
+ "step": 15360,
+ "arch": {
+  "kind": "B",
+  "loops": 4,
+  "r": 16
+ },
+ "seed": 1,
+ "tag": "final",
+ "dev4_nll": 3.0770884420870406,
+ "dev4_top1": 0.41766038960305507,
+ "eval_s": 1.1953494548797607
+}

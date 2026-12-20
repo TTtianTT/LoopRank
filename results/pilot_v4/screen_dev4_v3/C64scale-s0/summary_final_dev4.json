@@ -1,0 +1,18 @@
+{
+ "name": "C64scale-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/screen/C64scale-s0/final.pt",
+ "ckpt_sha256": "b71beb3075eaf9da0f8aebdd8e2d70b34bffd23431cf7142208790f1e3322d5d",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "C",
+  "loops": 4,
+  "r": 64,
+  "gate": "scale"
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.5449089025843548,
+ "dev4_top1": 0.3675619671350077,
+ "eval_s": 1.3174331188201904
+}

@@ -1,0 +1,17 @@
+{
+ "name": "S64-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/S64-s0/final.pt",
+ "ckpt_sha256": "74d7e1b91c8eeeec664b14cf25804c8d1c7a4f5881c6c69454b3e5a873a4cafb",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 64
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.5577497441601365,
+ "dev4_top1": 0.36615109106722404,
+ "eval_s": 1.2657551765441895
+}

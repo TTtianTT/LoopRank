@@ -1,0 +1,17 @@
+{
+ "name": "S32-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/S32-s0/final.pt",
+ "ckpt_sha256": "03836c5587f338f5c195fbb5871f63cf0c47ad4a5313818149cbb3ebe4ad0f9a",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 32
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.5586404498241855,
+ "dev4_top1": 0.36597858220304086,
+ "eval_s": 1.327751636505127
+}

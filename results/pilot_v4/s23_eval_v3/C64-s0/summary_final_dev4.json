@@ -1,0 +1,18 @@
+{
+ "name": "C64-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/C64-s0/final.pt",
+ "ckpt_sha256": "157e1ed3666c75bbf955a5558c54ef4de6814afd1c93e7249f01e3a4b7f0b03b",
+ "hash_verified": false,
+ "step": 15360,
+ "arch": {
+  "kind": "C",
+  "loops": 4,
+  "r": 64,
+  "gate": "token"
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.058260268757996,
+ "dev4_top1": 0.4199071121913452,
+ "eval_s": 1.248162031173706
+}

@@ -1,0 +1,17 @@
+{
+ "name": "B256-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/B256-s0/final.pt",
+ "ckpt_sha256": "cb3958087823355ea0603fbff19e620f5277c020164b291a92dd9da8086efcd1",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "B",
+  "loops": 4,
+  "r": 256
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev4_nll": 3.543762342618944,
+ "dev4_top1": 0.36810927204339833,
+ "eval_s": 1.2460484504699707
+}

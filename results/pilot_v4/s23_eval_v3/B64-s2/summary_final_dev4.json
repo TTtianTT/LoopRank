@@ -1,0 +1,17 @@
+{
+ "name": "B64-s2",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B64-s2/final.pt",
+ "ckpt_sha256": "db5c16aa8e458ed596f18fed9445115b015dd718400a800042ae90dcb034f37b",
+ "hash_verified": false,
+ "step": 15360,
+ "arch": {
+  "kind": "B",
+  "loops": 4,
+  "r": 64
+ },
+ "seed": 2,
+ "tag": "final",
+ "dev4_nll": 3.058717055971381,
+ "dev4_top1": 0.419390612437273,
+ "eval_s": 1.2013137340545654
+}
