@@ -209,7 +209,9 @@ def main():
     names = list(ARCHS)
     lm = LMConfig()
     out = {"device": torch.cuda.get_device_name(), "torch": torch.__version__, "rounds": a.rounds, "archs": {},
-           "note": "median over rounds of per-round medians; range = [min, max] over rounds; interleaved order"}
+           "note": "median over rounds of per-round medians; range = [min, max] over rounds; interleaved order. "
+                   "*_peak_gb includes every resident model + optimizer (same offset for all archs); "
+                   "*_peak_above_resident_gb is the step's own transient memory (activations, grads, workspaces)."}
     models, opts = {}, {}
     g = torch.Generator().manual_seed(0)
     X = {bs: torch.randint(0, lm.vocab, (bs, 512), generator=g).to(dev) for bs in (1, 8, 64, 256)}
@@ -261,16 +263,22 @@ def main():
         order = [names[i] for i in rng.permutation(len(names))]
         for n in order:
             r = meas[n]
+            torch.cuda.synchronize()
+            resident = torch.cuda.memory_allocated()     # all 7 models + optimizer states stay resident
             torch.cuda.reset_peak_memory_stats()
             dt = sync_time(lambda: train_step(n), 10)
             r.setdefault("train_tokens_per_s", []).append(128 * 512 / dt)
             r.setdefault("train_peak_gb", []).append(torch.cuda.max_memory_allocated() / 2**30)
+            r.setdefault("train_peak_above_resident_gb", []).append((torch.cuda.max_memory_allocated() - resident) / 2**30)
             for bs, reps in ((1, 50), (8, 30), (64, 15), (256, 6)):
+                torch.cuda.synchronize()
+                resident = torch.cuda.memory_allocated()
                 torch.cuda.reset_peak_memory_stats()
                 dt = sync_time(lambda: fwd(n, bs), reps)
                 r.setdefault(f"fwd_bs{bs}_ms", []).append(1000 * dt)
                 r.setdefault(f"fwd_bs{bs}_tokens_per_s", []).append(bs * 512 / dt)
                 r.setdefault(f"fwd_bs{bs}_peak_gb", []).append(torch.cuda.max_memory_allocated() / 2**30)
+                r.setdefault(f"fwd_bs{bs}_peak_above_resident_gb", []).append((torch.cuda.max_memory_allocated() - resident) / 2**30)
         print(f"round {rd} done", flush=True)
     for n in names:
         out["archs"][n]["timing"] = {k: {"median": float(np.median(v)), "range": [float(min(v)), float(max(v))], "per_round": v}
@@ -338,7 +346,7 @@ def main():
     for n in names:
         t = out["archs"][n]["timing"]
         print(f"{n:11s} train {t['train_tokens_per_s']['median']:9.0f} tok/s  fwd64 {t['fwd_bs64_tokens_per_s']['median']:9.0f}  "
-              f"bs1 {t['fwd_bs1_ms']['median']:.2f} ms  train peak {t['train_peak_gb']['median']:.2f} GB  "
+              f"bs1 {t['fwd_bs1_ms']['median']:.2f} ms  train peak+ {t['train_peak_above_resident_gb']['median']:.2f} GB  "
               f"boundary {out['archs'][n]['boundary_op_ms']:.3f} ms", flush=True)
 
 

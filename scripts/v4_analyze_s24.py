@@ -86,7 +86,7 @@ def descriptive(runs, sel):
     names = [n for n in runs if runs[n]]
     for n in names:
         for s, r in runs[n].items():
-            if r.get("status") != "COMPLETED":
+            if not r or r.get("status") != "COMPLETED":
                 continue
             out["curves"][f"{n}-s{s}"] = [{"tokens": e["tokens"], "tag": e["tag"], "dev4_nll": e.get("dev4_nll"),
                                            "dev3_nll": e.get("dev3_nll"), "train_s": e["train_s"],
@@ -111,7 +111,7 @@ def descriptive(runs, sel):
     for n in names:
         if n == "A4":
             continue
-        pts = {}
+        pts, phases = {}, {}
         for s in SEEDS:
             ra, rx = runs.get("A4", {}).get(s), runs[n].get(s)
             if not ra or not rx or ra.get("status") != "COMPLETED" or rx.get("status") != "COMPLETED":
@@ -120,8 +120,12 @@ def descriptive(runs, sel):
             for e in rx["evals"]:
                 k = (e["tokens"], e["tag"])
                 if k in ea and "dev4_nll" in e:
-                    pts.setdefault(f"{e['tokens']}|{e['tag']}", []).append(float(np.expm1(e["dev4_nll"] - ea[k]["dev4_nll"])))
-        out["rel_vs_A4"][n] = {k: {"per_seed": v, "mean": float(np.mean(v))} for k, v in pts.items()}
+                    kk = f"{e['tokens']}|{e['tag']}"
+                    pts.setdefault(kk, []).append(float(np.expm1(e["dev4_nll"] - ea[k]["dev4_nll"])))
+                    phases[kk] = ("decay" if e["step"] > rx["decay_start"] else "stable",
+                                  "decay" if ea[k]["step"] > ra["decay_start"] else "stable")
+        out["rel_vs_A4"][n] = {k: {"per_seed": v, "mean": float(np.mean(v)), "phase_x": phases[k][0], "phase_A4": phases[k][1]}
+                               for k, v in pts.items()}
     # equal FLOPs / equal measured GPU time against the matched A3-FM (stable-phase interpolation only)
     fm = sel.get("fm_name")
     for n in names:
@@ -144,7 +148,7 @@ def descriptive(runs, sel):
         out["equal_flops"][f"{n} vs {fm}"] = {k: {"per_seed": v, "mean": float(np.mean(v))} for k, v in ef.items()}
         out["equal_gpu_time"][f"{n} vs {fm}"] = {k: {"per_seed": v, "mean": float(np.mean(v))} for k, v in eg.items()}
     # targets: the seed-mean A4 stable-phase dev4 NLL at 1B and 2B tokens
-    a4 = [runs["A4"][s] for s in SEEDS if runs.get("A4", {}).get(s, {}).get("status") == "COMPLETED"]
+    a4 = [runs["A4"][s] for s in SEEDS if (runs.get("A4", {}).get(s) or {}).get("status") == "COMPLETED"]
     for tt in (1_000_000_000, 2_000_000_000):
         vals = [interp_log([c[0] for c in stable_curve(r)], [c[1] for c in stable_curve(r)], tt) for r in a4]
         vals = [v for v in vals if v is not None]

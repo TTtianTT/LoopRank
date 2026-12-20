@@ -22,3 +22,5 @@ submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	depende
 2026-12-21T02:29:27+08:00	88251	l4-figs23	0	00:10:00	da900d7befc9627a2f343b4347927eb6d45b7789	2			scripts/v4_figures.py fig02 fig03	logs/slurm-l4-figs23-88251.out
 2026-12-21T02:30:18+08:00	88252	l4-figs23b	0	00:10:00	da900d7befc9627a2f343b4347927eb6d45b7789	8			scripts/v4_figures.py fig02 fig03	logs/slurm-l4-figs23b-88252.out
 2026-12-21T02:31:13+08:00	88253	l4-figs23c	0	00:10:00	da900d7befc9627a2f343b4347927eb6d45b7789	8			scripts/v4_figures.py fig02	logs/slurm-l4-figs23c-88253.out
+2026-12-21T02:33:29+08:00	88254	l4-an-s24-smoke	0	00:10:00	25f680f6b79ab6abb0a62490d2b1ee387fc09a35	1			scripts/v4_analyze_s24.py	logs/slurm-l4-an-s24-smoke-88254.out
+2026-12-21T02:34:24+08:00	88255	l4-an-s24-smoke2	0	00:10:00	25f680f6b79ab6abb0a62490d2b1ee387fc09a35	3			scripts/v4_analyze_s24.py	logs/slurm-l4-an-s24-smoke2-88255.out
