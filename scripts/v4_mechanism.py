@@ -352,6 +352,7 @@ def gradients(m, grp, es, n_batches=8, bs=32, seed=11):
             nl = [n for n in names if layer_of[n] == L]
             Gl = [flat(g, nl) for g in per]
             res["cos_layer"].setdefault(L, []).append([[cos(Gl[i], Gl[j]) for j in range(T)] for i in range(T)])
+            res.setdefault("norm_layer", {}).setdefault(L, []).append([float(g.double().norm()) for g in Gl])
         emb_g = m.emb.weight.grad
         res["emb_grad_norm"].append(float(emb_g.norm()) if emb_g is not None else None)
         # reference total gradient (ordinary backward, same batch) for the sum check
@@ -396,6 +397,7 @@ def gradients(m, grp, es, n_batches=8, bs=32, seed=11):
     out["cos_sd"] = np.std(res["cos"], 0).tolist()
     out["norm_mean"] = np.mean(res["norm"], 0).tolist()
     out["cos_layer_mean"] = {L: np.mean(v, 0).tolist() for L, v in res["cos_layer"].items()}
+    out["norm_layer_mean"] = {L: np.mean(v, 0).tolist() for L, v in res["norm_layer"].items()}
     out["sum_check_rel"] = res["sum_check_rel"]
     out["rerun_noise_rel"] = res.get("rerun_noise_rel")
     out["emb_grad_norm_mean"] = float(np.mean([v for v in res["emb_grad_norm"] if v is not None])) if any(res["emb_grad_norm"]) else None

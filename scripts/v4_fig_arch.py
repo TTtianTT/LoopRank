@@ -63,13 +63,13 @@ rows = [("A4", "x_next = y", "all d channels recur (standard looped LM)", 0),
         ("D_r", "x_next = b + P(y − b),  U fixed Haar", "random fixed subspace", "0 trainable"),
         ("S_r  (new)", "x_next = concat(x[:d−r], y[d−r:])", "fixed coordinate split: last r channels recur", "0 params"),
         ("D1_r / D2_r legacy / D2c_r", "b + Py  /  P(y − b)  /  Py", "anchor ablations (v3 D2 was P(y − b): erratum)", r"+d·r params")]
-y = 6.45
-ax.text(0.2, y + 0.35, "architecture", fontsize=8.5, color=MUTED)
-ax.text(3.6, y + 0.35, "boundary rule", fontsize=8.5, color=MUTED)
-ax.text(8.0, y + 0.35, "meaning", fontsize=8.5, color=MUTED)
-ax.text(13.3, y + 0.35, "interface", fontsize=8.5, color=MUTED)
+y = 6.5
+ax.text(0.2, y + 0.05, "architecture", fontsize=8.5, color=MUTED)
+ax.text(3.6, y + 0.05, "boundary rule", fontsize=8.5, color=MUTED)
+ax.text(8.0, y + 0.05, "meaning", fontsize=8.5, color=MUTED)
+ax.text(13.3, y + 0.05, "interface", fontsize=8.5, color=MUTED)
 for name, rule, meaning, extra in rows:
-    y -= 0.95
+    y -= 0.85
     ax.text(0.2, y, name, fontsize=9, color=INK, weight="bold" if name.startswith("S_r") else "normal", va="center")
     ax.text(3.6, y, rule, fontsize=9, color=INK, family="DejaVu Sans Mono", va="center")
     ax.text(8.0, y, meaning, fontsize=8.5, color=INK, va="center")
