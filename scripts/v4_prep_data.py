@@ -51,7 +51,20 @@ CROSS_TARGET = 1_000_000
 TRAIN3_SHA = json.loads((ROOT / "manifests" / "pilot_v3" / "data_manifest.json").read_text())["sets"]["train3"]["sha256"]
 
 
+_E = None          # sorted unique eval 13-gram hashes, shared with the scan workers by fork (copy-on-write)
+
+
+def _scan_chunk(args):
+    path, s, e = args
+    tr = np.memmap(path, dtype=np.uint16, mode="r")
+    hh = ngram_hashes(np.asarray(tr[s: min(len(tr), e + NGRAM - 1)]))
+    k = np.searchsorted(_E, hh)
+    k[k == len(_E)] = 0
+    return np.unique(k[_E[k] == hh])
+
+
 def main():
+    global _E
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch", type=int, default=20000)
     ap.add_argument("--limit-docs", type=int, default=0, help="debug only (per new shard)")
@@ -195,18 +208,22 @@ def main():
     eval_docs["cross4"] = [a for _, a in c4_cand]
     per_doc_h = {name: [np.unique(ngram_hashes(a)) for a in docs] for name, docs in eval_docs.items()}
     E = np.unique(np.concatenate([h for v in per_doc_h.values() for h in v]))
+    _E = E
     found = np.zeros(len(E), bool)
-    CH = 64_000_000
+    CH = 32_000_000
+    import multiprocessing as mp
+    tasks = []
     for src in (tr3, tr_path):
-        tr = np.memmap(src, dtype=np.uint16, mode="r")
-        for s in range(0, len(tr), CH):
-            hh = ngram_hashes(np.asarray(tr[s: min(len(tr), s + CH + NGRAM - 1)]))
-            k = np.searchsorted(E, hh)
-            k[k == len(E)] = 0
-            hit = E[k] == hh
-            found[k[hit]] = True
-        print(f"  13-gram scan of {src.name} done ({time.time() - t0:.0f}s)", flush=True)
-        del tr
+        n = len(np.memmap(src, dtype=np.uint16, mode="r"))
+        tasks += [(str(src), s, min(n, s + CH)) for s in range(0, n, CH)]
+    nproc = max(1, min(16, int(os.environ.get("SLURM_CPUS_PER_TASK", "8")) // 2))
+    with mp.get_context("fork").Pool(nproc) as pool:
+        for i, idx in enumerate(pool.imap_unordered(_scan_chunk, tasks)):
+            found[idx] = True
+            if (i + 1) % 20 == 0:
+                print(f"  13-gram scan {i + 1}/{len(tasks)} chunks ({time.time() - t0:.0f}s)", flush=True)
+    print(f"  13-gram scan of train3 + train4_ext done, {len(tasks)} chunks x {CH:,} tokens, {nproc} procs "
+          f"({time.time() - t0:.0f}s)", flush=True)
     overlap, keep = {}, {}
     for name, hs in per_doc_h.items():
         frac = np.array([found[np.searchsorted(E, h)].mean() if len(h) else 0.0 for h in hs])

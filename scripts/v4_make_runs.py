@@ -74,7 +74,7 @@ def main():
             out.append(write("screen", f"{n}{a.name_suffix}-s0", base(arch=ARCH[n], seed=0, eval_sets=ev_sets)))
     elif a.what == "s23":
         for n in a.archs.split(","):
-            out.append(write("s23", f"{n}-s{a.seed}", base(arch=ARCH[n], seed=a.seed, steps=15360, log_every=50,
+            out.append(write("s23", f"{n}-s{a.seed}", base(arch=ARCH[n], seed=a.seed, steps=15360, log_every=50, eval_sets=ev_sets,
                                                          eval_tokens_m=[50, 100, 200, 300, 500, 750])))
     elif a.what == "s24":
         ev = [100, 250, 500, 750, 1000, 1500, 2000, 2500]

@@ -342,3 +342,10 @@ v3 实测（B300，编译）：A4 约 715k token/s；1B token 的 4 轮运行约
   - 冻结的 screening：`configs/pilot_v4/runs/screen/*.json`，即 §4.4 的 18 个新运行，与 v3 screening 配置逐字段相同（`scripts/v4_make_runs.py screen`，除 v4 的记录字段外与 `configs/pilot_v3/runs/screen/B256-s0.json` 无差异）。
   - 评测集的实施细节：完整数据准备尚未完成（dev4 未生成），为了不让 GPU 空闲，screening 训练中只评测 dev3（与 v3 screening 相同）。训练结束后，用同一个脚本 `scripts/v4_eval.py` 在 dev4 上评测全部 screening 最终 checkpoint（18 个新运行与复用的 v3 运行），**Stage 22 的选择统计以 dev4 为准**，dev3 曲线只用于样本效率的描述。
   - 执行：两条单卡链，各 9 个运行（链 1：S16–S448；链 2：D256、D2c-64、D2c-256、D1-256、D2-256、S256-first、S256-interleave、Bu256、B256 重跑），time limit 各 45 min。
+- **R2（2026-12-20 13:10，Stage 23 提交时，任何 Stage 23 结果之前）**：
+  - 修订时已看到的数据：Stage 22 的 18 个 100M 运行已完成，**只看过它们在 dev3 上的最终 NLL 与吞吐**（训练日志里打印的）。没有看过任何 dev4、confirm4、cross4 结果，也没有看过任何 Stage 23 结果。
+  - Stage 23 的矩阵与 R0 §5 相同，没有因为 screening 调整：S256 与 D256 各用种子 0–2，S128 与 S384 各用种子 0，共 8 个 1B 运行。配置是 `configs/pilot_v4/runs/s23/*.json`，与 v3 Stage 18 的 `B256-s{0,1,2}` 相比，只有 arch 和 v4 的记录字段不同。
+  - 数据集的执行细节与 R1 相同：训练时只评测 dev3；dev4 在训练结束后由 `scripts/v4_eval.py` 对最终 checkpoint 评测，新运行与复用的 v3 运行（A4、A3、A3-FM、A2、B256、B64、B16、D64、C64，各三个种子）用同一份代码。
+  - 选择规则（§5.3）不变：只看 dev4 上三个种子均值的 relPPL(S256 vs B256)。
+  - 分析脚本先写好再看结果：`scripts/v4_analyze_screen.py` 与 `scripts/v4_analyze_s23.py`。统计方法在 `src/looprank/pretrain/stats4.py`：文档级配对 bootstrap，基于种子平均后的逐文档 NLL；每个种子的配对差与 t 区间单独报告；对 S256 vs B256 做 TOST，界为 ±0.5% 和 ±1%。
+  - 提交队列 `scripts/slurm/v4_s23_queue.sh`：链 A 跑 S256 和 D256 的种子 0/1；链 B 等数据作业 87808 完成后，先做 dev4 评测，再跑 S256-s2、D256-s2、S128、S384。
