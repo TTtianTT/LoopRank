@@ -60,11 +60,11 @@ def build(name, compile_=True):
 class Cached:
     """Per-(loop, layer) KV cache decoding for LoopLM (eager). Position-wise boundaries make this exact."""
 
-    def __init__(self, m: LoopLM, B, maxlen):
+    def __init__(self, m: LoopLM, B, maxlen, dtype=torch.bfloat16):
         c = m.cfg
         self.m, self.B = m, B
         T = m.arch.loops
-        self.K = torch.zeros(T, c.n_layers, B, c.n_heads, maxlen, c.head_dim, device=dev, dtype=torch.bfloat16)
+        self.K = torch.zeros(T, c.n_layers, B, c.n_heads, maxlen, c.head_dim, device=dev, dtype=dtype)
         self.V = torch.zeros_like(self.K)
         self.U = m.U().detach() if m.U_raw is not None and m.arch.r > 0 else None
 
@@ -139,6 +139,89 @@ def decode(m, B, prefill=128, steps=128, check=False):
     return out
 
 
+@torch.no_grad()
+def decode_exact_fp32(m, B=2, prefill=16, steps=8):
+    """fp32, no autocast: teacher-forced cached decoding (prefill, then one token per step) vs the model's own eager
+    full forward on the same ids. Isolates cache / reimplementation errors from bf16 rounding."""
+    g = torch.Generator().manual_seed(2)
+    ids = torch.randint(0, m.cfg.vocab, (B, prefill + steps), generator=g).to(dev)
+    sf = m.stack_fn
+    m.stack_fn = m.stack                             # eager reference
+    try:
+        lf, _ = m(ids)
+    finally:
+        m.stack_fn = sf
+    cache = Cached(m, B, prefill + steps, dtype=torch.float32)
+    outs = [cache.step(ids[:, :prefill], 0)]
+    for s in range(steps):
+        outs.append(cache.step(ids[:, prefill + s:prefill + s + 1], prefill + s))
+    lc = torch.cat(outs, 1)
+    lf = lf[:, :lc.shape[1]]
+    return {"max_rel_diff_fp32": float(((lc - lf).norm(dim=-1) / lf.norm(dim=-1)).max()),
+            "top1_agree_fp32": float((lc.argmax(-1) == lf.argmax(-1)).float().mean()),
+            "positions_checked": int(lc.shape[1])}
+
+
+def event_breakdown(m, opt, Xtr, reps=5):
+    """CUDA-event timing of one training step's parts (fallback when CUPTI / torch.profiler has no device events):
+    forward split into shared-block calls F, boundary ops, U = QR(Ũ) and the rest (embedding, logits, loss);
+    backward, clip, optimizer, retraction as wholes. Median over reps (after one warm rep), in ms."""
+    m.train()
+    ev = []
+
+    def wrap(fn, key):
+        def w(*args, **kw):
+            s, e = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            s.record()
+            out = fn(*args, **kw)
+            e.record()
+            ev.append((key, s, e))
+            return out
+        return w
+    keys = ("F", "boundary", "U")
+    for k in keys:
+        object.__setattr__(m, k, wrap(getattr(m, k), {"F": "block_F", "boundary": "boundary", "U": "U_qr"}[k]))
+    acc = {}
+    try:
+        for i in range(reps + 1):
+            ev.clear()
+            E = {k: (torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True))
+                 for k in ("step", "fwd", "bwd", "clip", "opt", "retract")}
+            E["step"][0].record()
+            E["fwd"][0].record()
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                loss, _, _ = m(Xtr[:, :-1], Xtr[:, 1:])
+            E["fwd"][1].record()
+            E["bwd"][0].record()
+            loss.backward()
+            E["bwd"][1].record()
+            E["clip"][0].record()
+            torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
+            E["clip"][1].record()
+            E["opt"][0].record()
+            opt.step()
+            opt.zero_grad(set_to_none=True)
+            E["opt"][1].record()
+            E["retract"][0].record()
+            m.retract_()
+            E["retract"][1].record()
+            E["step"][1].record()
+            torch.cuda.synchronize()
+            if i == 0:
+                continue
+            rec = {k: s.elapsed_time(e) for k, (s, e) in E.items()}
+            for key, s, e in ev:
+                rec["fwd_" + key] = rec.get("fwd_" + key, 0.0) + s.elapsed_time(e)
+            rec["n_F_calls"], rec["n_boundary_calls"] = sum(k == "block_F" for k, _, _ in ev), sum(k == "boundary" for k, _, _ in ev)
+            rec["fwd_other"] = rec["fwd"] - sum(rec.get("fwd_" + k, 0.0) for k in ("block_F", "boundary", "U_qr"))
+            for k, v in rec.items():
+                acc.setdefault(k, []).append(v)
+    finally:
+        for k in keys:
+            m.__dict__.pop(k, None)
+    return {k: float(np.median(v)) for k, v in acc.items()}
+
+
 # ------------------------------------------------------------------------------------------------ profiler categories
 CATS = [("attention", ("flash", "fmha", "attention", "sdpa")),
         ("qr", ("geqr", "orgqr", "ormqr", "larf", "cusolver", "householder", "qr_")),
@@ -163,6 +246,8 @@ def profile_step(step):
         if t and t > 0:
             rows.append((e.key, float(t)))
     tot = sum(t for _, t in rows)
+    if tot == 0:
+        return {"error": "no CUDA device events recorded (CUPTI unavailable on this device/driver); see event_breakdown"}
     cats = {c: 0.0 for c, _ in CATS}
     cats["other"] = 0.0
     for k, t in rows:
@@ -296,7 +381,13 @@ def main():
                 Uq.sum().backward()
                 m.U_raw.grad = None
             out["archs"][n]["qr_fwd_bwd_ms"] = 1000 * sync_time(qr, 30)
-    # profiler (one training step each, after warmup)
+    # CUDA-event breakdown and fp32 decode exactness (do not need CUPTI)
+    for n in names:
+        out["archs"][n]["event_breakdown_train_step_ms"] = event_breakdown(models[n], opts[n], Xtr)
+        out["archs"][n]["decode_exact_fp32"] = decode_exact_fp32(models[n])
+        print(n, "breakdown", json.dumps({k: round(v, 3) for k, v in out["archs"][n]["event_breakdown_train_step_ms"].items()}),
+              "fp32-decode", json.dumps(out["archs"][n]["decode_exact_fp32"]), flush=True)
+    # profiler (one training step each, after warmup; needs CUPTI device events)
     for n in names:
         try:
             out["archs"][n]["profile_train_step"] = profile_step(lambda: train_step(n))
