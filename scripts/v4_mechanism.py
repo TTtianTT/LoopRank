@@ -32,13 +32,17 @@ from looprank.pretrain.train import RES4  # noqa: E402
 dev = "cuda"
 
 
+def ac():
+    return torch.autocast(dev, dtype=torch.bfloat16)
+
+
 def load(ckpt, compile_=True):
     sd = torch.load(ckpt, map_location="cpu", weights_only=False)
     cfg = sd["cfg"]
     m = LoopLM(LMConfig(**cfg["lm"]), ArchConfig(**cfg["arch"]), seed=cfg["seed"])
     m.load_state_dict(sd["model"])
     m = m.to(dev).eval()
-    if compile_:
+    if compile_ and dev == "cuda":
         m.stack_fn = torch.compile(m.stack, dynamic=False)
     return m
 
@@ -123,7 +127,7 @@ def collect_stats(m, grp, es, bs=64, max_windows=4000, seed=0):
         def hook(t, st, info):
             cap[t] = st.float()
             return st
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with ac():
             m(x, bhook=hook)
         cnt += valid.sum(0).double()
         for t in (1, 2):
@@ -143,6 +147,9 @@ def collect_stats(m, grp, es, bs=64, max_windows=4000, seed=0):
     return {"posmean": means, "bank": bank, "filled": filled, "n_windows": int(len(order))}
 
 
+# I12 donor position for every position p >= 1: a fixed uniformly drawn earlier position p - k, k in [1, p]
+EARLIER = torch.from_numpy(np.array([0] + [p - np.random.default_rng(1000 + p).integers(1, p + 1) for p in range(1, 512)]))
+
 INTERV = ["I1_static_zero", "I2_dyn_zero", "I3_static_posmean", "I4_dyn_posmean", "I5_static_shuffle", "I6_dyn_shuffle",
           "I7_static_from_block", "I8_dyn_keep_prev", "I8b_dyn_reset_h1", "I9_static_randnorm", "I10_dyn_randnorm",
           "I9e_static_add_equal_energy", "I10e_dyn_add_equal_energy", "I11s_static_same_token", "I11d_dyn_same_token",
@@ -155,8 +162,7 @@ def make_hook(name, where, grp, stats, x_ids, valid, gen, rec):
     Bn, n = x_ids.shape
     donor_rows = valid_donor_rows(valid)
     pos = torch.arange(n, device=dev)
-    kk = torch.from_numpy(np.array([0] + [np.random.default_rng(1000 + p).integers(1, p + 1) for p in range(1, n)])).to(dev)
-    earlier = (pos - kk).clamp_min(0)
+    earlier = EARLIER[:n].to(dev)
 
     def hook(t, st, info):
         if t not in where:
@@ -230,7 +236,7 @@ def interventions(m, grp, stats, es, bs=64, max_windows=None):
         k = len(x)
         valid = y >= 0
         dmap = es.doc_of[s:s + k]
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with ac():
             lg0, _ = m(x, bhook=lambda t, st, info: st)
         lp0 = torch.log_softmax(lg0.float(), -1)
         ntok += int(valid.sum())
@@ -240,7 +246,7 @@ def interventions(m, grp, stats, es, bs=64, max_windows=None):
             else:
                 iv, w = name.split("@")
                 hook = make_hook(iv, WH[w], grp, stats, x, valid, gen, recs[name])
-                with torch.autocast("cuda", dtype=torch.bfloat16):
+                with ac():
                     lg, _ = m(x, bhook=hook)
                 lp = torch.log_softmax(lg.float(), -1)
             tok_nll = Fn.nll_loss(lp.view(-1, lp.shape[-1]), y.view(-1), ignore_index=-100, reduction="none").view(y.shape)
@@ -272,7 +278,7 @@ def linear_cka(X, Y):
 def representation(m, grp, es, n_windows=64, n_tok=8192, seed=3):
     x, y = es.X[:n_windows].to(dev), es.Y[:n_windows].to(dev)
     valid = y >= 0
-    with torch.autocast("cuda", dtype=torch.bfloat16):
+    with ac():
         h, tr = m.hidden(x, trace=True, bhook=lambda t, st, info: st)
     T = m.arch.loops
     hs = [tr[f"h{t}"].float() for t in range(1, T + 1)]
@@ -336,7 +342,7 @@ def gradients(m, grp, es, n_batches=8, bs=32, seed=11):
         idx = idx_all[bi * bs:(bi + 1) * bs]
         x, y = es.X[idx].to(dev), es.Y[idx].to(dev)
         m.zero_grad(set_to_none=True)
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with ac():
             loss, per = per_call_grads(m, x, y)
         G = [flat(g, names) for g in per]
         T = len(G)
@@ -350,11 +356,17 @@ def gradients(m, grp, es, n_batches=8, bs=32, seed=11):
         res["emb_grad_norm"].append(float(emb_g.norm()) if emb_g is not None else None)
         # reference total gradient (ordinary backward, same batch) for the sum check
         m.zero_grad(set_to_none=True)
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with ac():
             l2, _, _ = m(x, y)
         l2.backward()
-        tot = flat({n: p.grad for n, p in m.stack.named_parameters()}, names)
-        res["sum_check_rel"].append(float((sum(G) - tot).norm() / tot.norm()))
+        tot = flat({n: p.grad for n, p in m.stack.named_parameters()}, names).double()
+        res["sum_check_rel"].append(float((sum(g.double() for g in G) - tot).norm() / tot.norm()))
+        m.zero_grad(set_to_none=True)                # rerun noise of the ordinary backward (same batch)
+        with ac():
+            l2b, _, _ = m(x, y)
+        l2b.backward()
+        tot2 = flat({n: p.grad for n, p in m.stack.named_parameters()}, names).double()
+        res.setdefault("rerun_noise_rel", []).append(float((tot2 - tot).norm() / tot.norm()))
         # boundary-state gradients split by group
         m.zero_grad(set_to_none=True)
         leaves = {}
@@ -369,7 +381,7 @@ def gradients(m, grp, es, n_batches=8, bs=32, seed=11):
 
             def h1(t, st, info, t0=t0):
                 return hook(t, st, info) if t == t0 else st
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with ac():
                 l3, _, _ = m(x, y, bhook=h1)
             l3.backward()
             gs, gd = grp.split(leaves[t0].grad.float())
@@ -385,6 +397,7 @@ def gradients(m, grp, es, n_batches=8, bs=32, seed=11):
     out["norm_mean"] = np.mean(res["norm"], 0).tolist()
     out["cos_layer_mean"] = {L: np.mean(v, 0).tolist() for L, v in res["cos_layer"].items()}
     out["sum_check_rel"] = res["sum_check_rel"]
+    out["rerun_noise_rel"] = res.get("rerun_noise_rel")
     out["emb_grad_norm_mean"] = float(np.mean([v for v in res["emb_grad_norm"] if v is not None])) if any(res["emb_grad_norm"]) else None
     out["bound_grad"] = {k: {kk: float(np.mean([b[k][kk] for b in res["bound_grad"]])) for kk in res["bound_grad"][0][k]}
                          for k in res["bound_grad"][0]}
@@ -401,7 +414,15 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-windows", type=int, default=None)
     ap.add_argument("--freeze", default=None, help="verify checkpoint sha256 against this freeze file")
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--bs", type=int, default=64)
+    ap.add_argument("--stat-windows", type=int, default=4000)
+    ap.add_argument("--grad-batches", type=int, default=8)
+    ap.add_argument("--grad-bs", type=int, default=32)
+    ap.add_argument("--repr-windows", type=int, default=64)
     a = ap.parse_args()
+    global dev
+    dev = a.device
     out_dir = RES4 / a.out
     out_dir.mkdir(parents=True, exist_ok=True)
     cache = ROOT / "cache" / "pilot_v4" / "mech" / a.out
@@ -423,21 +444,22 @@ def main():
         if a.what in ("interv", "all"):
             m = load(ckpt)
             grp = Groups(m)
-            stats = collect_stats(m, grp, st)
+            stats = collect_stats(m, grp, st, bs=a.bs, max_windows=a.stat_windows)
             res["stats_windows"] = stats["n_windows"]
-            r, nll = interventions(m, grp, stats, es, max_windows=a.max_windows)
+            r, nll = interventions(m, grp, stats, es, bs=a.bs, max_windows=a.max_windows)
             res["interventions"] = r
             np.savez(cache / f"{name}_interv_perdoc.npz", ntok_doc=es.ntok_doc, **{k.replace("@", "__"): v for k, v in nll.items()})
             del m
         if a.what in ("repr", "all"):
             m = load(ckpt)
-            res["repr"] = representation(m, Groups(m), es)
+            res["repr"] = representation(m, Groups(m), es, n_windows=a.repr_windows)
             del m
         if a.what in ("grads", "all"):
             m = load(ckpt, compile_=False)
-            res["grads"] = gradients(m, Groups(m), st)
+            res["grads"] = gradients(m, Groups(m), st, n_batches=a.grad_batches, bs=a.grad_bs)
             del m
-        torch.cuda.empty_cache()
+        if dev == "cuda":
+            torch.cuda.empty_cache()
         res["elapsed_s"] = time.time() - t0
         (out_dir / f"{name}_{a.what}.json").write_text(json.dumps(res, indent=1, default=float))
         msg = {k: v for k, v in res.items() if k in ("name", "elapsed_s")}

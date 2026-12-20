@@ -45,7 +45,9 @@ def flat(gd: dict, names=None):
 
 
 def cos(a: torch.Tensor, b: torch.Tensor):
-    return float((a @ b) / (a.norm() * b.norm()).clamp_min(1e-30))
+    """float64 (float32 matmul may run in TF32 / bf16 under set_float32_matmul_precision("high"/"medium"))."""
+    a, b = a.double(), b.double()
+    return float((a @ b) / (a.norm() * b.norm()).clamp_min(1e-300))
 
 
 def stiefel_tangent(U: torch.Tensor, G: torch.Tensor):

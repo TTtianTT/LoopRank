@@ -1,0 +1,184 @@
+{
+ "tokenizer": {
+  "file": "data/raw/tok_llama2_32k/tokenizer.json",
+  "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e",
+  "same_as_v3": true
+ },
+ "sources": {
+  "002_00000.parquet": {
+   "sha256": "547ae182d132c9f06b6ce63149567208ea9f57630bfd9b1a2938e504f0c9ebd7",
+   "hf_lfs_oid": "547ae182d132c9f06b6ce63149567208ea9f57630bfd9b1a2938e504f0c9ebd7",
+   "sha256_matches_hf": true,
+   "dataset": "HuggingFaceFW/fineweb-edu sample/10BT",
+   "bytes": 2151796315,
+   "n_docs": 727000
+  },
+  "003_00000.parquet": {
+   "sha256": "22184e6eb25759ddd97783751ffc73e1705dfa2542e630dae1f2a8bac8ee6ddb",
+   "hf_lfs_oid": "22184e6eb25759ddd97783751ffc73e1705dfa2542e630dae1f2a8bac8ee6ddb",
+   "sha256_matches_hf": true,
+   "dataset": "HuggingFaceFW/fineweb-edu sample/10BT",
+   "bytes": 2152437524,
+   "n_docs": 734000
+  },
+  "004_00000.parquet": {
+   "sha256": "33557ddd87a07a4ae6fcaf7a4789c7b484e5cc0c273ca12a65b74200e6d8748b",
+   "hf_lfs_oid": "33557ddd87a07a4ae6fcaf7a4789c7b484e5cc0c273ca12a65b74200e6d8748b",
+   "sha256_matches_hf": true,
+   "dataset": "HuggingFaceFW/fineweb-edu sample/10BT",
+   "bytes": 2152338550,
+   "n_docs": 745000
+  },
+  "c4-validation.00001-of-00008.json.gz": {
+   "sha256": "db4c23d7a336032de37dfe2f3ed39653c8afd94004d4e8d9c73c03222299292c",
+   "hf_lfs_oid": "db4c23d7a336032de37dfe2f3ed39653c8afd94004d4e8d9c73c03222299292c",
+   "sha256_matches_hf": true,
+   "dataset": "allenai/c4 en validation shard 1 (cross3 used shard 0)",
+   "n_docs": 45576
+  }
+ },
+ "rules": {
+  "split_seed": 202612204,
+  "eval_doc_len": [
+   64,
+   8192
+  ],
+  "targets": {
+   "dev4": 1000000,
+   "confirm4": 2000000,
+   "stat4": 2000000
+  },
+  "cross_target": 1000000,
+  "ngram": 13,
+  "near_dup_max_overlap": 0.5,
+  "dedup": "blake2b-128 of lower-cased, whitespace-collapsed text; a new document is dropped if the hash occurs in shards 000/001 (all v3 documents) or earlier in 002-004; evaluation candidates must have no copy anywhere"
+ },
+ "train3": {
+  "file": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16",
+  "sha256": "081da5ef279914c7aa6c77dea1d3765665d883043845cef703c42c8f3463e662",
+  "matches_v3_manifest": true
+ },
+ "v3_shards_unique_hashes": 1447201,
+ "dedup": {
+  "n_docs_new": 2206000,
+  "dropped_dup_of_v3_doc": 28040,
+  "dropped_dup_within_new": 21101,
+  "n_docs_with_copies": 70020,
+  "tokens_total_new": 2580082491,
+  "tokens_dropped": 55558331
+ },
+ "c4_exact_dup_skipped": 0,
+ "overlap": {
+  "dev4": {
+   "mean_13gram_frac_in_train4": 0.0668316415273159,
+   "max": 1.0,
+   "n_ge_0.5_removed": 36,
+   "n_ge_0.2": 91
+  },
+  "confirm4": {
+   "mean_13gram_frac_in_train4": 0.06759721207076141,
+   "max": 1.0,
+   "n_ge_0.5_removed": 81,
+   "n_ge_0.2": 168
+  },
+  "stat4": {
+   "mean_13gram_frac_in_train4": 0.06806201804458065,
+   "max": 1.0,
+   "n_ge_0.5_removed": 73,
+   "n_ge_0.2": 183
+  },
+  "cross4": {
+   "mean_13gram_frac_in_train4": 0.007891449813405199,
+   "max": 0.9918032786885246,
+   "n_ge_0.5_removed": 10,
+   "n_ge_0.2": 22
+  },
+  "between_eval_sets_13gram_frac": {
+   "dev4|confirm4": 0.00046686425871151526,
+   "dev4|stat4": 0.0007781070978525254,
+   "dev4|cross4": 2.8294803558273653e-05,
+   "dev4|dev3": 0.00022130578497364035,
+   "dev4|confirm3": 0.0002768848633916779,
+   "dev4|stat3": 0.0004274536394696341,
+   "dev4|cross3": 3.1326389653802975e-05,
+   "confirm4|stat4": 0.0010554186104805097,
+   "confirm4|cross4": 2.6385465262012743e-05,
+   "confirm4|dev3": 9.33639540040451e-05,
+   "confirm4|confirm3": 0.00044500101989971495,
+   "confirm4|stat3": 0.00035620378103717204,
+   "confirm4|cross3": 8.118604696003922e-06,
+   "stat4|cross4": 1.4713694339743261e-05,
+   "stat4|dev3": 0.00015018115601944846,
+   "stat4|confirm3": 0.0002709349233594104,
+   "stat4|stat3": 0.0003861076342256766,
+   "stat4|cross3": 9.132637866047542e-06,
+   "cross4|dev3": 1.6936484501275757e-05,
+   "cross4|confirm3": 3.31366001111917e-05,
+   "cross4|stat3": 5.1545822395187095e-05,
+   "cross4|cross3": 0.0012407815819412893
+  }
+ },
+ "sets": {
+  "dev4": {
+   "file": "cache/pilot_v4/data/dev4.npz",
+   "sha256": "ab96f1412adb3437eaf6aa8eedecb89274a6178c4352fc0dfb7bca5132847de9",
+   "n_docs": 960,
+   "n_tokens_incl_bos": 974823,
+   "n_valid_tokens": 973863,
+   "doc_ids_sha256": "8157fdd0052fbe4ae08defe915598618a3b59ee82a86bd8932deb1d61430ba08",
+   "removed_near_dup": 36,
+   "source": "fineweb-edu 002-004 (new in v4)"
+  },
+  "confirm4": {
+   "file": "cache/pilot_v4/data/confirm4.npz",
+   "sha256": "0527c9152c93bbaa9d6a0c7bfde2e34a7841ce02a25cd6c081d4c2f0c29b80e8",
+   "n_docs": 1917,
+   "n_tokens_incl_bos": 1913430,
+   "n_valid_tokens": 1911513,
+   "doc_ids_sha256": "8b91bdee5f969e55410e30d340b555a8e26e6dd2d17e9608a10841d082e4821d",
+   "removed_near_dup": 81,
+   "source": "fineweb-edu 002-004 (new in v4)"
+  },
+  "stat4": {
+   "file": "cache/pilot_v4/data/stat4.npz",
+   "sha256": "793be937cde5151874eb36da6e5416ed246e8e8b2a8dc1e982d0b2fad56e3c44",
+   "n_docs": 1857,
+   "n_tokens_incl_bos": 1927920,
+   "n_valid_tokens": 1926063,
+   "doc_ids_sha256": "ec554259cd828a9ae9bbfb15ba02b40d5ac7f27abf8b6ac710b8b9d5abb8de52",
+   "removed_near_dup": 73,
+   "source": "fineweb-edu 002-004 (new in v4)"
+  },
+  "cross4": {
+   "file": "cache/pilot_v4/data/cross4.npz",
+   "sha256": "85ad62fe811c240fefbbf51bae58fabaf5628e1f1f9ba6e21b5a9c77ee18aa94",
+   "n_docs": 1768,
+   "n_tokens_incl_bos": 1001884,
+   "n_valid_tokens": 1000116,
+   "doc_ids_sha256": "dca76c9df1dbb77d34cd69fa6ba7ec3c3823b583adf1191df708525f40989592",
+   "removed_near_dup": 10,
+   "source": "c4-validation.00001-of-00008.json.gz"
+  },
+  "train4_ext": {
+   "file": "cache/pilot_v4/data/train4_ext.u16",
+   "n_docs": 2151935,
+   "n_tokens": 2519515543,
+   "sha256": "b3827509aff4af715f58dfdccd69643c5446d0f9e92bffcc2e8a761345119978",
+   "doc_ids_sha256": "1c5950e9bb6065f89cf7730f5cc34285f2e65883e1257146c6c64dab47cdd42c",
+   "mean_doc_len": 1170.813961852937
+  },
+  "train4": {
+   "composition": [
+    "cache/pilot_v3/data/train3.u16",
+    "cache/pilot_v4/data/train4_ext.u16"
+   ],
+   "n_docs": 3594349,
+   "n_tokens": 4228446362,
+   "n_windows_513": 8258684,
+   "steps_per_epoch_65536": 64520,
+   "note": "train4 = train3 ++ train4_ext; one epoch = steps_per_epoch steps; no window is repeated"
+  }
+ },
+ "fineweb_score_mean_train4_ext": 3.006981616254673,
+ "elapsed_s": 1620.0714316368103
+}
