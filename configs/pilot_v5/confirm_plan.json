@@ -1,0 +1,116 @@
+{
+ "frozen": true,
+ "kind": "freeze 1 (PILOT_V5_PLAN.md \u00a711.3)",
+ "git_head_at_freeze": "2c9c82bde529deab1e08c8d8bacc41e9b9c6f188",
+ "selection": {
+  "P0": "R7c2",
+  "P0_lr": "1e-3",
+  "soft_controls": [
+   "HA-lc",
+   "HE-tok"
+  ],
+  "P1a": "A3-FM-S (57,867 steps)",
+  "P1b": "Not Run (budget): P1b = O0 x 3 seeds at 3B (~3.7 GPU-h) does not fit the 24.5 GPU-h self-cap after P0 + P1a; 1B three-seed O0/O50 vs S256 remain",
+  "lr": {
+   "A4": {
+    "best": "1e-3",
+    "lrs": [
+     "0.0005",
+     "1e-3",
+     "0.00125"
+    ]
+   },
+   "S256": {
+    "best": "0.0015",
+    "lrs": [
+     "0.0005",
+     "1e-3",
+     "0.0015"
+    ]
+   },
+   "R3": {
+    "best": "1e-3",
+    "lrs": [
+     "0.0005",
+     "1e-3",
+     "0.00125"
+    ]
+   },
+   "A3": {
+    "best": "1e-3",
+    "lrs": [
+     "0.0005",
+     "1e-3",
+     "0.0015"
+    ]
+   }
+  },
+  "conditional_runs": [
+   "R7c2-s1",
+   "R7c2-s2",
+   "R5-s1",
+   "R5-s2",
+   "HA-lc-s1",
+   "HA-lc-s2"
+  ]
+ },
+ "selection_source": [
+  "results/pilot_v5/analysis/screen.json",
+  "results/pilot_v5/analysis/train1b_dev5.json"
+ ],
+ "matrix_3b": [
+  "R7c2",
+  "A3-FM-S"
+ ],
+ "seeds_3b": [
+  3,
+  4,
+  5
+ ],
+ "steps_3b": 45776,
+ "data_3b": "train4 (= train5), tag 4",
+ "primary_metric": "token-weighted NLL on confirm5; relative PPL = exp(dNLL) - 1; cross5 replication",
+ "decision_rules": "PILOT_V5_PLAN.md \u00a711.2 (A-G) as of this commit; implemented in scripts/v5_analyze_confirm.py (A-D, F) and scripts/v5_analyze_mech.py (E)",
+ "no_job_read_confirm5_cross5": true,
+ "data": {
+  "confirm5": {
+   "file": "cache/pilot_v5/data/confirm5.npz",
+   "sha256": "0f983d23b28acf840603f4b638785f07521235dc92c92c325c3ceba4931bea94",
+   "manifest_sha256": "0f983d23b28acf840603f4b638785f07521235dc92c92c325c3ceba4931bea94"
+  },
+  "cross5": {
+   "file": "cache/pilot_v5/data/cross5.npz",
+   "sha256": "dca9fac3e2b54267ba326a0ad29a2f5666bb64db88146b2fa285f0c0ac9b9bdf",
+   "manifest_sha256": "dca9fac3e2b54267ba326a0ad29a2f5666bb64db88146b2fa285f0c0ac9b9bdf"
+  },
+  "stat5": {
+   "file": "cache/pilot_v5/data/stat5.npz",
+   "sha256": "8ac2bd43ae35b5a416cf8566988f73ce237ae4c7525d53e49a43907adebd1e6c",
+   "manifest_sha256": "8ac2bd43ae35b5a416cf8566988f73ce237ae4c7525d53e49a43907adebd1e6c"
+  },
+  "probe5": {
+   "file": "cache/pilot_v5/data/probe5.npz",
+   "sha256": "a4de7ea6d9106fcd3e1f727a757c330a147c7e622b07ee6e40a09e02dacbcdfd",
+   "manifest_sha256": "a4de7ea6d9106fcd3e1f727a757c330a147c7e622b07ee6e40a09e02dacbcdfd"
+  },
+  "dev5": {
+   "file": "cache/pilot_v5/data/dev5.npz",
+   "sha256": "02ae635af4c0bdf3b1aded6b35e4633d73b3b5fd6f0656f2f846da83b1ad0f52",
+   "manifest_sha256": "02ae635af4c0bdf3b1aded6b35e4633d73b3b5fd6f0656f2f846da83b1ad0f52"
+  }
+ },
+ "data_manifest_sha256": "0423615d60f385b40dd570e61983723cd917e57486c5ff0c03f79e3d2b3090a0",
+ "code_sha256": {
+  "scripts/v5_eval.py": "35d19ddf68c353a01783ef3e1e4b52dbddfb196e68e2eebc22fb4c91021cb8bc",
+  "scripts/v5_analyze_confirm.py": "40bd78faa202eff563ec7f0186fc281b1d2dbe8de4e6bccae977b92468a34f71",
+  "scripts/v5_analyze_mech.py": "c6c12de2d7113635bfe2afd261f81a71dcec1bd916c2e4594f1855f059b49272",
+  "scripts/v5_mechanism.py": "9070e4c8018d6503b8d98b52e1e64620ec72f918ff7c2452bd2080f0be4caa64",
+  "src/looprank/pretrain/stats5.py": "9f7454c62f50e817e29b8de2c7db361a66518558dffbc05ad891a52524030355",
+  "src/looprank/pretrain/stats4.py": "f3539c46f6d6682eeacfa3b0cc0a3a45a74bff6b1b71b59e1e442ef5db3908ac",
+  "src/looprank/pretrain/stats3.py": "24dd82636ef661fb1dbfec88a6222caac83fe177a77bd2082995b3bdc772c7b3",
+  "src/looprank/stats.py": "8d5c66a0ad7ac25bdc218e87af3ed5287f22de0aea1c781942f1840b7a519ba7",
+  "src/looprank/pretrain/train.py": "d48614cd1ca1d3a04a04c76aed3cc8575dce51dc281b95f9358c1a2bda96dcc9",
+  "src/looprank/pretrain/model.py": "f6ca655dbb1fd8c679c05f9997027cf9460439e7bfe5bead70d33c40e07c30cc",
+  "src/looprank/pretrain/data.py": "cba6b4d8cd64de365e27087f4d7450648c4e29b5b9c23480053f7035d35f62f8"
+ }
+}

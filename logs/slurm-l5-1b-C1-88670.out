@@ -1,0 +1,51 @@
+JOB 88670 l5-1b-C1 on node01 start 2026-12-21T19:38:21+08:00
+GIT 7c0f330edc28c5333ce6aced2e41e2aec23a4b63 dirty=6
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v3_chain.py --keep-going scripts/v5_mechanism.py probe --skip-done --out mechanism/probe --models S256-s3=cache/pilot_v4/ckpt/s24/S256-s3/final.pt scripts/v5_train.py --skip-done --continue-on-error configs/pilot_v5/runs/train1b/R7c2-s1.json configs/pilot_v5/runs/train1b/R5-s1.json configs/pilot_v5/runs/train1b/HA-lc-s1.json
++ scripts/v5_mechanism.py probe --skip-done --out mechanism/probe --models S256-s3=cache/pilot_v4/ckpt/s24/S256-s3/final.pt
+S256-s3 P1_cur done 63s
+S256-s3 P2_prev done 108s
+S256-s3 P3_next done 172s
+S256-s3 P4_freq done 205s
+S256-s3 P5_pos done 221s
+S256-s3 547s {"x2|full": 0.997, "x2|pca256": 0.996, "x2|rand_a": 0.993, "x2|rand_b": 0.993, "x2|static": 0.998, "x2|dynamic": 0.739}
+= rc=0 562s
++ scripts/v5_train.py --skip-done --continue-on-error configs/pilot_v5/runs/train1b/R7c2-s1.json configs/pilot_v5/runs/train1b/R5-s1.json configs/pilot_v5/runs/train1b/HA-lc-s1.json
+=== R7c2-s1 (configs/pilot_v5/runs/train1b/R7c2-s1.json)
+{"params": {"embedding": 16384000, "per_layer": 3212288, "shared_stack": 19274240, "non_embedding": 19275264, "interface_U": 0, "interface_v5": 1024, "gate": 0, "total": 35659264, "trainable": 35659264, "effective_depth_layers": 24}, "flops": {"fwd": 199516160.0, "fwd_backbone": 199516160.0, "fwd_interface": 0, "fwd_gate": 0, "fwd_elementwise_interface": 6144, "train": 598548480.0, "qr_per_step": 0}, "n_train_windows": 3337755, "steps_per_epoch": 26076, "device": "NVIDIA B300 SXM6 AC", "torch": "2.11.0+cu128", "slurm_job": "88670", "start_step": 0, "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7", "train_files": ["/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"], "stream_tag": 3}
+[R7c2-s1] step 763 50M dev5_nll=4.0381 dev3_nll=3.9963
+[R7c2-s1] step 1526 100M dev5_nll=3.7144 dev3_nll=3.6724
+[R7c2-s1] step 3052 200M dev5_nll=3.5113 dev3_nll=3.4653
+[R7c2-s1] step 4578 300M dev5_nll=3.4163 dev3_nll=3.3718
+[R7c2-s1] step 7629 500M dev5_nll=3.3252 dev3_nll=3.2819
+[R7c2-s1] step 11444 750M dev5_nll=3.2756 dev3_nll=3.2320
+[R7c2-s1] step 12288 stable_end dev5_nll=3.2671 dev3_nll=3.2207
+[R7c2-s1] step 15360 final dev5_nll=3.0936 dev3_nll=3.0492
+{"name": "R7c2-s1", "stage": "train1b", "status": "COMPLETED", "steps_done": 15360, "tokens_seen": 1006632960, "unique_tokens": 1006632960, "epochs": 0.5890426349447458, "train_s": 1466.5034906864166, "eval_s": 12.920526027679443, "ckpt_s": 1.2064793109893799, "wall_s": 1487.3850252628326, "first_step_s": 27.867644786834717, "tokens_per_s_train": 686417.022798106, "peak_mem_gb": 53.65723657608032, "train_flops_total": 6.025186281259008e+17}
+=== R7c2-s1 COMPLETED in 1487s
+=== R5-s1 (configs/pilot_v5/runs/train1b/R5-s1.json)
+{"params": {"embedding": 16384000, "per_layer": 3212288, "shared_stack": 19274240, "non_embedding": 19798528, "interface_U": 0, "interface_v5": 524288, "gate": 0, "total": 36182528, "trainable": 36182528, "effective_depth_layers": 24}, "flops": {"fwd": 201613312.0, "fwd_backbone": 199516160.0, "fwd_interface": 2097152, "fwd_gate": 0, "fwd_elementwise_interface": 2048, "train": 604839936.0, "qr_per_step": 0}, "n_train_windows": 3337755, "steps_per_epoch": 26076, "device": "NVIDIA B300 SXM6 AC", "torch": "2.11.0+cu128", "slurm_job": "88670", "start_step": 0, "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7", "train_files": ["/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"], "stream_tag": 3}
+[R5-s1] step 763 50M dev5_nll=4.1024 dev3_nll=4.0618
+[R5-s1] step 1526 100M dev5_nll=3.7328 dev3_nll=3.6908
+[R5-s1] step 3052 200M dev5_nll=3.5147 dev3_nll=3.4718
+[R5-s1] step 4578 300M dev5_nll=3.4169 dev3_nll=3.3717
+[R5-s1] step 7629 500M dev5_nll=3.3223 dev3_nll=3.2800
+[R5-s1] step 11444 750M dev5_nll=3.2710 dev3_nll=3.2274
+[R5-s1] step 12288 stable_end dev5_nll=3.2606 dev3_nll=3.2157
+[R5-s1] step 15360 final dev5_nll=3.0903 dev3_nll=3.0462
+{"name": "R5-s1", "stage": "train1b", "status": "COMPLETED", "steps_done": 15360, "tokens_seen": 1006632960, "unique_tokens": 1006632960, "epochs": 0.5890426349447458, "train_s": 1445.9338858127594, "eval_s": 10.94896912574768, "ckpt_s": 1.1889503002166748, "wall_s": 1459.0760691165924, "first_step_s": 1.2880384922027588, "tokens_per_s_train": 696181.8724057163, "peak_mem_gb": 53.537474632263184, "train_flops_total": 6.088518151018906e+17}
+=== R5-s1 COMPLETED in 1459s
+=== HA-lc-s1 (configs/pilot_v5/runs/train1b/HA-lc-s1.json)
+{"params": {"embedding": 16384000, "per_layer": 3212288, "shared_stack": 19274240, "non_embedding": 19274752, "interface_U": 0, "interface_v5": 512, "gate": 0, "total": 35658752, "trainable": 35658752, "effective_depth_layers": 24}, "flops": {"fwd": 199516160.0, "fwd_backbone": 199516160.0, "fwd_interface": 0, "fwd_gate": 0, "fwd_elementwise_interface": 4096, "train": 598548480.0, "qr_per_step": 0}, "n_train_windows": 3337755, "steps_per_epoch": 26076, "device": "NVIDIA B300 SXM6 AC", "torch": "2.11.0+cu128", "slurm_job": "88670", "start_step": 0, "init_backbone_fp": "357b578e02f212e58584109de8a42c6f467d4660e272e5d1dac2948aeef331c7", "train_files": ["/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16"], "stream_tag": 3}
+[HA-lc-s1] step 763 50M dev5_nll=4.0239 dev3_nll=3.9848
+[HA-lc-s1] step 1526 100M dev5_nll=3.7025 dev3_nll=3.6616
+[HA-lc-s1] step 3052 200M dev5_nll=3.5035 dev3_nll=3.4605
+[HA-lc-s1] step 4578 300M dev5_nll=3.4136 dev3_nll=3.3694
+[HA-lc-s1] step 7629 500M dev5_nll=3.3248 dev3_nll=3.2811
+[HA-lc-s1] step 11444 750M dev5_nll=3.2766 dev3_nll=3.2338
+[HA-lc-s1] step 12288 stable_end dev5_nll=3.2667 dev3_nll=3.2211
+[HA-lc-s1] step 15360 final dev5_nll=3.0950 dev3_nll=3.0501
+{"name": "HA-lc-s1", "stage": "train1b", "status": "COMPLETED", "steps_done": 15360, "tokens_seen": 1006632960, "unique_tokens": 1006632960, "epochs": 0.5890426349447458, "train_s": 1441.608276605606, "eval_s": 11.007242918014526, "ckpt_s": 1.2061269283294678, "wall_s": 1454.6591815948486, "first_step_s": 0.8901145458221436, "tokens_per_s_train": 698270.7968146564, "peak_mem_gb": 53.531628131866455, "train_flops_total": 6.025186281259008e+17}
+=== HA-lc-s1 COMPLETED in 1455s
+= rc=0 4406s
+END 2026-12-21T21:01:11+08:00

@@ -1,0 +1,70 @@
+JOB 88728 l5-freeze1 on node01 start 2026-12-21T21:05:53+08:00 (CPU only)
+GIT 2c9c82bde529deab1e08c8d8bacc41e9b9c6f188 dirty=8
+CMD: scripts/v3_chain.py scripts/v5_make_runs.py train3b --names R7c2 --seeds 3,4,5 --save-model-tokens-m 300,1000,1500 scripts/v5_make_runs.py train3b --names A3-FM-S --seeds 3,4,5 scripts/v5_freeze.py plan --p0 R7c2 --p0-lr 1e-3 --soft HA-lc,HE-tok --p1b 'Not Run (budget): P1b = O0 x 3 seeds at 3B (~3.7 GPU-h) does not fit the 24.5 GPU-h self-cap after P0 + P1a; 1B three-seed O0/O50 vs S256 remain' --lr-json '{"A4":{"best":"1e-3","lrs":["0.0005","1e-3","0.00125"]},"S256":{"best":"0.0015","lrs":["0.0005","1e-3","0.0015"]},"R3":{"best":"1e-3","lrs":["0.0005","1e-3","0.00125"]},"A3":{"best":"1e-3","lrs":["0.0005","1e-3","0.0015"]}}' --conditional R7c2-s1,R7c2-s2,R5-s1,R5-s2,HA-lc-s1,HA-lc-s2 --matrix R7c2,A3-FM-S
++ scripts/v5_make_runs.py train3b --names R7c2 --seeds 3,4,5 --save-model-tokens-m 300,1000,1500
+configs/pilot_v5/runs/train3b/R7c2-s3.json
+configs/pilot_v5/runs/train3b/R7c2-s4.json
+configs/pilot_v5/runs/train3b/R7c2-s5.json
+3 configs
+= rc=0 0s
++ scripts/v5_make_runs.py train3b --names A3-FM-S --seeds 3,4,5
+configs/pilot_v5/runs/train3b/A3-FM-S-s3.json
+configs/pilot_v5/runs/train3b/A3-FM-S-s4.json
+configs/pilot_v5/runs/train3b/A3-FM-S-s5.json
+3 configs
+= rc=0 0s
++ scripts/v5_freeze.py plan --p0 R7c2 --p0-lr 1e-3 --soft HA-lc,HE-tok --p1b 'Not Run (budget): P1b = O0 x 3 seeds at 3B (~3.7 GPU-h) does not fit the 24.5 GPU-h self-cap after P0 + P1a; 1B three-seed O0/O50 vs S256 remain' --lr-json '{"A4":{"best":"1e-3","lrs":["0.0005","1e-3","0.00125"]},"S256":{"best":"0.0015","lrs":["0.0005","1e-3","0.0015"]},"R3":{"best":"1e-3","lrs":["0.0005","1e-3","0.00125"]},"A3":{"best":"1e-3","lrs":["0.0005","1e-3","0.0015"]}}' --conditional R7c2-s1,R7c2-s2,R5-s1,R5-s2,HA-lc-s1,HA-lc-s2 --matrix R7c2,A3-FM-S
+{
+ "P0": "R7c2",
+ "P0_lr": "1e-3",
+ "soft_controls": [
+  "HA-lc",
+  "HE-tok"
+ ],
+ "P1a": "A3-FM-S (57,867 steps)",
+ "P1b": "Not Run (budget): P1b = O0 x 3 seeds at 3B (~3.7 GPU-h) does not fit the 24.5 GPU-h self-cap after P0 + P1a; 1B three-seed O0/O50 vs S256 remain",
+ "lr": {
+  "A4": {
+   "best": "1e-3",
+   "lrs": [
+    "0.0005",
+    "1e-3",
+    "0.00125"
+   ]
+  },
+  "S256": {
+   "best": "0.0015",
+   "lrs": [
+    "0.0005",
+    "1e-3",
+    "0.0015"
+   ]
+  },
+  "R3": {
+   "best": "1e-3",
+   "lrs": [
+    "0.0005",
+    "1e-3",
+    "0.00125"
+   ]
+  },
+  "A3": {
+   "best": "1e-3",
+   "lrs": [
+    "0.0005",
+    "1e-3",
+    "0.0015"
+   ]
+  }
+ },
+ "conditional_runs": [
+  "R7c2-s1",
+  "R7c2-s2",
+  "R5-s1",
+  "R5-s2",
+  "HA-lc-s1",
+  "HA-lc-s2"
+ ]
+}
+= rc=0 0s
+END 2026-12-21T21:05:56+08:00
