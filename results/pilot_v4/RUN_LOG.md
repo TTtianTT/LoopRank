@@ -90,10 +90,35 @@ S256 3.0581, S384 3.0580 (1 seed), D256 3.0579, A3-FM 3.0534, B256 3.0501. confi
 the same signs: S256 vs B256 +0.82 % / +0.83 %, S256 vs A4 −0.77 % / −0.66 %, S256 vs A3-FM +0.50 % / +0.36 %,
 S256 vs D256 +0.08 % / +0.13 %.
 
-## Stage 24 (3B, train4, tag 4, seeds 3–5) — in progress
+## Stage 24 (3B, train4, tag 4, seeds 3–5) — complete (12/12 COMPLETED, 0 retries, 0 divergences)
 
-| job | run | status |
+Each run on one B300; 3B runs = 45,776 steps (2,999,975,936 tokens, 0.709 epoch of train4); A3-FM-B256 = 58,172 steps
+(3,812,360,192 tokens, 0.902 epoch). No window repeated. dev4 / dev3 = final checkpoint, from `analysis/s24.json` (job 88376;
+dev4 is the selection set ⇒ Exploratory).
+
+| job | run | wall s | train s | train tok/s | dev4 final | dev3 final |
+|---|---|---|---|---|---|---|
+| 87960 | A4-s3 | 4,317 | 4,249 | 706,116 | 2.9574 | 2.9531 |
+| 88248 | B256-s3 | 4,456 | 4,412 | 679,991 | 2.9466 | 2.9411 |
+| 88249 | A3-FM-B256-s3 | 4,431 | 4,389 | 868,613 | 2.9526 | 2.9478 |
+| 88282 | A4-s4 | 4,319 | 4,249 | 706,084 | 2.9546 | 2.9480 |
+| 88287 | B256-s4 | 4,440 | 4,410 | 680,342 | 2.9480 | 2.9425 |
+| 88318 | A3-FM-B256-s4 | 4,438 | 4,372 | 872,037 | 2.9582 | 2.9522 |
+| 88319 | A4-s5 | 4,299 | 4,265 | 703,370 | 2.9587 | 2.9523 |
+| 88334 | B256-s5 | 4,456 | 4,426 | 677,754 | 2.9452 | 2.9403 |
+| 88335 | A3-FM-B256-s5 | 4,426 | 4,373 | 871,764 | 2.9486 | 2.9427 |
+| 88340 | S256-s3 (secondary; room 19.65 ≤ 25) | 4,325 | 4,282 | 700,524 | 2.9454 | 2.9402 |
+| 88341 | S256-s4 (room 20.88) | 4,324 | 4,274 | 701,933 | 2.9485 | 2.9432 |
+| 88355 | S256-s5 (room 22.09) | 4,327 | 4,296 | 698,304 | 2.9462 | 2.9393 |
+
+Extra 1B seeds (PLAN R5; Stage 23 protocol; all four passed the room rule):
+88356 S128-s1, 88366 S384-s1, 88372 S128-s2, 88374 S384-s2 (each ≈ 1,450 s wall).
+
+## Confirmation freeze and confirmation evaluation
+
+| job | what | result |
 |---|---|---|
-| 87960 | A4-s3 | COMPLETED (1.20 GPU-h) |
-| 88248 | B256-s3 | submitted 02:27 |
-| 88249 | A3-FM-B256-s3 | submitted 02:27 |
+| 88375 | `v4_freeze.py` (CPU) → `configs/pilot_v4/confirm.json` | 30 models (12 × 3B, 18 × 1B), 9 mech ckpts, 0 problems; **committed and pushed as f379a3c before any confirm4 / cross4 evaluation** |
+| 88376 | `v4_analyze_s24.py` (CPU; dev4 descriptive only) | `analysis/s24.json` |
+| 88377 | confirm-eval (GPU, `v4_confirm_queue.sh`): `v4_freeze.py --verify` (43 files, 0 mismatches) → `v4_eval.py --freeze` confirm4 + cross4 on 12 × 3B (→ `confirm/`, 51 s) and 18 × 1B (→ `confirm1b/`, 62 s) | COMPLETED, 2:01 |
+| 88378 | an-confirm (CPU): `v4_analyze_s24.py --confirm` → `analysis/confirm.json` | **C ESTABLISHED; D STRONG; B: S256 vs B256 at 3B +0.020 % [−0.047, +0.088], equivalent at ±0.5 % and ±1 % (TOST); E.1 ESTABLISHED** |

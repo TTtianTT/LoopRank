@@ -1,0 +1,19 @@
+{
+ "name": "B256-s4",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/B256-s4/final.pt",
+ "ckpt_sha256": "7242289a8c3228e730418c65d579e8902f15a86af80d6abeba57a0863ab16ba2",
+ "hash_verified": true,
+ "step": 45776,
+ "arch": {
+  "kind": "B",
+  "loops": 4,
+  "r": 256
+ },
+ "seed": 4,
+ "tag": "final",
+ "confirm4_nll": 2.957050598961875,
+ "confirm4_top1": 0.43295232624627716,
+ "cross4_nll": 3.3616227316451788,
+ "cross4_top1": 0.38554227709585687,
+ "eval_s": 2.96560001373291
+}
