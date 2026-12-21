@@ -1,0 +1,23 @@
+# Pilot v5 run log
+
+All times local (UTC+8), 2026-12-21 unless noted. GPU-hours = allocated GPUs × elapsed (sacct); every job, including failed /
+cancelled ones, is listed in `jobs.csv` / `submissions.tsv`. All computation runs through `scripts/slurm/submit_v5.sh` →
+sbatch → srun (B300q).
+
+## Audit (login node: git, file inspection, downloads, Slurm management only)
+
+| time | action | result |
+|---|---|---|
+| 12:26 | branch `cc/pilot-v5` from `bd28b39` (v4 final) | ok |
+| 12:27 | cluster check | B300q node01–03 mixed (other users hold GPUs); account has no running/pending jobs; `normal` QOS has no GPU limit ⇒ the project submitter enforces the account-wide 2-GPU cap (as in v4) |
+| 12:33 | `/export/home4/zailong/looprank_v5/{raw,cache}`; download FineWeb-Edu `sample/10BT/005_00000.parquet` (2,152,189,947 B) and C4 `en/c4-validation.00002-of-00008.json.gz` (41,175,078 B) | sizes equal HF `x-linked-size`; LFS oids recorded (sha256 checked inside the prep job) |
+| 12:35 | read arXiv 2609.36636 and 2610.23036 (arXiv HTML full text, via a fetch sub-agent) | Eq. 2 / Eq. 3 of 2609.36636 recorded verbatim; no fixed binary channel split in either paper (see RELATED_WORK_V5.md) |
+| 12:37 | symlinks `cache/pilot_v5`, `data/raw/fineweb_edu_v5`, `data/raw/c4_v5`; `submit.sh --pilot v5` (prefix `l5-`, 25 GPU-h counted from 12:00, ledger `results/pilot_v5/submissions.tsv`), `submit_v5.sh` | `--status`: 0 GPU-h, 0 account GPUs |
+
+## Stage 27–29 preparation (implementation, tests, data)
+
+| job | what | result |
+|---|---|---|
+| 88451 | CPU tests (`tests/test_v5.py` + v4 + v3) | 145/156: 11 failures, all in the test code (position-based parameter pairing; wrong expected step count 57,868 vs 57,867); model code unchanged |
+| 88452 | CPU tests | **156/156 passed** |
+| 88453 | data prep (CPU, `scripts/v5_prep_data.py`) | running |

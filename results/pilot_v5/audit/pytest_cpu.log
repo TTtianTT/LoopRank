@@ -1,0 +1,15 @@
+JOB 88452 l5-pytest2 on node01 start 2026-12-21T12:40:54+08:00 (CPU only)
+GIT bd28b3934e8c0c93e1c9eb2a39832b0d972890d7 dirty=5
+CMD: scripts/v5_pytest.py
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+=============================== warnings summary ===============================
+tests/test_v5.py::test_v4_kinds_unchanged_by_v5_fields
+  /dataset1/zailong/workspace/LoopRank/tests/test_v5.py:438: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert math.isfinite(float(loss_of(m, x)))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+156 passed, 1 warning in 28.18s
+END 2026-12-21T12:41:26+08:00
