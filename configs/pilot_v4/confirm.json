@@ -1,0 +1,442 @@
+{
+ "frozen": true,
+ "git_head_at_freeze": "0a3e2d3c9e083505ecea326bb6449a0189eb9768",
+ "selection": {
+  "rule": "PLAN \u00a75.3: relPPL(S256 vs B256) on dev4, 3-seed mean of final checkpoints, \u2264 +0.5% \u21d2 S256 primary; else B256 primary. Both are trained in Stage 24 if the budget allows.",
+  "rel_ppl_S256_vs_B256_dev4": 0.008063482154089828,
+  "primary": "B256",
+  "secondary": "S256",
+  "a3fm_steps": 58172
+ },
+ "fm": "A3-FM-B256",
+ "models": [
+  {
+   "name": "B256-s3",
+   "set": "3B",
+   "config": "B256",
+   "seed": 3,
+   "role": "primary",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/B256-s3/final.pt",
+   "ckpt_sha256": "9d66ec4535a0c6b41a7202d68330aba3db7d4a6bfb8a47f087d1fb04f196d741",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "A4-s3",
+   "set": "3B",
+   "config": "A4",
+   "seed": 3,
+   "role": "baseline",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A4-s3/final.pt",
+   "ckpt_sha256": "0ba11312a6413d38a9043d77c9f4e09962150b4c62394fa72a3eabcafa63d7b2",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "A3-FM-B256-s3",
+   "set": "3B",
+   "config": "A3-FM-B256",
+   "seed": 3,
+   "role": "matched-FLOPs baseline",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A3-FM-B256-s3/final.pt",
+   "ckpt_sha256": "0681231de2f84194250fca5002daeb88f46f1dd112434dc0066bdfe8a3a4d485",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "S256-s3",
+   "set": "3B",
+   "config": "S256",
+   "seed": 3,
+   "role": "secondary",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/S256-s3/final.pt",
+   "ckpt_sha256": "3a3cafcbf66c30745ec5b5957960d3726cc87b5ec340b3488e6f462e665061c8",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "B256-s4",
+   "set": "3B",
+   "config": "B256",
+   "seed": 4,
+   "role": "primary",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/B256-s4/final.pt",
+   "ckpt_sha256": "7242289a8c3228e730418c65d579e8902f15a86af80d6abeba57a0863ab16ba2",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "A4-s4",
+   "set": "3B",
+   "config": "A4",
+   "seed": 4,
+   "role": "baseline",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A4-s4/final.pt",
+   "ckpt_sha256": "4ccffa317670e29dfedeb2af66030299b7f8cdea346d6224dc32b98e86191b3f",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "A3-FM-B256-s4",
+   "set": "3B",
+   "config": "A3-FM-B256",
+   "seed": 4,
+   "role": "matched-FLOPs baseline",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A3-FM-B256-s4/final.pt",
+   "ckpt_sha256": "fc7895d6dc444022e4a10a32011cf3d877bd19c558260cea39dec0c9a2fd9b2d",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "S256-s4",
+   "set": "3B",
+   "config": "S256",
+   "seed": 4,
+   "role": "secondary",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/S256-s4/final.pt",
+   "ckpt_sha256": "0dcde9dd30a155c53398058a551b0493863794acedc49e11b8f9a7649bca9890",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "B256-s5",
+   "set": "3B",
+   "config": "B256",
+   "seed": 5,
+   "role": "primary",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/B256-s5/final.pt",
+   "ckpt_sha256": "434f4f87b6843d352aac00e8b688ce5504b561c6496d08f136ef2bfdece949f0",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "A4-s5",
+   "set": "3B",
+   "config": "A4",
+   "seed": 5,
+   "role": "baseline",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A4-s5/final.pt",
+   "ckpt_sha256": "419fc5a7a411737019401ac30c5038fadf365ce918325e857b5d0aa275d4a784",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "A3-FM-B256-s5",
+   "set": "3B",
+   "config": "A3-FM-B256",
+   "seed": 5,
+   "role": "matched-FLOPs baseline",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A3-FM-B256-s5/final.pt",
+   "ckpt_sha256": "be1f0d03fe2f6f103ce64c8b12aa7b03e8b993d70ab722ed5029c277912fefb0",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "S256-s5",
+   "set": "3B",
+   "config": "S256",
+   "seed": 5,
+   "role": "secondary",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/S256-s5/final.pt",
+   "ckpt_sha256": "9bef9b4a994143c1c2067a6e5fb0d8745f38926e02be082aaf591437f547b158",
+   "train_status": "COMPLETED",
+   "out": "confirm"
+  },
+  {
+   "name": "S256-s0",
+   "set": "1B",
+   "config": "S256",
+   "seed": 0,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/S256-s0/final.pt",
+   "ckpt_sha256": "2e0bf6822040beb2144e676d74a41c11403852e50819cceba680ff04a909789b",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "D256-s0",
+   "set": "1B",
+   "config": "D256",
+   "seed": 0,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/D256-s0/final.pt",
+   "ckpt_sha256": "01972c7942eb6f52a3e38a6f7ab399e578d2af591df1e259fbe25b407d0ed614",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "B256-s0",
+   "set": "1B",
+   "config": "B256",
+   "seed": 0,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B256-s0/final.pt",
+   "ckpt_sha256": "3a7e18712894066098d7f4b9b89c2caa95e0fc434776ca6113ef5be8af93e641",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A4-s0",
+   "set": "1B",
+   "config": "A4",
+   "seed": 0,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A4-s0/final.pt",
+   "ckpt_sha256": "30bed65cd3e68518d64d77c05c53dd51b2a591beb55a79d031f799bd07a179a0",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A3-FM-s0",
+   "set": "1B",
+   "config": "A3-FM",
+   "seed": 0,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A3-FM-s0/final.pt",
+   "ckpt_sha256": "cb4d1f4a23d267e608ec022d504a1575d450282f97ad431935864eb12f932513",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A2-s0",
+   "set": "1B",
+   "config": "A2",
+   "seed": 0,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A2-s0/final.pt",
+   "ckpt_sha256": "1bda94e701bfa0e321a75c82016887480389ab0f8b9cc01f5ba59bb043f9eef9",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "S256-s1",
+   "set": "1B",
+   "config": "S256",
+   "seed": 1,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/S256-s1/final.pt",
+   "ckpt_sha256": "319a6efb5000c4c57f45360debcce06a1be4f803fce47016c3be342abe5cc58f",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "D256-s1",
+   "set": "1B",
+   "config": "D256",
+   "seed": 1,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/D256-s1/final.pt",
+   "ckpt_sha256": "448620d2cbeb96f8310b0f38a5773957af4b04b09ea523801eea53517866a6e7",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "B256-s1",
+   "set": "1B",
+   "config": "B256",
+   "seed": 1,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B256-s1/final.pt",
+   "ckpt_sha256": "1ae2bc371ca5ba1cc6f49fb708943dd82f2088abe42ab2d970fe9aad97396603",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A4-s1",
+   "set": "1B",
+   "config": "A4",
+   "seed": 1,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A4-s1/final.pt",
+   "ckpt_sha256": "61fce30c59388959288ac3779a8ad4990d8b270e7254f7e10cc352a182ab440d",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A3-FM-s1",
+   "set": "1B",
+   "config": "A3-FM",
+   "seed": 1,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A3-FM-s1/final.pt",
+   "ckpt_sha256": "ba1bef3b79342f7e8426f00f007ac0ebc3d2c6795c22d8295d74873629a70af9",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A2-s1",
+   "set": "1B",
+   "config": "A2",
+   "seed": 1,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A2-s1/final.pt",
+   "ckpt_sha256": "a7364aeec93b6df1ea88bb69fc87f10c40b80877c1746b22fc98cfeb42869892",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "S256-s2",
+   "set": "1B",
+   "config": "S256",
+   "seed": 2,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/S256-s2/final.pt",
+   "ckpt_sha256": "64766cafd2ee0edf2a80423884f4df651000434f2dfcb697d554a04f96d39df4",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "D256-s2",
+   "set": "1B",
+   "config": "D256",
+   "seed": 2,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/D256-s2/final.pt",
+   "ckpt_sha256": "2c9eea5f19e778247f7f7f7d98ad9d87a8059bfcd248624a996de6d5bcd5b8b1",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "B256-s2",
+   "set": "1B",
+   "config": "B256",
+   "seed": 2,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/B256-s2/final.pt",
+   "ckpt_sha256": "27eb69f2bff3d1cf22bcf1a21f7f82a6d9aeb4f3d1bd94e633902b986db660e9",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A4-s2",
+   "set": "1B",
+   "config": "A4",
+   "seed": 2,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A4-s2/final.pt",
+   "ckpt_sha256": "0c9225f5b3f13e9214276b6042fbefe91c8ddb2172b6e5b1e70df1cbf01217a9",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A3-FM-s2",
+   "set": "1B",
+   "config": "A3-FM",
+   "seed": 2,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A3-FM-s2/final.pt",
+   "ckpt_sha256": "9a83405f6b4e8d1970d622b0135dfbd8b4d42928615fbc049676bd8754d9ae13",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  },
+  {
+   "name": "A2-s2",
+   "set": "1B",
+   "config": "A2",
+   "seed": 2,
+   "role": "1B",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/s18/A2-s2/final.pt",
+   "ckpt_sha256": "16363dae9e992e4e893c3b7a0d0cc32a5894a229bf2b9374bfca668dc89abae9",
+   "train_status": "COMPLETED",
+   "out": "confirm1b"
+  }
+ ],
+ "mech_ckpts": [
+  {
+   "name": "A4-s3",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A4-s3/model_tok1000M.pt",
+   "ckpt_sha256": "9f8e0a0fc7666ad96ced1f90fb17e4da70f62dfc77e5f4d734ac251cc87ee4e6"
+  },
+  {
+   "name": "B256-s3",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/B256-s3/model_tok1000M.pt",
+   "ckpt_sha256": "5af31a1ac61985516336c048b0fea664a137e7bd464e9924f636d60fda0eb2e7"
+  },
+  {
+   "name": "S256-s3",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/S256-s3/model_tok1000M.pt",
+   "ckpt_sha256": "de8350b98da392c8dc0c4d55b0406d2711e42f4c4cfc66c3e531b9c2065b4cb4"
+  },
+  {
+   "name": "A4-s4",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A4-s4/model_tok1000M.pt",
+   "ckpt_sha256": "ed13199f4ded730212996c3eff9136e45933618f1a5a7723b035880cf6547438"
+  },
+  {
+   "name": "B256-s4",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/B256-s4/model_tok1000M.pt",
+   "ckpt_sha256": "b3c791f5e786c38909861fcf776923884d1f6f1d86659a8ccdfc1eeaa628e01c"
+  },
+  {
+   "name": "S256-s4",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/S256-s4/model_tok1000M.pt",
+   "ckpt_sha256": "4415ba93ba5e55ca84d4c3d70bf5372c574a111545607410344df31b1a38bc20"
+  },
+  {
+   "name": "A4-s5",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A4-s5/model_tok1000M.pt",
+   "ckpt_sha256": "68e957cef4bceb529b3816945fc5521ea9cc1fac4a888e38346e8162f785360e"
+  },
+  {
+   "name": "B256-s5",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/B256-s5/model_tok1000M.pt",
+   "ckpt_sha256": "fc07acc0cb8a53fe6de18406c7b21db7646c36dc1f109b5fde5462f4d74086f7"
+  },
+  {
+   "name": "S256-s5",
+   "tag": "model_tok1000M",
+   "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/S256-s5/model_tok1000M.pt",
+   "ckpt_sha256": "e56897a0ef38829160eef9986c8e462f4bacd00ad42bfcf12e55cd8f621dd5f9"
+  }
+ ],
+ "problems": [],
+ "data": {
+  "confirm4": {
+   "file": "cache/pilot_v4/data/confirm4.npz",
+   "sha256": "0527c9152c93bbaa9d6a0c7bfde2e34a7841ce02a25cd6c081d4c2f0c29b80e8",
+   "manifest_sha256": "0527c9152c93bbaa9d6a0c7bfde2e34a7841ce02a25cd6c081d4c2f0c29b80e8"
+  },
+  "cross4": {
+   "file": "cache/pilot_v4/data/cross4.npz",
+   "sha256": "85ad62fe811c240fefbbf51bae58fabaf5628e1f1f9ba6e21b5a9c77ee18aa94",
+   "manifest_sha256": "85ad62fe811c240fefbbf51bae58fabaf5628e1f1f9ba6e21b5a9c77ee18aa94"
+  },
+  "stat4": {
+   "file": "cache/pilot_v4/data/stat4.npz",
+   "sha256": "793be937cde5151874eb36da6e5416ed246e8e8b2a8dc1e982d0b2fad56e3c44",
+   "manifest_sha256": "793be937cde5151874eb36da6e5416ed246e8e8b2a8dc1e982d0b2fad56e3c44"
+  },
+  "dev4": {
+   "file": "cache/pilot_v4/data/dev4.npz",
+   "sha256": "ab96f1412adb3437eaf6aa8eedecb89274a6178c4352fc0dfb7bca5132847de9",
+   "manifest_sha256": "ab96f1412adb3437eaf6aa8eedecb89274a6178c4352fc0dfb7bca5132847de9"
+  }
+ },
+ "code_sha256": {
+  "scripts/v4_eval.py": "9fa2c903f239931228be9d9fcf07cf876a9a284c5612dca7162c46d9aa8782b0",
+  "scripts/v4_analyze_s24.py": "658fe919c881fb4e9fca7a95dff0b85ab1ed68658898df9ca44e308d26ff599d",
+  "src/looprank/pretrain/stats4.py": "f3539c46f6d6682eeacfa3b0cc0a3a45a74bff6b1b71b59e1e442ef5db3908ac",
+  "src/looprank/pretrain/stats3.py": "24dd82636ef661fb1dbfec88a6222caac83fe177a77bd2082995b3bdc772c7b3",
+  "src/looprank/stats.py": "8d5c66a0ad7ac25bdc218e87af3ed5287f22de0aea1c781942f1840b7a519ba7",
+  "src/looprank/pretrain/train.py": "1e8cb9851c748136b2e76a372b10952d1293a6b589037cd3ae8df4af9f97db1e",
+  "src/looprank/pretrain/model.py": "0c56fc199ff5681502e4d173b403fe3b7195d073973b46c482eeae6f1669fb62",
+  "src/looprank/pretrain/data.py": "ff9d348d7b5c9522beeb9266ab3a79a1b5b7764b76504c1881c8d83c340bc0a1",
+  "scripts/v4_mechanism.py": "892324f67cb949e1fa92f42e1889d8a0f017588f580d3c14aebc6b0ece8f564b"
+ },
+ "rules": "PILOT_V4_PLAN.md \u00a79 (statistics), \u00a710 Decisions B, C, D, E.1 (unchanged since R0), R3 (Stage 24 tests); implemented in scripts/v4_analyze_s24.py --confirm",
+ "main_comparisons": [
+  "B256 vs A4 (Decision C)",
+  "B256 vs A3-FM-B256 (Decision D)",
+  "S256 vs B256 (Decision B, TOST \u00b10.5% / \u00b11%)",
+  "S256 vs A2 at 1B (Decision E.1)"
+ ],
+ "evaluation": "confirm4 + cross4 on final checkpoints; scripts/v4_eval.py --freeze configs/pilot_v4/confirm.json (3B -> results/pilot_v4/confirm, 1B -> results/pilot_v4/confirm1b)"
+}

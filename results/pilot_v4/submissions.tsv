@@ -31,3 +31,14 @@ submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	depende
 2026-12-21T04:56:45+08:00	88314	l4-s26-bench2	1	00:30:00	6689071f0bc628690c3fda8468dabf22424de1f8	2			scripts/v4_bench.py --rounds 5 --full-compile	logs/slurm-l4-s26-bench2-88314.out
 2026-12-21T05:02:07+08:00	88318	l4-s24-A3-FM-B256-s4	1	01:35:00	6689071f0bc628690c3fda8468dabf22424de1f8	2			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s24/A3-FM-B256-s4.json	logs/slurm-l4-s24-A3-FM-B256-s4-88318.out
 2026-12-21T05:02:08+08:00	88319	l4-s24-A4-s5	1	01:35:00	6689071f0bc628690c3fda8468dabf22424de1f8	2			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s24/A4-s5.json	logs/slurm-l4-s24-A4-s5-88319.out
+2026-12-21T06:14:17+08:00	88334	l4-s24-B256-s5	1	01:35:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	0			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s24/B256-s5.json	logs/slurm-l4-s24-B256-s5-88334.out
+2026-12-21T06:16:18+08:00	88335	l4-s24-A3-FM-B256-s5	1	01:35:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s24/A3-FM-B256-s5.json	logs/slurm-l4-s24-A3-FM-B256-s5-88335.out
+2026-12-21T07:29:28+08:00	88340	l4-s24-S256-s3	1	01:35:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s24/S256-s3.json	logs/slurm-l4-s24-S256-s3-88340.out
+2026-12-21T07:30:29+08:00	88341	l4-s24-S256-s4	1	01:35:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s24/S256-s4.json	logs/slurm-l4-s24-S256-s4-88341.out
+2026-12-21T08:42:39+08:00	88355	l4-s24-S256-s5	1	01:35:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s24/S256-s5.json	logs/slurm-l4-s24-S256-s5-88355.out
+2026-12-21T08:43:50+08:00	88356	l4-s23x-S128-s1	1	00:36:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s23/S128-s1.json	logs/slurm-l4-s23x-S128-s1-88356.out
+2026-12-21T09:08:54+08:00	88366	l4-s23x-S384-s1	1	00:36:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s23/S384-s1.json	logs/slurm-l4-s23x-S384-s1-88366.out
+2026-12-21T09:33:58+08:00	88372	l4-s23x-S128-s2	1	00:36:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s23/S128-s2.json	logs/slurm-l4-s23x-S128-s2-88372.out
+2026-12-21T09:55:02+08:00	88374	l4-s23x-S384-s2	1	00:36:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_train.py --skip-done configs/pilot_v4/runs/s23/S384-s2.json	logs/slurm-l4-s23x-S384-s2-88374.out
+2026-12-21T09:55:09+08:00	88375	l4-freeze	0	00:20:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_freeze.py	logs/slurm-l4-freeze-88375.out
+2026-12-21T09:55:09+08:00	88376	l4-an-s24-dev4	0	00:15:00	0a3e2d3c9e083505ecea326bb6449a0189eb9768	1			scripts/v4_analyze_s24.py	logs/slurm-l4-an-s24-dev4-88376.out
