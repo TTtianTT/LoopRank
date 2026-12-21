@@ -390,7 +390,9 @@ def fig08():
         return
     tasks = [("P1_cur", "P1 current token"), ("P2_prev", "P2 previous token"), ("P3_next", "P3 next token"),
              ("P4_freq", "P4 frequency bucket"), ("P5_pos", "P5 position bucket")]
-    models = [m for m in ("S256-s3", "A4-s3", "B256-s3", "R3-s3") if m in me["probe"]]
+    fz1 = lj(ROOT / "configs" / "pilot_v5" / "confirm_plan.json")
+    p0 = fz1["selection"]["P0"] if fz1 else "R3"
+    models = [m for m in ("S256-s3", "A4-s3", "B256-s3", f"{p0}-s3") if m in me["probe"]]
     fig, axes = plt.subplots(1, len(tasks), figsize=(3.0 * len(tasks), 3.6), sharey=False)
     groups = [("static", C["S"]), ("dynamic", C["HR"]), ("rand_a", "#bbbbbb"), ("rand_b", "#888888")]
     for ax, (t, lab) in zip(axes, tasks):
@@ -420,9 +422,10 @@ def fig09():
         if me is not None and not me.get("donor"):
             SKIPPED.append("fig09_donor")
         return
-    models = [m for m in ("S256-s3", "S256-s4", "S256-s5", "A4-s3", "A4-s4", "A4-s5") if m in me["donor"]]
-    fams = sorted({m.split("-s")[0] for m in models}, key=lambda q: q != "S256")
-    fig, axes = plt.subplots(1, len(fams), figsize=(5.0 * len(fams), 3.8), squeeze=False)
+    order = ["S256", "A4", "R7c2", "R3", "B256"]
+    models = [m for m in me["donor"] if m.split("-s")[0] in order]
+    fams = sorted({m.split("-s")[0] for m in models}, key=order.index)
+    fig, axes = plt.subplots(1, len(fams), figsize=(4.2 * len(fams), 3.8), squeeze=False, sharey=True)
     lab = {"D1": "same tok\nsim ctx", "D2": "same tok\ndiff ctx", "D3": "diff tok\nsim ctx", "D4": "diff tok\ndiff ctx"}
     for ax, f in zip(axes[0], fams):
         ms = [m for m in models if m.startswith(f + "-")]
@@ -437,8 +440,10 @@ def fig09():
                 ax.plot([i + (j - (len(groups) - 1) / 2) * w] * len(vals), vals, "o", color=INK, ms=3)
         ax.set_xticks(range(4))
         ax.set_xticklabels([lab[d] for d in ("D1", "D2", "D3", "D4")], fontsize=8)
-        ax.set_ylabel("ΔNLL at the position (nats)")
-        ax.set_title(f"{f}: donor replaces one channel group at both boundaries", fontsize=9, loc="left")
+        if f == fams[0]:
+            ax.set_ylabel("ΔNLL at the position (nats)")
+        ax.set_title(f"{f}" + (" (static / dynamic = S256 halves, no split)" if f in ("R7c2", "R3") else ""),
+                     fontsize=9, loc="left")
         ax.legend(fontsize=7.5)
         ax.grid(axis="x", visible=False)
     fig.suptitle("Token identity × context donor intervention — confirm5 receivers, stat5 donors (bars = seed mean, dots = seeds)",
@@ -479,7 +484,7 @@ def fig10():
 
 
 def fig05():
-    me = lj(AN / "mechanism.json")
+    me = lj(AN / "mechanism_1b.json")
     if not need("fig05_overlap_specialization", me):
         return
     rows = []
