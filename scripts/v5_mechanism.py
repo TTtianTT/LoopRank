@@ -357,7 +357,7 @@ def donor_design(rec_es, don_es, n_rec=3000, L=32):
     Xd, Yd = don_es.X.numpy(), don_es.Y.numpy()
     wd, pd = np.nonzero((Yd >= 0) & (np.arange(SEQ)[None, :] >= L))
     td = Xd[wd, pd]
-    V = int(Xd.max()) + 1
+    V = LMConfig().vocab
     cnt = np.bincount(Xd[Yd >= 0], minlength=V)
     dfreq = np.zeros(V)
     for w in range(len(Xd)):

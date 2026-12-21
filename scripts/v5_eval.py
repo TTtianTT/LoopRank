@@ -54,7 +54,7 @@ def main():
     ap.add_argument("--tag", default="final")
     ap.add_argument("--freeze", default=None)
     ap.add_argument("--sets", default="dev4")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", required=True, help="output dir (with --freeze: default for entries without 'out')")
     ap.add_argument("--prefix-src", action="store_true", help="output directory name = <pv>-<stage>-<name>")
     a = ap.parse_args()
     sets = {n: EvalSet(n) for n in a.sets.split(",")}
@@ -72,7 +72,7 @@ def main():
                 want = fz["data"][n]["sha256"]
                 got = sha256(ROOT / fz["data"][n]["file"])
                 assert got == want, f"{n}: data hash mismatch"
-            jobs.append((e["name"], e["ckpt"], h))
+            jobs.append((e["name"], e["ckpt"], h, e.get("out", a.out)))   # freeze: per-model output dir
     else:
         for n in a.names.split(","):
             if ":" in n:
@@ -81,9 +81,9 @@ def main():
             else:
                 pv, stage = a.src.split(":")
             p = CK[pv] / stage / n / f"{a.tag}.pt"
-            jobs.append((f"{pv}-{stage}-{n}" if a.prefix_src else n, str(p), sha256(p)))
-    for name, ckpt, h in jobs:
-        out = RES5 / a.out / name
+            jobs.append((f"{pv}-{stage}-{n}" if a.prefix_src else n, str(p), sha256(p), a.out))
+    for name, ckpt, h, od in jobs:
+        out = RES5 / od / name
         if all((out / f"perdoc_{n}_{a.tag}.npz").exists() for n in sets):
             print("skip", name, flush=True)
             continue

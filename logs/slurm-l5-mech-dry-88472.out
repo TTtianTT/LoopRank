@@ -1,0 +1,18 @@
+JOB 88472 l5-mech-dry on node01 start 2026-12-21T13:13:33+08:00 (CPU only)
+GIT c7e6b8b4db0aa0a893bad0b3268f3c794d5f8352 dirty=1
+CMD: scripts/v5_mech_dryrun.py
+probe5 windows 7045 union positions 864161 3s
+P1_cur {0: 200000, 1: 49825, 2: 49863} classes(train) 1000
+P2_prev {0: 200000, 1: 49821, 2: 49858} classes(train) 1000
+P3_next {0: 199800, 1: 49777, 2: 49816} classes(train) 999
+P4_freq {0: 20000, 1: 5000, 2: 5000} classes(train) 5
+P5_pos {0: 32000, 1: 8000, 2: 8000} classes(train) 8
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/LoopRank/scripts/v5_mech_dryrun.py", line 24, in <module>
+    design, dm = M.donor_design(EvalSet("dev5"), EvalSet("stat5"), n_rec=300)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/LoopRank/scripts/v5_mechanism.py", line 379, in donor_design
+    ok = kc[tr_.astype(np.int64) * 8 + pr // 64] >= 40
+         ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 255896 is out of bounds for axis 0 with size 255824
+srun: error: node01: task 0: Exited with exit code 1

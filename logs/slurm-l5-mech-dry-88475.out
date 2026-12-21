@@ -1,0 +1,13 @@
+JOB 88475 l5-mech-dry on node01 start 2026-12-21T13:15:19+08:00 (CPU only)
+GIT c7e6b8b4db0aa0a893bad0b3268f3c794d5f8352 dirty=2
+CMD: scripts/v5_mech_dryrun.py
+probe5 windows 7045 union positions 864161 2s
+P1_cur {0: 200000, 1: 49825, 2: 49863} classes(train) 1000
+P2_prev {0: 200000, 1: 49821, 2: 49858} classes(train) 1000
+P3_next {0: 199800, 1: 49777, 2: 49816} classes(train) 999
+P4_freq {0: 20000, 1: 5000, 2: 5000} classes(train) 5
+P5_pos {0: 32000, 1: 8000, 2: 8000} classes(train) 8
+donor design 300 {'freq_edges': [4.700480365792417, 6.066108090103747, 7.776954403322442, 10.114437057749631], 'n_candidates': 525616, 'L': 32} 5s
+mean cosine D1..D4 [0.06  0.012 0.053 0.009]
+example {'w': 2, 'p': 181, 'tok': 2998, 'same_sim': (3943, 173, 0.09578054641639146), 'same_dif': (3669, 163, 0.021866399159104627), 'diff_sim': (2887, 155, 0.05694922485702209), 'diff_dif': (4279, 142, 0.02048428131899738)}
+END 2026-12-21T13:15:30+08:00
