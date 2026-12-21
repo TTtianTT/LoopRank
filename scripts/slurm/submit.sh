@@ -88,10 +88,21 @@ budget_state() {   # prints: consumed_gpu_h remaining_reserved_gpu_h
       n = split($5 "," $6, kv, ",")
       for (i = 1; i <= n; i++) if (kv[i] ~ /^gres\/gpu=/) { split(kv[i], a, "="); if (a[2] + 0 > g) g = a[2] + 0 }
       used += g * $3 / 3600
-      if ($2 == "RUNNING" || $2 == "PENDING" || $2 == "REQUEUED" || $2 == "SUSPENDED") {
+      if ($2 == "RUNNING" || $2 == "REQUEUED" || $2 == "SUSPENDED") {
         rem = $4 * 60 - $3; if (rem < 0) rem = 0; res += g * rem / 3600 }
     }
-    END { printf "%.4f %.4f\n", used + 0, res + 0 }'
+    END { printf "%.4f %.4f\n", used + 0, res + 0 }' | {
+    # pending jobs (incl. those held by a dependency, which sacct does not list) are reserved from squeue: full time limit
+    read -r used res
+    pend=$(squeue -u "$USER" -h -t PENDING -o "%j|%l|%b" 2>/dev/null | awk -F'|' -v pre="$PREFIX" '
+      index($1, pre) == 1 {
+        g = 0; if (match($3, /gpu[^,]*:[0-9]+/)) { s = substr($3, RSTART, RLENGTH); sub(/.*:/, "", s); g = s + 0 }
+        t = $2; d = 0; if (index(t, "-")) { split(t, dd, "-"); d = dd[1]; t = dd[2] }
+        n = split(t, hms, ":"); sec = (n == 3) ? hms[1] * 3600 + hms[2] * 60 + hms[3] : (n == 2 ? hms[1] * 60 + hms[2] : hms[1] * 60)
+        res += g * (d * 86400 + sec) / 3600 }
+      END { printf "%.4f", res + 0 }')
+    awk -v u="$used" -v r="$res" -v p="$pend" 'BEGIN { printf "%.4f %.4f\n", u, r + p }'
+  }
 }
 
 if (( STATUS == 1 )); then read -r U R <<<"$(budget_state)"; echo "pilot=${PILOT} consumed=${U} reserved=${R} user_gpus_all_projects=$(user_gpus) cap=${GPU_CAP} budget=${BUDGET_GPU_H}"; exit 0; fi

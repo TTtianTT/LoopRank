@@ -27,3 +27,9 @@ sbatch → srun (B300q).
 - Plan revision R1 (before any v5 result): HR-rect (Rectified Looped Transformer-style zero-parameter scalar damping, η = 1/3, 1/2) added to Stage 28.
 - Job 88456 (CPU): py_compile of the new scripts; `scripts/v5_make_runs.py screen` wrote 56 screening configs (`configs/pilot_v5/runs/screen/`). HE-cal (57th) is written inside screening chain A after the GPU-audit calibration (rule fixed in PLAN §4).
 - Data prep 88453 still running (hashing FineWeb shards 000–004 for the dedup audit).
+
+## 2026-12-21 13:05 — screening queue submitted
+- Fix in `scripts/slurm/submit.sh` (budget guard): `sacct` does not list pending jobs held by a dependency, so their time limits were missing from the projected budget (the GPU cap itself reads `squeue` and was correct). Pending jobs are now reserved from `squeue` at their full time limit. `--status` after the fix: reserved 6.0 GPU-h (= 2:45 + 3:15).
+- 88459 `l5-screen-A` (1 GPU, 2:45, after 88453): GPU audit → HE-cal config → 28 runs (R ×13, S256-v5, O ×9, HE-cal, A4/S256 at lr 1.5e-3 / 2.5e-3).
+- 88460 `l5-screen-B` (1 GPU, 3:15, after 88453): dev5 evaluation of reused checkpoints (v3/v4 100M screen, v3 s18 / v4 s23 1B, v4 s24 3B) → 29 runs (H ×25 incl. HR-rect, R3/A3 at lr 1.5e-3 / 2.5e-3).
+- 88465 `l5-sense-lex` (CPU, after 88453): builds and freezes the P6 word-sense task (`configs/pilot_v5/sense_lexicon.json`) before any probe result.
