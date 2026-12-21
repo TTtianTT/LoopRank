@@ -1,0 +1,9 @@
+JOB 88754 l5-an-check-sense on node01 start 2026-12-21T21:30:39+08:00 (CPU only)
+GIT 783cbe00b6250d397c836c887eac32de406a2cea dirty=1
+CMD: scripts/v5_check_sense.py
+{'word': (6088,), 'sense': (6088,), 'half': (6088,), 'doc': (6088,), 'p': (6088,), 'abs_idx': (6088,), 'pos': (6088,), 'bucket': (6088,), 'attribute': (6088,), 'word_group': (6088,)}
+half (array([1, 2]), array([3204, 2884]))
+attribute (array([-1,  0,  1]), array([1110, 2489, 2489]))
+word_group (array([0, 1, 2]), array([1110, 2292, 2686]))
+sense (array([0, 1]), array([3044, 3044]))
+END 2026-12-21T21:30:41+08:00

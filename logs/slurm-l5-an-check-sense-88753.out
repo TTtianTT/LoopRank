@@ -1,0 +1,5 @@
+JOB 88753 l5-an-check-sense on node01 start 2026-12-21T21:30:02+08:00 (CPU only)
+GIT 783cbe00b6250d397c836c887eac32de406a2cea dirty=1
+CMD: /tmp/claude-2006/s/271403626008/scratchpad/check_sense.py
+/dataset1/zailong/workspace/LoopRank/.venv/bin/python: can't open file '/tmp/claude-2006/s/271403626008/scratchpad/check_sense.py': [Errno 2] No such file or directory
+srun: error: node01: task 0: Exited with exit code 2
