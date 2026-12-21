@@ -122,3 +122,14 @@ Extra 1B seeds (PLAN R5; Stage 23 protocol; all four passed the room rule):
 | 88376 | `v4_analyze_s24.py` (CPU; dev4 descriptive only) | `analysis/s24.json` |
 | 88377 | confirm-eval (GPU, `v4_confirm_queue.sh`): `v4_freeze.py --verify` (43 files, 0 mismatches) → `v4_eval.py --freeze` confirm4 + cross4 on 12 × 3B (→ `confirm/`, 51 s) and 18 × 1B (→ `confirm1b/`, 62 s) | COMPLETED, 2:01 |
 | 88378 | an-confirm (CPU): `v4_analyze_s24.py --confirm` → `analysis/confirm.json` | **C ESTABLISHED; D STRONG; B: S256 vs B256 at 3B +0.020 % [−0.047, +0.088], equivalent at ±0.5 % and ±1 % (TOST); E.1 ESTABLISHED** |
+
+## Stage 25 mechanism, extra-seed evaluation, figures, budget
+
+| job | what | result |
+|---|---|---|
+| 88379 | mech-A (GPU): `v4_freeze.py --verify` → `v4_mechanism.py all` on A4/B256/S256 seeds 3–4 3B finals (confirm4; stat4) | COMPLETED, 11:14 |
+| 88383 | mech-B (GPU): verify → `all` on seed 5 finals → `grads` on the 9 model_tok1000M checkpoints (→ `mech_1b/`) | COMPLETED, 6:36 |
+| 88384 | s23x-eval (GPU): S128-s1/s2, S384-s1/s2 on dev4, confirm3, cross3 (→ `s23_eval/`) | COMPLETED, 0:37 |
+| 88385 | an-s23c (CPU): `v4_analyze_s23.py` with the extra seeds; `s23_selection.json` unchanged (verified by diff) | E.2 (dev4, 3 seeds): S128 vs S256 +0.16 %, S384 vs S256 +0.20 % (0/3 each) |
+| 88380, 88381, 88388 | figures (CPU): fig04–07, fig10, fig11; fig05 (mixed-phase points removed), fig06/07 (final-checkpoint panel), fig11 (independent axes) | ok, inspected |
+| 88386 | an-mech (CPU): `v4_analyze_mech.py` → `analysis/mech.json`; fig02, fig03, fig08, fig09, fig10; `v4_budget.py` | consumed 20.89 GPU-h, disk 26.9 GB |

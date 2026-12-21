@@ -1,0 +1,318 @@
+{
+ "budget_gpu_h": 25.0,
+ "consumed_gpu_h": 20.8889,
+ "remaining_gpu_h": 4.1111,
+ "by_stage_gpu_h": {
+  "S21": 0.0561,
+  "S22": 0.7803,
+  "S23": 4.9194,
+  "S24": 14.6278,
+  "S25": 0.3156,
+  "S26": 0.1561,
+  "confirm": 0.0336
+ },
+ "n_jobs": 52,
+ "n_gpu_jobs": 30,
+ "n_cpu_jobs": 22,
+ "by_state_gpu_h": {
+  "COMPLETED": 20.8889
+ },
+ "failed_or_cancelled": [
+  {
+   "job_id": "87778",
+   "name": "l4-pytest",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "88254",
+   "name": "l4-an-s24-smoke",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  }
+ ],
+ "peak_concurrent_gpus_this_pilot": 2,
+ "peak_concurrent_gpus_account_all_projects_since_start": 2,
+ "max_concurrent_gpus_note": "enforced at submission by scripts/slurm/submit.sh (all projects, running+pending <= 2)",
+ "partitions": [
+  "B300q"
+ ],
+ "disk_bytes": {
+  "looprank_v4_total(/export/home4/zailong/looprank_v4)": 26853639716,
+  "results_pilot_v4": 15159850
+ },
+ "disk_total_gb": 26.87,
+ "disk_cap_gb": 40,
+ "gpu_jobs": [
+  {
+   "job_id": "87780",
+   "name": "l4-gpu-audit",
+   "stage": "S21",
+   "state": "COMPLETED",
+   "elapsed_s": 202,
+   "gpus": 1,
+   "gpu_h": 0.0561
+  },
+  {
+   "job_id": "87785",
+   "name": "l4-screen-L1",
+   "stage": "S22",
+   "state": "COMPLETED",
+   "elapsed_s": 1389,
+   "gpus": 1,
+   "gpu_h": 0.3858
+  },
+  {
+   "job_id": "87786",
+   "name": "l4-screen-L2",
+   "stage": "S22",
+   "state": "COMPLETED",
+   "elapsed_s": 1420,
+   "gpus": 1,
+   "gpu_h": 0.3944
+  },
+  {
+   "job_id": "87809",
+   "name": "l4-s23-LA",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 5835,
+   "gpus": 1,
+   "gpu_h": 1.6208
+  },
+  {
+   "job_id": "87810",
+   "name": "l4-s23-LB",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 5915,
+   "gpus": 1,
+   "gpu_h": 1.6431
+  },
+  {
+   "job_id": "87958",
+   "name": "l4-s23-evalA",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 37,
+   "gpus": 1,
+   "gpu_h": 0.0103
+  },
+  {
+   "job_id": "87960",
+   "name": "l4-s24-A4-s3",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4326,
+   "gpus": 1,
+   "gpu_h": 1.2017
+  },
+  {
+   "job_id": "88246",
+   "name": "l4-s23-evalA2",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 49,
+   "gpus": 1,
+   "gpu_h": 0.0136
+  },
+  {
+   "job_id": "88248",
+   "name": "l4-s24-B256-s3",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4463,
+   "gpus": 1,
+   "gpu_h": 1.2397
+  },
+  {
+   "job_id": "88249",
+   "name": "l4-s24-A3-FM-B256-s3",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4438,
+   "gpus": 1,
+   "gpu_h": 1.2328
+  },
+  {
+   "job_id": "88282",
+   "name": "l4-s24-A4-s4",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4331,
+   "gpus": 1,
+   "gpu_h": 1.2031
+  },
+  {
+   "job_id": "88283",
+   "name": "l4-s26-bench",
+   "stage": "S26",
+   "state": "COMPLETED",
+   "elapsed_s": 245,
+   "gpus": 1,
+   "gpu_h": 0.0681
+  },
+  {
+   "job_id": "88287",
+   "name": "l4-s24-B256-s4",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4449,
+   "gpus": 1,
+   "gpu_h": 1.2358
+  },
+  {
+   "job_id": "88311",
+   "name": "l4-mech-smoke-gpu",
+   "stage": "S25",
+   "state": "COMPLETED",
+   "elapsed_s": 66,
+   "gpus": 1,
+   "gpu_h": 0.0183
+  },
+  {
+   "job_id": "88314",
+   "name": "l4-s26-bench2",
+   "stage": "S26",
+   "state": "COMPLETED",
+   "elapsed_s": 317,
+   "gpus": 1,
+   "gpu_h": 0.0881
+  },
+  {
+   "job_id": "88318",
+   "name": "l4-s24-A3-FM-B256-s4",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4447,
+   "gpus": 1,
+   "gpu_h": 1.2353
+  },
+  {
+   "job_id": "88319",
+   "name": "l4-s24-A4-s5",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4307,
+   "gpus": 1,
+   "gpu_h": 1.1964
+  },
+  {
+   "job_id": "88334",
+   "name": "l4-s24-B256-s5",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4464,
+   "gpus": 1,
+   "gpu_h": 1.24
+  },
+  {
+   "job_id": "88335",
+   "name": "l4-s24-A3-FM-B256-s5",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4434,
+   "gpus": 1,
+   "gpu_h": 1.2317
+  },
+  {
+   "job_id": "88340",
+   "name": "l4-s24-S256-s3",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4333,
+   "gpus": 1,
+   "gpu_h": 1.2036
+  },
+  {
+   "job_id": "88341",
+   "name": "l4-s24-S256-s4",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4333,
+   "gpus": 1,
+   "gpu_h": 1.2036
+  },
+  {
+   "job_id": "88355",
+   "name": "l4-s24-S256-s5",
+   "stage": "S24",
+   "state": "COMPLETED",
+   "elapsed_s": 4335,
+   "gpus": 1,
+   "gpu_h": 1.2042
+  },
+  {
+   "job_id": "88356",
+   "name": "l4-s23x-S128-s1",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 1464,
+   "gpus": 1,
+   "gpu_h": 0.4067
+  },
+  {
+   "job_id": "88366",
+   "name": "l4-s23x-S384-s1",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 1462,
+   "gpus": 1,
+   "gpu_h": 0.4061
+  },
+  {
+   "job_id": "88372",
+   "name": "l4-s23x-S128-s2",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 1464,
+   "gpus": 1,
+   "gpu_h": 0.4067
+  },
+  {
+   "job_id": "88374",
+   "name": "l4-s23x-S384-s2",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 1447,
+   "gpus": 1,
+   "gpu_h": 0.4019
+  },
+  {
+   "job_id": "88377",
+   "name": "l4-confirm-eval",
+   "stage": "confirm",
+   "state": "COMPLETED",
+   "elapsed_s": 121,
+   "gpus": 1,
+   "gpu_h": 0.0336
+  },
+  {
+   "job_id": "88379",
+   "name": "l4-mech-A",
+   "stage": "S25",
+   "state": "COMPLETED",
+   "elapsed_s": 674,
+   "gpus": 1,
+   "gpu_h": 0.1872
+  },
+  {
+   "job_id": "88383",
+   "name": "l4-mech-B",
+   "stage": "S25",
+   "state": "COMPLETED",
+   "elapsed_s": 396,
+   "gpus": 1,
+   "gpu_h": 0.11
+  },
+  {
+   "job_id": "88384",
+   "name": "l4-s23x-eval",
+   "stage": "S23",
+   "state": "COMPLETED",
+   "elapsed_s": 37,
+   "gpus": 1,
+   "gpu_h": 0.0103
+  }
+ ]
+}
