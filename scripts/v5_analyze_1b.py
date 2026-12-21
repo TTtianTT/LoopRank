@@ -73,6 +73,18 @@ def main():
     out["rules"]["rule2_triggered"] = trig2
     out["rules"]["rule2_extra_seeds"] = trig2[:2]          # PLAN revision R4: at most the two best get seeds 1-2
     out["rules"]["rule2_not_run_budget"] = trig2[2:]
+    # P0 = R3 or a rule-2 variant with seeds 0-2: lowest three-seed mean dev5 NLL (needs every seed)
+    p0c = {}
+    for n in ["R3"] + trig2[:2]:
+        v = [get(n, s) for s in (0, 1, 2)]
+        p0c[n] = None if any(x is None for x in v) else float(np.mean([x[0].sum() / x[1].sum() for x in v]))
+    out["rules"]["P0_candidates_mean3_dev5"] = p0c
+    out["rules"]["P0"] = (min(p0c, key=p0c.get) if all(x is not None for x in p0c.values()) else
+                          "undetermined (seeds missing)")
+    for n in trig2[:2]:
+        c = cmp(n, "R3", [0, 1, 2])
+        if c is not None:
+            P[f"{n} vs R3 (3 seeds)"] = c
     # rule 3: best soft at 1B seed 0 vs S256 seed 0
     soft = sel["to_1b_seed0_soft"]
     P["rule3"] = {n: cmp(n, "S256", [0]) for n in soft}

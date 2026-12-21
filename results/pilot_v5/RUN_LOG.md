@@ -57,3 +57,10 @@ sbatch → srun (B300q).
   - rule 3: best soft at 1B = HA-lc (−0.20 % vs S256-s0; HE-tok +0.10 %) → HA-lc seeds 1–2.
   - rule 5: A4 best 1e-3 (5e-4: 3.1369, 1.25e-3: 3.2785 — completed but 0.18 nat worse; no plateau), S256 best 1.5e-3 by only 0.05 % (< 0.3 %, so 3B stays at 1e-3 / reuse), R3 best 1e-3 (5e-4 3.1350, 1.25e-3 3.1679). R3's 3B LR = 1e-3. P1b = overlap variant (decided after O50/O0 seeds 0–2).
 - 88560 (CPU): configs R7c2/R5/HA-lc seeds 1–2. Queued 1b-C1 (probe S256-s3 3B first = mechanism timing measurement, then R7c2-s1, R5-s1, HA-lc-s1) and 1b-C2 (seeds 2) with `--wait-slot`.
+
+## 2026-12-21 19:40 — 1B phase 2 complete; LR results (milestone 5)
+- 88556 / 88557: 11/11 COMPLETED (R3-s1/s2, O50 / O0 seeds 0–2, S256-lr5e-4, A3-lr5e-4, A3-lr1.5e-3).
+- 88672 (CPU) `v5_analyze_1b.py` + figures 2, 4, 6. dev5, 1B (selection set; secondary):
+  - LR (seed 0, dev5 NLL; 5e-4 / 1e-3 / high): A4 3.1369 / 3.1020 / 3.2785 (1.25e-3); S256 3.1354 / 3.0916 / 3.0900 (1.5e-3); R3 3.1350 / 3.0969 / 3.1679 (1.25e-3); A3 3.1458 / 3.1131 / 3.1139 (1.5e-3). Best LR = 1e-3 for A4, R3, A3; S256's best is 1.5e-3 but by 0.05 % only (< 0.3 %). Rule 5: no LR change at 3B; P1b = overlap variant.
+  - S256 vs A4 −0.80 % [−0.91, −0.69] (3 seeds); S256 vs R3 −0.06 % [−0.16, +0.05] (3 seeds; R3 s0 / s1 / s2 = 3.0969 / 3.0971 / 3.0934); O50 vs S256 +0.47 % [+0.36, +0.58]; O0 vs S256 +1.10 % [+0.99, +1.21]; P1b overlap variant = O0 (larger gap) — P1b itself is not expected to fit the 24.5 GPU-h self-cap.
+- 88670 (1b-C1: probe S256-s3 timing + R7c2/R5/HA-lc seed 1) and 88671 (1b-C2: seed 2) running. The three `tp-r3-n4-*` jobs pending under the account belong to another project (TurnPrint), are CPU-only (RTXq, no GPU TRES) and start ≥ 2026-12-22 18:18; untouched.
