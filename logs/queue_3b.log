@@ -1,0 +1,22 @@
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 3; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 3; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 2; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 2; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 2; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 2; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 2; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 2; requested 1; cap 2
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=0.0000  new(max)=5.0000  projected=19.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 0; requested 1; cap 2
+SUBMITTED 88741 l5-3b-A gpus=1 time=05:00:00 partition=B300q
+[budget] consumed=14.2478 GPU-h  reserved(running/pending)=5.0000  new(max)=5.0000  projected=24.2478 / 25.0
+[gpu-cap] user GPUs (running+pending, all projects) = 1; requested 1; cap 2
+SUBMITTED 88742 l5-3b-B gpus=1 time=05:00:00 partition=B300q

@@ -72,7 +72,8 @@ def load(ckpt):
     m = LoopLM(LMConfig(**cfg["lm"]), ArchConfig(**cfg["arch"]), seed=cfg["seed"])
     m.load_state_dict(sd["model"])
     m = m.to(dev).eval()
-    m.stack_fn = torch.compile(m.stack, dynamic=False)
+    if os.environ.get("V5_MECH_COMPILE", "1") != "0":    # "0" only for the CPU smoke test
+        m.stack_fn = torch.compile(m.stack, dynamic=False)
     return m
 
 
@@ -549,6 +550,7 @@ def main():
     ap.add_argument("--don-set", default="stat5")
     ap.add_argument("--stages", default=",".join(STAGES), help="probe-fit stages (A models use y1/y2 for x1/x2)")
     ap.add_argument("--skip-done", action="store_true")
+    ap.add_argument("--smoke", action="store_true", help="donor code test without a freeze: never on confirm5 / cross5")
     a = ap.parse_args()
     FIT_STAGES[:] = [st for st in a.stages.split(",") if st]
     assert set(FIT_STAGES) <= set(STAGES), FIT_STAGES
@@ -575,8 +577,9 @@ def main():
                 "n": {t: {s: int(len(v)) for s, v in d.items()} for t, d in pdat[0].items()}}
         (out_dir / "probe_design.json").write_text(json.dumps(meta, indent=1))
     else:
-        assert a.freeze, "donor evaluation reads confirm5: only after freeze 2 (--freeze configs/pilot_v5/confirm.json)"
-        fz = json.loads(Path(a.freeze).read_text())
+        smoke_ok = a.smoke and a.rec_set not in ("confirm5", "cross5") and a.don_set not in ("confirm5", "cross5")
+        assert a.freeze or smoke_ok, "donor evaluation reads confirm5: only after freeze 2 (--freeze configs/pilot_v5/confirm.json)"
+        fz = json.loads(Path(a.freeze).read_text()) if a.freeze else {}
         for s in (a.rec_set, a.don_set):
             p = ROOT / "cache" / "pilot_v5" / "data" / f"{s}.npz"
             want = fz.get("data_sha256", {}).get(s)

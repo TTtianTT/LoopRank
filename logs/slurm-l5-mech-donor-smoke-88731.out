@@ -1,0 +1,9 @@
+JOB 88731 l5-mech-donor-smoke on node01 start 2026-12-21T21:10:09+08:00 (CPU only)
+GIT 22949d6076f1451fe7730e8f59e69e17ce3dc46f dirty=2
+CMD: scripts/v5_mechanism.py donor --smoke --rec-set dev5 --don-set stat5 --n-rec 48 --out mechanism/donor_smoke --models S256-v5-s0=cache/pilot_v5/ckpt/screen/S256-v5-s0/final.pt,A4-s0=cache/pilot_v3/ckpt/screen/A4-s0/final.pt,R7c2-s0=cache/pilot_v5/ckpt/screen/R7c2-s0/final.pt,O50-s0=cache/pilot_v5/ckpt/screen/O50-s0/final.pt
+donor design: 48 receivers
+S256-v5-s0 80s {"D1|static|dnll_pos": 0.2899, "D1|dynamic|dnll_pos": 0.7458, "D1|rand_a|dnll_pos": 0.4572, "D2|static|dnll_pos": 0.398, "D2|dynamic|dnll_pos": 1.0089, "D2|rand_a|dnll_pos": 0.5173, "D3|static|dnll_pos": 4.9317, "D3|dynamic|dnll_pos": 0.8908, "D3|rand_a|dnll_pos": 1.9349, "D4|static|dnll_pos": 4.1428, "D4|dynamic|dnll_pos": 0.8494, "D4|rand_a|dnll_pos": 2.1489}
+A4-s0 42s {"D1|rand_a|dnll_pos": 0.5256, "D2|rand_a|dnll_pos": 0.4477, "D3|rand_a|dnll_pos": 2.2891, "D4|rand_a|dnll_pos": 1.8347}
+R7c2-s0 84s {"D1|static|dnll_pos": 0.3635, "D1|dynamic|dnll_pos": 0.2475, "D1|rand_a|dnll_pos": 0.3825, "D2|static|dnll_pos": 0.3092, "D2|dynamic|dnll_pos": 0.3704, "D2|rand_a|dnll_pos": 0.4013, "D3|static|dnll_pos": 2.0424, "D3|dynamic|dnll_pos": 1.515, "D3|rand_a|dnll_pos": 1.5479, "D4|static|dnll_pos": 1.7347, "D4|dynamic|dnll_pos": 1.5192, "D4|rand_a|dnll_pos": 1.1863}
+O50-s0 81s {"D1|static|dnll_pos": 0.6603, "D1|dynamic|dnll_pos": 1.2767, "D1|rand_a|dnll_pos": 0.3241, "D2|static|dnll_pos": 0.5731, "D2|dynamic|dnll_pos": 1.4707, "D2|rand_a|dnll_pos": 0.3494, "D3|static|dnll_pos": 5.5442, "D3|dynamic|dnll_pos": 3.1565, "D3|rand_a|dnll_pos": 2.2404, "D4|static|dnll_pos": 5.0903, "D4|dynamic|dnll_pos": 2.9055, "D4|rand_a|dnll_pos": 1.941}
+END 2026-12-21T21:15:23+08:00
