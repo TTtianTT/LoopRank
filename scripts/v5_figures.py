@@ -101,7 +101,8 @@ def fig02():
     if not need("fig02_injection", sc):
         return
     names = ["S256", "R1-0.1", "R1-0.25", "R1-0.5", "R1-1.0", "R2", "R6r", "R6n", "R3", "R6c", "R5", "R7s2", "R7c2", "R7c1"]
-    ncol = 2 if t1 else 1
+    cf = lj(AN / "confirm.json")
+    ncol = 1 + bool(t1) + bool(cf)
     fig, axes = plt.subplots(1, ncol, figsize=(5.2 * ncol, 4.6), squeeze=False)
     dotrow(axes[0, 0], names, sc["vs_A4"], "(a) 100M tokens, seed 0, dev5 (exploratory)", "A4")
     if t1:
@@ -118,8 +119,31 @@ def fig02():
                 comp[f"{n} (seed 0)"] = P[k]
         cols = {r: C[fam(r.split()[0])] for r in rows}
         dotrow(axes[0, 1], rows, comp, "(b) 1B tokens, dev5 (seed-averaged where 3 seeds)", "A4", cols)
-        for i, r in enumerate(rows[::-1]):
-            pass
+    if cf:
+        # (c) confirmation: 3B models, seeds 3-5, seed-averaged per-document NLL; filled = confirm5 (primary),
+        # open = cross5 (replication); small ticks = single seeds on confirm5
+        ax = axes[0, -1]
+        fz1 = lj(ROOT / "configs" / "pilot_v5" / "confirm_plan.json")
+        p0 = fz1["selection"]["P0"]
+        names = [n for n in ("S256", p0, "A3-FM-S", "B256", "A3-FM-B256")
+                 if f"context: {n} vs A4 (3B)" in cf["comparisons"]]
+        ys = np.arange(len(names))[::-1]
+        for y, n in zip(ys, names):
+            c = cf["comparisons"][f"context: {n} vs A4 (3B)"]
+            col = C[fam(n)] if n != "A3-FM-S" else C["A3"]
+            for st, dy, face in (("confirm5", 0.12, col), ("cross5", -0.12, "white")):
+                m, lo, hi = pct(c[st])
+                ax.plot([lo, hi], [y + dy, y + dy], color=col, lw=1.6, solid_capstyle="round")
+                ax.plot(m, y + dy, "o", color=col, mfc=face, ms=6, mew=1.2)
+            for v in c["confirm5"].get("per_seed_rel_ppl", []):
+                ax.plot(100 * v, y + 0.12, "|", color=INK2, ms=7, mew=1.0)
+        ax.set_yticks(ys)
+        ax.set_yticklabels(names)
+        ax.axvline(0, color=INK2, lw=0.8)
+        ax.set_xlabel("relative PPL vs A4 (%)  [95% document-bootstrap CI]")
+        ax.set_title("(c) 3B tokens, seeds 3–5 — confirmation\n● confirm5 (primary)  ○ cross5  | single seeds",
+                     fontsize=9.5, loc="left")
+        ax.grid(axis="y", visible=False)
     save(fig, "fig02_injection")
 
 

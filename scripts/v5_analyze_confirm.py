@@ -162,7 +162,9 @@ def main():
     else:
         D["F"] = {"verdict": "NOT RUN (A3-FM-S not trained); historical comparison with A3-FM-B256 stays qualified"}
     # ------------------------------------------------------------------ other 3B context (reused + new)
-    for x, y in (("S256", "A4"), ("S256", "B256"), ("S256", "A3-FM-B256"), (p0, "A4"), ("A3-FM-S", "A4")):
+    # PLAN R7 (after freeze 2, before any confirm5 read): B256 / A3-FM-B256 vs A4, P0 vs A3-FM-S and B256 (report only)
+    for x, y in (("S256", "A4"), ("S256", "B256"), ("S256", "A3-FM-B256"), (p0, "A4"), ("A3-FM-S", "A4"),
+                 ("B256", "A4"), ("A3-FM-B256", "A4"), (p0, "A3-FM-S"), (p0, "B256")):
         if have(x, s3) and have(y, s3) and x != y:
             C[f"context: {x} vs {y} (3B)"] = {st: cmp(x, y, s3, st) for st in ("confirm5", "cross5")}
     dump(out, RES5 / "analysis" / "confirm.json")
