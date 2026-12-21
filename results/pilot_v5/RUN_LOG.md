@@ -38,3 +38,7 @@ sbatch → srun (B300q).
 - 88453 `l5-prep` COMPLETED (1664 s, CPU). New v5 sets from FineWeb-Edu shard 005 (exact-dup removal against shards 000–004: 27,364 docs; within 005: 2,561), 13-gram near-dup removal (≥ 0.5 of a doc's 13-grams in train5): dev5 909 docs / 937,223 valid tokens; confirm5 1,943 / 1,899,992; stat5 1,938 / 1,934,746; probe5 2,951 / 2,870,341; cross5 (C4 val shard 2) 1,840 / 1,000,087; sense5 pool 200,366 docs / 200.0M tokens. Mean 13-gram fraction found in train5: 0.068–0.082 (FineWeb sets; boilerplate), 0.0065 (cross5). Between-set 13-gram overlap ≤ 0.0015. Manifest: `manifests/pilot_v5/data_manifest.json`.
 - 88465 `l5-sense-lex` COMPLETED: rule-based P6 task frozen in `configs/pilot_v5/sense_lexicon.json` (samples `cache/pilot_v5/mech/sense_samples.npz`, sha256 c8fb4990…). 20 of 26 candidate words have a single-token target; 11 pass the pre-set cell rule (≥ 40 balanced samples per sense × keyword half): mouse, plant, cell, spring, match, tank, rock, virus, root, bug, tongue; 8 of them carry opposite attributes (lexical-item-disjoint task). 6,088 samples. No probe has been run.
 - 88459 / 88460 started 13:08 on node01 / node02 (account GPUs = 2 = cap).
+
+## 2026-12-21 13:15 — GPU audit passed (milestone 3)
+- 88459 step 1 `scripts/v5_gpu_audit.py`: 42/42 checks pass in 166 s (details in `PILOT_V5_MODEL_AUDIT.md` §4). HE-cal config written from the 100M calibration (α = 0.717, 0.596).
+- 88460 step 1: dev5 evaluation of reused v3/v4 100M screening checkpoints done; 1B / 3B reuse evaluation running.

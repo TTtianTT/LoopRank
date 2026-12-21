@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "alpha_per_boundary": [
+   0.7171708941459656,
+   0.5962284803390503
+  ],
+  "std_per_boundary": [
+   0.040931567549705505,
+   0.07233048975467682
+  ],
+  "ckpt": "v4:screen/S256-s0/final.pt",
+  "set": "stat5",
+  "n_windows": 128,
+  "n_positions": 65536
+ },
+ "train1b": {
+  "alpha_per_boundary": [
+   0.6804018020629883,
+   0.5950664281845093
+  ],
+  "std_per_boundary": [
+   0.045627862215042114,
+   0.07090066373348236
+  ],
+  "ckpt": "v4:s23/S256-s0/final.pt",
+  "set": "stat5",
+  "n_windows": 128,
+  "n_positions": 65536
+ }
+}

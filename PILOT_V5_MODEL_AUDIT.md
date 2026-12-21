@@ -68,4 +68,18 @@ s ∈ {b, e, e/rms(e)}。所有边界算术在 autocast 之外以 fp32 进行（
 
 ## 4. GPU 审计（`scripts/v5_gpu_audit.py`）
 
-（待运行后补充：bf16 初始点与恒等式、compile ≡ eager、v5 代码重现复用 checkpoint 的已记录 NLL、随机掩码、HE 校准、各 kind 吞吐。）
+作业 88459（screening chain A 的第一步），NVIDIA B300，torch 2.11.0+cu128，166 s，**42/42 项通过**（`results/pilot_v5/audit/gpu_audit.json`）。
+
+| 检查 | 结果 |
+|---|---|
+| 真实尺寸 bf16 初始点：R2、R3、R5、R6r、R6n、R6c、R7s2、R7c2、R7c1 的前向与 A4 **逐位相同**；R1-0.1（固定 α ≠ 0）与 A4 不同 | 通过 |
+| 恒等式：R3 取 a = M、c = 1 − M；HA/HR bimodal ε = 0；O100 carry / anchor —— 前向与 S256 **逐位相同** | 通过 |
+| compile ≡ eager（接口参数加扰动后）：R3、R5、R7c2、HA-lc、HE-tok、O0、RM-step，相对 logits 差 0.0062–0.0067（bf16 kernel 差异，与 v4 同量级） | 通过 |
+| v5 代码重算复用 checkpoint 的已记录 NLL：v3 screen A4-s0、v4 screen S256-s0、v3 s18 A4-s0、v4 s23 S256-s0（dev3），v4 s24 S256-s3、A4-s3（dev4） | 6/6，差值 **0.0** |
+| 随机掩码（RM-indep）：掩码在 GPU 上、同一步可复现、M1 ≠ M2；4 个评测掩码的平均 NLL = 逐掩码平均 | 通过 |
+| HE-cal 校准（stat5，128 窗口，65,536 位置；α = ‖M ⊙ δ‖ / ‖δ‖ 的均值）：100M（v4 screen S256-s0）α = (0.717, 0.596)，std (0.041, 0.072)；1B（v4 s23 S256-s0）α = (0.680, 0.595)，std (0.046, 0.071) | 写入 `he_calibration.json`；`HE-cal-s0.json` 使用 100M 值 |
+| 冒烟训练（40 步，eager）：R3、R5、R7c2、R6n、HA-lc、HR-ls、HE-tok、HA-rp、O0、O50a、RM-step、RM-cyc4 的损失都从 ≈ 9.99 降到 7.46–7.58，无 NaN | 通过 |
+
+参数量（冒烟记录）：R3 35,659,264（+1,024）；R5 36,182,528（+524,288 = 2 × 512²）；R7c2 35,659,264；R6n 35,658,241（+1）；HA-lc 35,658,752（+512）；其余与 A4 相同（35,658,240）。训练 FLOPs/token：R5 604,839,936（+1.05%），其余 598,548,480（逐元素接口运算单列，不计入）。冒烟吞吐是未编译的 eager 数值，不作为成本依据；成本以各 screening 运行的实测 `tokens_per_s_train` 为准。
+
+说明：HE 校准值说明 S256 的更新能量在边界 1 有约 72%（> √0.5）落在动态半区，所以 HE-sqrt（α = 0.707）与 HE-cal 在边界 1 接近、在边界 2 不同（0.707 vs 0.596）。

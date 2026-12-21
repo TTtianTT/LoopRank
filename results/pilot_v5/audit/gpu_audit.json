@@ -1,0 +1,336 @@
+{
+ "device": "NVIDIA B300 SXM6 AC",
+ "torch": "2.11.0+cu128",
+ "checks": {
+  "init_R1-0.1_differs_from_A4": {
+   "ok": true
+  },
+  "init_R2_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R3_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R5_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R6r_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R6n_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R6c_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R7s2_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R7c2_equals_A4_bf16": {
+   "ok": true
+  },
+  "init_R7c1_equals_A4_bf16": {
+   "ok": true
+  },
+  "R3_at_M_equals_S256_bf16": {
+   "ok": true
+  },
+  "bimodal0_anchor_equals_S256_bf16": {
+   "ok": true
+  },
+  "bimodal0_residual_equals_S256_bf16": {
+   "ok": true
+  },
+  "O100_carry_equals_S256_bf16": {
+   "ok": true
+  },
+  "O100_anchor_equals_S256_bf16": {
+   "ok": true
+  },
+  "compile_equals_eager_R3": {
+   "ok": true,
+   "rel_logits": 0.006256927270442247
+  },
+  "compile_equals_eager_R5": {
+   "ok": true,
+   "rel_logits": 0.006652927957475185
+  },
+  "compile_equals_eager_R7c2": {
+   "ok": true,
+   "rel_logits": 0.00623762421309948
+  },
+  "compile_equals_eager_HA-lc": {
+   "ok": true,
+   "rel_logits": 0.006418794859200716
+  },
+  "compile_equals_eager_HE-tok": {
+   "ok": true,
+   "rel_logits": 0.006320790387690067
+  },
+  "compile_equals_eager_O0": {
+   "ok": true,
+   "rel_logits": 0.0063857585191726685
+  },
+  "compile_equals_eager_RM-step": {
+   "ok": true,
+   "rel_logits": 0.00637973053380847
+  },
+  "reproduce_v3_screen_A4-s0_dev3": {
+   "ok": true,
+   "recomputed": 3.588411941822241,
+   "recorded": 3.588411941822241,
+   "diff": 0.0
+  },
+  "reproduce_v4_screen_S256-s0_dev3": {
+   "ok": true,
+   "recomputed": 3.5471687277223003,
+   "recorded": 3.5471687277223003,
+   "diff": 0.0
+  },
+  "reproduce_v3_s18_A4-s0_dev3": {
+   "ok": true,
+   "recomputed": 3.056436404231529,
+   "recorded": 3.056436404231529,
+   "diff": 0.0
+  },
+  "reproduce_v4_s23_S256-s0_dev3": {
+   "ok": true,
+   "recomputed": 3.0497275945224156,
+   "recorded": 3.0497275945224156,
+   "diff": 0.0
+  },
+  "reproduce_v4_s24_S256-s3_dev4": {
+   "ok": true,
+   "recomputed": 2.945444439038791,
+   "recorded": 2.945444439038791,
+   "diff": 0.0
+  },
+  "reproduce_v4_s24_A4-s3_dev4": {
+   "ok": true,
+   "recomputed": 2.957446357950583,
+   "recorded": 2.957446357950583,
+   "diff": 0.0
+  },
+  "random_mask_device_and_determinism": {
+   "ok": true,
+   "loss": 10.486818313598633
+  },
+  "random_mask_4mask_eval": {
+   "ok": true,
+   "per_mask": [
+    10.463117474818096,
+    10.46167510442317,
+    10.463876316134547,
+    10.46429442075573
+   ]
+  },
+  "smoke_R3": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.992095947265625,
+   "loss_last": 7.576101779937744,
+   "tokens_per_s_train": 246498.55316766235,
+   "params": 35659264,
+   "flops_train": 598548480.0
+  },
+  "smoke_R5": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.975090026855469,
+   "loss_last": 7.55121374130249,
+   "tokens_per_s_train": 270895.42588141776,
+   "params": 36182528,
+   "flops_train": 604839936.0
+  },
+  "smoke_R7c2": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.9921236038208,
+   "loss_last": 7.576810359954834,
+   "tokens_per_s_train": 301734.734853989,
+   "params": 35659264,
+   "flops_train": 598548480.0
+  },
+  "smoke_R6n": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.992125511169434,
+   "loss_last": 7.576444149017334,
+   "tokens_per_s_train": 301407.6418011327,
+   "params": 35658241,
+   "flops_train": 598548480.0
+  },
+  "smoke_HA-lc": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.99008846282959,
+   "loss_last": 7.479328155517578,
+   "tokens_per_s_train": 273153.41432219505,
+   "params": 35658752,
+   "flops_train": 598548480.0
+  },
+  "smoke_HR-ls": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.990510940551758,
+   "loss_last": 7.524669170379639,
+   "tokens_per_s_train": 302385.45852811483,
+   "params": 35658241,
+   "flops_train": 598548480.0
+  },
+  "smoke_HE-tok": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.991193771362305,
+   "loss_last": 7.479762554168701,
+   "tokens_per_s_train": 296505.2760461894,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "smoke_HA-rp": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.989672660827637,
+   "loss_last": 7.4939117431640625,
+   "tokens_per_s_train": 302814.8644408995,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "smoke_O0": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.99052906036377,
+   "loss_last": 7.550968170166016,
+   "tokens_per_s_train": 301545.76229455165,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "smoke_O50a": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.990670204162598,
+   "loss_last": 7.455508708953857,
+   "tokens_per_s_train": 303049.5942033827,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "smoke_RM-step": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.993049621582031,
+   "loss_last": 7.523354530334473,
+   "tokens_per_s_train": 303038.944867863,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "smoke_RM-cyc4": {
+   "ok": true,
+   "status": "PARTIAL",
+   "loss_first": 9.992751121520996,
+   "loss_last": 7.508516788482666,
+   "tokens_per_s_train": 303056.1846376808,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  }
+ },
+ "smoke": {
+  "R3": {
+   "status": "PARTIAL",
+   "loss_first": 9.992095947265625,
+   "loss_last": 7.576101779937744,
+   "tokens_per_s_train": 246498.55316766235,
+   "params": 35659264,
+   "flops_train": 598548480.0
+  },
+  "R5": {
+   "status": "PARTIAL",
+   "loss_first": 9.975090026855469,
+   "loss_last": 7.55121374130249,
+   "tokens_per_s_train": 270895.42588141776,
+   "params": 36182528,
+   "flops_train": 604839936.0
+  },
+  "R7c2": {
+   "status": "PARTIAL",
+   "loss_first": 9.9921236038208,
+   "loss_last": 7.576810359954834,
+   "tokens_per_s_train": 301734.734853989,
+   "params": 35659264,
+   "flops_train": 598548480.0
+  },
+  "R6n": {
+   "status": "PARTIAL",
+   "loss_first": 9.992125511169434,
+   "loss_last": 7.576444149017334,
+   "tokens_per_s_train": 301407.6418011327,
+   "params": 35658241,
+   "flops_train": 598548480.0
+  },
+  "HA-lc": {
+   "status": "PARTIAL",
+   "loss_first": 9.99008846282959,
+   "loss_last": 7.479328155517578,
+   "tokens_per_s_train": 273153.41432219505,
+   "params": 35658752,
+   "flops_train": 598548480.0
+  },
+  "HR-ls": {
+   "status": "PARTIAL",
+   "loss_first": 9.990510940551758,
+   "loss_last": 7.524669170379639,
+   "tokens_per_s_train": 302385.45852811483,
+   "params": 35658241,
+   "flops_train": 598548480.0
+  },
+  "HE-tok": {
+   "status": "PARTIAL",
+   "loss_first": 9.991193771362305,
+   "loss_last": 7.479762554168701,
+   "tokens_per_s_train": 296505.2760461894,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "HA-rp": {
+   "status": "PARTIAL",
+   "loss_first": 9.989672660827637,
+   "loss_last": 7.4939117431640625,
+   "tokens_per_s_train": 302814.8644408995,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "O0": {
+   "status": "PARTIAL",
+   "loss_first": 9.99052906036377,
+   "loss_last": 7.550968170166016,
+   "tokens_per_s_train": 301545.76229455165,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "O50a": {
+   "status": "PARTIAL",
+   "loss_first": 9.990670204162598,
+   "loss_last": 7.455508708953857,
+   "tokens_per_s_train": 303049.5942033827,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "RM-step": {
+   "status": "PARTIAL",
+   "loss_first": 9.993049621582031,
+   "loss_last": 7.523354530334473,
+   "tokens_per_s_train": 303038.944867863,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  },
+  "RM-cyc4": {
+   "status": "PARTIAL",
+   "loss_first": 9.992751121520996,
+   "loss_last": 7.508516788482666,
+   "tokens_per_s_train": 303056.1846376808,
+   "params": 35658240,
+   "flops_train": 598548480.0
+  }
+ },
+ "elapsed_s": 166.20741176605225,
+ "all_ok": true
+}
