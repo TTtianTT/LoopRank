@@ -1,0 +1,72 @@
+JOB 88888 l5-final-budget on node01 start 2026-12-22T02:19:42+08:00 (CPU only)
+GIT 2c95965c0aeb42957b4271c7b782a680b72cfd82 dirty=2
+CMD: scripts/v3_chain.py scripts/v5_budget.py scripts/v5_artifact_manifest.py
++ scripts/v5_budget.py
+{
+ "budget_gpu_h": 25.0,
+ "consumed_gpu_h": 23.0269,
+ "remaining_gpu_h": 1.9731,
+ "by_stage_gpu_h": {
+  "S27-30 1B": 11.8411,
+  "S27-30 screen": 2.4067,
+  "S31 3B": 8.6181,
+  "confirm": 0.1611
+ },
+ "n_jobs": 47,
+ "n_gpu_jobs": 11,
+ "n_cpu_jobs": 36,
+ "by_state_gpu_h": {
+  "COMPLETED": 20.6203,
+  "FAILED": 2.4067
+ },
+ "failed_or_cancelled": [
+  {
+   "job_id": "88451",
+   "name": "l5-pytest",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "88459",
+   "name": "l5-screen-A",
+   "state": "FAILED",
+   "gpu_h": 1.2138888888888888
+  },
+  {
+   "job_id": "88460",
+   "name": "l5-screen-B",
+   "state": "FAILED",
+   "gpu_h": 1.1927777777777777
+  },
+  {
+   "job_id": "88472",
+   "name": "l5-mech-dry",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "88753",
+   "name": "l5-an-check-sense",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  }
+ ],
+ "peak_concurrent_gpus_this_pilot": 2,
+ "peak_concurrent_gpus_account_all_projects_since_start": 2,
+ "max_concurrent_gpus_note": "enforced at submission by scripts/slurm/submit.sh (all projects, running+pending <= 2)",
+ "partitions": [
+  "B300q"
+ ],
+ "disk_bytes": {
+  "looprank_v5_total(/export/home4/zailong/looprank_v5)": 23921121649,
+  "results_pilot_v5": 62794403,
+  "figures_v5": 2291894
+ },
+ "disk_total_gb": 23.99,
+ "disk_cap_gb": 40
+}
+= rc=0 3s
++ scripts/v5_artifact_manifest.py
+756 files, 21.78 GB, 38s
+= rc=0 38s
+END 2026-12-22T02:26:03+08:00

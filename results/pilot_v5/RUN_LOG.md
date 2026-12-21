@@ -113,4 +113,4 @@ sbatch → srun (B300q).
 ## 2026-12-22 02:25 — final report (milestone 9)
 - Correction (append-only) of the 02:15 entry: the context-similarity coefficient is ≤ 0.08 nats in absolute value for every model × group except A4-s4 (0.14, CI [0.02, 0.26]); 23 of 24 CIs include 0.
 - `PILOT_V5_REPORT.md` completed: §0 summary, §5 confirmation, §6 mechanism (incl. depth-matched controls, donor, 1B / overlap, time course), §7 efficiency, §8 decisions A–G, §9 the 19 questions, §10 resources, §11 Not Run / limitations, §12 deliverables. Decision G: **No-Go** for scaling S256 as a method to 100M (Strong Go fails on condition 2: A is Inconclusive and not equivalent at the primary bound; Conditional Go lacks a clear distinction from existing anchoring / injection). No 100M training was started.
-- 88888 (CPU): final `budget.json` / `jobs.csv` and `manifests/pilot_v5/artifacts.json`. GPU total 23.03 / 25 GPU-h (self-cap 24.5); disk 23 GB / 40 GB.
+- 88888 (CPU): final `budget.json` / `jobs.csv` and `manifests/pilot_v5/artifacts.json`. GPU total 23.03 / 25 GPU-h (self-cap 24.5); disk 23.99 GB / 40 GB; 48 jobs (11 GPU); account-wide peak concurrent GPUs (sacct) = 2.

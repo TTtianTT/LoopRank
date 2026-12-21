@@ -8,9 +8,9 @@
   "S31 3B": 8.6181,
   "confirm": 0.1611
  },
- "n_jobs": 45,
+ "n_jobs": 47,
  "n_gpu_jobs": 11,
- "n_cpu_jobs": 34,
+ "n_cpu_jobs": 36,
  "by_state_gpu_h": {
   "COMPLETED": 20.6203,
   "FAILED": 2.4067
@@ -55,8 +55,8 @@
  ],
  "disk_bytes": {
   "looprank_v5_total(/export/home4/zailong/looprank_v5)": 23921121649,
-  "results_pilot_v5": 62786553,
-  "figures_v5": 2180338
+  "results_pilot_v5": 62794403,
+  "figures_v5": 2291894
  },
  "disk_total_gb": 23.99,
  "disk_cap_gb": 40,

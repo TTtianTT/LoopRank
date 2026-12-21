@@ -2,7 +2,7 @@
  "n_files": 756,
  "total_bytes": 21780475694,
  "total_gb": 21.78,
- "generated_s": 55.7,
+ "generated_s": 38.0,
  "files": [
   {
    "path": "cache/pilot_v5/ckpt/screen/A3-lr0.0015-s0/final.pt",

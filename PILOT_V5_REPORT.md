@@ -339,9 +339,9 @@ S256 dynamic 的当前 token 准确率：1000M 81.1% → stable_end 75.4% → �
 | 确认评测（0.06）+ donor 干预（0.10） | 0.16 | — |
 | **合计** | **23.03 / 25（自用上限 24.5）** | 预留 2.0 |
 
-- 作业：约 48 个 `l5-` 作业（11 个 GPU、其余 CPU），全部通过 `sbatch` + `srun`；GPU 作业单卡。全账号 GPU 数（含其他项目、运行 + 排队）在每次提交时检查，从未超过 2；两次因另一个项目（TurnPrint）的 GPU 作业占满上限而等待（21:00 前后与 01:36–01:57），没有取消、修改或抢占任何其他项目的作业。
+- 作业：48 个 `l5-` 作业（11 个 GPU、37 个 CPU；`jobs.csv`），全部通过 `sbatch` + `srun`；GPU 作业单卡。全账号 GPU 数（含其他项目、运行 + 排队）在每次提交时检查；事后按 sacct 计算的全账号（所有项目）同时使用 GPU 峰值 = 2（`budget.json`）；两次因另一个项目（TurnPrint）的 GPU 作业占满上限而等待（21:00 前后与 01:36–01:57），没有取消、修改或抢占任何其他项目的作业。
 - 失败 / 取消（全部列在 `jobs.csv`）：88451 CPU 测试（测试代码自身 11 个错误，修复后 88452 156/156）；88459 / 88460 screening 链 rc = 1（5 个运行按预设平台规则停止，属预期；依赖它们的 88493 由我取消并以 88499 重提）；88472 donor 干运行 IndexError（`np.bincount` 的 minlength 少算了位置桶，修复后 88475 通过）；88753 CPU 作业找不到节点本地 scratchpad 中的脚本（改放入仓库 `scripts/v5_check_sense.py`，88754 通过）。失败作业的 GPU 时间（2.41 GPU-h，即两个 screening 链）的结果全部可用并已计入。
-- 磁盘：`/export/home4/zailong/looprank_v5` 23 GB（checkpoint 20 GB：screen 9.0、train1b 7.8、train3b 3.2；数据 0.44 GB），仓库内 `results/pilot_v5` 64 MB、`figures/v5` 2.3 MB；预算 40 GB。没有删除、覆盖或修改 v1–v4 的任何 checkpoint、缓存或结果（复用的 checkpoint 只读，并在冻结 2 中记录 sha256）。
+- 磁盘（新增，`budget.json`）：共 23.99 GB / 40 GB：`/export/home4/zailong/looprank_v5` 23.92 GB（checkpoint 约 20 GB：screen 9.0、train1b 7.8、train3b 3.2；评测数据 0.44 GB），仓库内 `results/pilot_v5` 63 MB、`figures/v5` 2.3 MB。没有删除、覆盖或修改 v1–v4 的任何 checkpoint、缓存或结果（复用的 checkpoint 只读，并在冻结 2 中记录 sha256）。
 
 ## 11. 未执行项目、限制与偏差
 
