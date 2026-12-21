@@ -106,6 +106,7 @@ def main():
     ap.add_argument("--seeds", default="3,4,5")
     ap.add_argument("--main", default="S256", help="model family judged for Decision E")
     ap.add_argument("--others", default="B256,R3,O0,O50")
+    ap.add_argument("--out", default="mechanism.json", help="file name under results/pilot_v5/analysis/")
     a = ap.parse_args()
     pd_ = RES5 / a.probe_dir
     seeds = [int(s) for s in a.seeds.split(",")]
@@ -154,6 +155,23 @@ def main():
                 p1, b1 = gm("P1_cur", i1)
                 p3, b3 = gm("P3_next", i3)
                 e["interaction_x2_P1_minus_P3"] = {"value": float(p1 - p3), "ci": list(ci(b1 - b3))}
+            # depth-matched controls (PLAN R5, exploratory): in S256 the static channels at x2 are an exact copy of the
+            # loop-1 output b, the dynamic channels of the loop-3 output. Compare each group with a random half of A4
+            # at the SAME depth (A4 b for static, A4 y2 = h3 for dynamic) on the same probe test samples.
+            if ca is not None:
+                dm = {}
+                for task in ("P1_cur", "P2_prev", "P3_next", "P6_kw"):
+                    docs = (np.load(ROOT / json.loads((ROOT / "configs" / "pilot_v5" / "sense_lexicon.json").read_text())
+                                    ["samples_file"])["doc"] if task == "P6_kw" else cm[f"META|{task}|doc"])
+                    r = {}
+                    for grp_, st_m, st_a in (("static", "x2", "b"), ("dynamic", "x2", "y2")):
+                        km = f"{task}|{st_m}|{grp_}"
+                        ka, kb = f"{task}|{st_a}|rand_a", f"{task}|{st_a}|rand_b"
+                        if km in cm and ka in ca and kb in ca:
+                            half = (ca[ka].astype(float) + ca[kb].astype(float)) / 2
+                            r[f"{grp_}@x2_minus_A4_{st_a}_half"] = boot_mean_diff(cm[km].astype(float), half, docs)
+                    dm[task] = r
+                e["depth_matched"] = dm
             out["probe"].setdefault(nm, {})["gaps"] = e
     # ---- donor regressions
     dd = RES5 / a.donor_dir
@@ -215,7 +233,8 @@ def main():
     E["E4_double_dissociation"] = {"holds": e4, "interaction": inter}
     out["decision_E"] = E
     (RES5 / "analysis").mkdir(parents=True, exist_ok=True)
-    (RES5 / "analysis" / "mechanism.json").write_text(json.dumps(out, indent=1, default=float))
+    out["args"] = vars(a)
+    (RES5 / "analysis" / a.out).write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps({k: v["holds"] for k, v in E.items()}, indent=1))
 
 
