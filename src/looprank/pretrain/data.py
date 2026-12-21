@@ -9,9 +9,12 @@ import torch
 ROOT = Path(__file__).resolve().parents[3]
 DATA3 = ROOT / "cache" / "pilot_v3" / "data"
 DATA4 = ROOT / "cache" / "pilot_v4" / "data"
+DATA5 = ROOT / "cache" / "pilot_v5" / "data"
 SEQ = 512
 # Pilot v4 (PILOT_V4_PLAN.md §5): train4 = train3 stream followed by the new-shard training stream (same format).
 TRAIN_FILES = {"train3": [DATA3 / "train3.u16"], "train4": [DATA3 / "train3.u16", DATA4 / "train4_ext.u16"]}
+# Pilot v5 (PILOT_V5_PLAN.md §6): train5 is train4 unchanged (same files, same windows; sha256 re-checked by the v5 prep).
+TRAIN_FILES["train5"] = TRAIN_FILES["train4"]
 _TOKENS = {}
 
 
@@ -74,6 +77,8 @@ class EvalSet:
             p = DATA3 / f"{name_or_path}.npz"
             if not p.exists():
                 p = DATA4 / f"{name_or_path}.npz"
+            if not p.exists():
+                p = DATA5 / f"{name_or_path}.npz"
         z = np.load(p, allow_pickle=False)
         self.name = p.stem
         toks, offs = z["tokens"], z["offsets"]

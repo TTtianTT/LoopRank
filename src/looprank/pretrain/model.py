@@ -38,6 +38,34 @@ no boundary hook is given):
 
 All kinds share the same boundary indexing: boundary t = 1 produces the state read by loop 3, t = 2 the state read by
 loop 4 (T = 4); the first loop (b = F(e)) and the last loop (read by the LM head) are always full.
+
+Pilot v5 additions (PILOT_V5_PLAN.md §3–§5; new kinds R / H / O, separate forward path ``_hidden_v5``; every v3 / v4
+kind keeps its old code path bit-for-bit). Notation at boundary t (t = 1, 2): x = state read by the loop that produced
+y = F(x); b = F(e) (first-loop output); e = token embedding; M = S256 dynamic mask (last 256 coordinates).
+
+    R  (input injection; formula-level adaptation of arXiv 2609.36636 Eq. 2 / Eq. 3, applied only at the two
+        intermediate boundaries, initial state = b unless inj_src says otherwise; parameters shared by both boundaries)
+        scalar_fixed   x' = y + α s                      (α fixed)
+        scalar         x' = y + α s                      (α learned, init 0)
+        channel        x' = a ⊙ y + c ⊙ s                 (a = 1, c = 0 at init; 2d parameters)
+        channel_res    x' = (1 + δa) ⊙ y + c ⊙ s          (δa = c = 0 at init; same function class as channel)
+        dense          x' = W_y y + W_b s                 (W_y = I, W_b = 0; stored as W_y = I + ΔW, ΔW = 0, so that the
+                                                           identity part is exact under TF32; 2d² parameters)
+        hist_scalar /  x' = y + Σ_{j=1..m} B_j ⊙ (h_{ℓ−j} − y)   (history of completed loop outputs h_1 = b, h_2 = y_1, …;
+        hist_channel                                      m = min(w, #previous outputs); B_j = 0 at init)
+        s = b (default) | e (raw embedding) | e / rms(e) (unit-RMS embedding, no learned weight)
+    H  (soft mixing with gate g; anchor: x' = (1 − g) ⊙ b + g ⊙ y; residual: x' = (1 − g) ⊙ x + g ⊙ y = x + g ⊙ (y − x))
+        fixed (scalar g) | learned_scalar g = σ(α) | learned_channel g = σ(a), a ∈ R^d | random_pair (fixed g, channel
+        pairs (u, 1 − u), mean exactly 0.5) | bimodal (g = ε on the S256 static half, 1 − ε on the dynamic half) |
+        energy_token  x' = x + α (y − x), α = ‖M ⊙ (y − x)‖ / (‖y − x‖ + 1e-6) per token (gradient through α) |
+        energy_token_detach (same, α detached) | energy_fixed (α fixed per boundary, from calibration)
+    O  (channel overlap; two binary masks M_1, M_2 with 256 dynamic channels each and |M_1 ∩ M_2| = 256 ρ)
+        carry: x' = (1 − M_t) ⊙ x + M_t ⊙ y;  anchor (reset): x' = (1 − M_t) ⊙ b + M_t ⊙ y
+        mask_mode fixed | step_random (one random 256-subset per training step, both boundaries) |
+        step_random_indep (independent subsets per boundary) | cycle4 (4 fixed subsets cycled by step).
+        Random modes are evaluated with 4 fixed seeded evaluation masks (mean per-document NLL over the 4).
+Fixed binary instances coincide with S256 exactly: R channel with a = M, c = 1 − M; H with g = M (anchor or residual);
+O with ρ = 1 (carry or anchor). These are identities (tests/test_v5.py), not experimental findings.
 """
 from __future__ import annotations
 
@@ -81,8 +109,25 @@ class ArchConfig:
     gate_init_c: float = 0.0   # initial gate bias (token/const): σ(0) = 0.5
     split: str = "last"        # S only: which r coordinates are dynamic: last | first | interleave | perm
     split_seed: int = 0        # S with split='perm': seed of the fixed random coordinate subset
+    # ---- Pilot v5 (kinds R / H / O only; defaults leave every v3 / v4 kind unchanged)
+    label: str = ""            # display name of a v5 configuration
+    inj: str = ""              # R: scalar_fixed | scalar | channel | channel_res | dense | hist_scalar | hist_channel
+    inj_src: str = "b"         # R: b | e_raw | e_norm
+    alpha: float = 0.0         # R scalar_fixed: the fixed α
+    hist_w: int = 2            # R hist_*: window w
+    mix: str = "anchor"        # H: anchor | residual
+    gate_kind: str = ""        # H: fixed | learned_scalar | learned_channel | random_pair | bimodal | energy_token |
+                               #    energy_token_detach | energy_fixed
+    g: float = 0.5             # H fixed: g; learned_*: initial g; bimodal: ε
+    alphas: tuple = ()         # H energy_fixed: α per boundary
+    rho: float = 1.0           # O: overlap |M1 ∩ M2| / 256
+    reset: str = "carry"       # O: carry | anchor
+    mask_mode: str = "fixed"   # O: fixed | step_random | step_random_indep | cycle4
+    mask_seed: int = 0         # O random modes / H random_pair
 
     def name(self):
+        if self.label:
+            return self.label
         if self.kind == "A":
             return f"A{self.loops}"
         if self.kind == "S":
@@ -203,6 +248,31 @@ def split_mask(d, r, split="last", seed=0):
     return m
 
 
+def overlap_masks(d, rho, r=None):
+    """(M1, M2) for the overlap kind O: M1 = the S256 mask (last r coordinates, r = d/2); M2 = the window of r
+    coordinates shifted down by k = round(r (1 − ρ)), so that |M1 ∩ M2| = r − k = r ρ (ρ = 0: complementary halves)."""
+    r = d // 2 if r is None else r
+    k = int(round(r * (1.0 - rho)))
+    m1 = split_mask(d, r, "last")
+    m2 = torch.zeros(d, dtype=torch.bool)
+    m2[d - r - k: d - k] = True
+    assert int(m2.sum()) == r and int((m1 & m2).sum()) == r - k
+    return m1, m2
+
+
+def random_mask(d, r, gen: torch.Generator):
+    m = torch.zeros(d, dtype=torch.bool)
+    m[torch.randperm(d, generator=gen)[:r]] = True
+    return m
+
+
+def _logit(p):
+    return math.log(p / (1.0 - p))
+
+
+V5_KINDS = ("R", "H", "O")
+
+
 # ------------------------------------------------------------------------------------------------ the language model
 class LoopLM(nn.Module):
     def __init__(self, cfg: LMConfig, arch: ArchConfig, seed: int = 0, iface_seed: int | None = None, U_init=None):
@@ -211,7 +281,7 @@ class LoopLM(nn.Module):
         gate parameters use an independent generator (``iface_seed``, default seed + 1_000_003)."""
         super().__init__()
         self.cfg, self.arch = cfg, arch
-        assert arch.kind in ("A", "B", "C", "D1", "D2", "D2c", "Bu", "S")
+        assert arch.kind in ("A", "B", "C", "D1", "D2", "D2c", "Bu", "S") + V5_KINDS
         if arch.kind != "A":
             assert arch.loops >= 2 and 0 <= arch.r <= cfg.d
         if arch.kind == "C":
@@ -226,7 +296,7 @@ class LoopLM(nn.Module):
         self.U_raw = None
         r = arch.r
         gi = torch.Generator().manual_seed(int(iface_seed if iface_seed is not None else seed + 1_000_003))
-        if arch.kind not in ("A", "S") and r > 0 and not arch.identity_U:
+        if arch.kind not in ("A", "S") + V5_KINDS and r > 0 and not arch.identity_U:
             U0 = haar_frame(cfg.d, r, gi) if U_init is None else orth(torch.as_tensor(U_init, dtype=torch.float64)).float()
             self.U_raw = nn.Parameter(U0.clone(), requires_grad=not arch.fixed_U)
         if arch.kind == "C":
@@ -242,6 +312,201 @@ class LoopLM(nn.Module):
         if arch.kind == "S":
             assert arch.split in ("last", "first", "interleave", "perm"), arch.split
             self.register_buffer("dyn_mask", split_mask(cfg.d, r, arch.split, arch.split_seed), persistent=False)
+        if arch.kind in V5_KINDS:
+            self._init_v5(gi)
+
+    # -------------------------------------------------------------------------------------------- v5 interface
+    def _init_v5(self, gi: torch.Generator):
+        """Interface parameters / buffers of the v5 kinds. Parameters live outside emb./stack. and therefore go to the
+        optimizer's 'iface' group (weight decay 0, like U in v3/v4). Masks are non-persistent buffers rebuilt from the
+        config (they are not trained)."""
+        a, d = self.arch, self.cfg.d
+        assert a.loops == 4, "v5 kinds are defined for T = 4 (two restricted boundaries)"
+        self.register_buffer("m_s256", split_mask(d, d // 2, "last"), persistent=False)
+        self._train_step = 0
+        self._eval_mask = 0
+        if a.kind == "R":
+            assert a.inj in ("scalar_fixed", "scalar", "channel", "channel_res", "dense", "hist_scalar", "hist_channel"), a.inj
+            assert a.inj_src in ("b", "e_raw", "e_norm"), a.inj_src
+            if a.inj == "scalar":
+                self.inj_alpha = nn.Parameter(torch.zeros(()))
+            elif a.inj == "channel":
+                self.inj_a = nn.Parameter(torch.ones(d))
+                self.inj_c = nn.Parameter(torch.zeros(d))
+            elif a.inj == "channel_res":
+                self.inj_da = nn.Parameter(torch.zeros(d))
+                self.inj_c = nn.Parameter(torch.zeros(d))
+            elif a.inj == "dense":
+                self.inj_dWy = nn.Parameter(torch.zeros(d, d))
+                self.inj_Wb = nn.Parameter(torch.zeros(d, d))
+            elif a.inj == "hist_scalar":
+                assert a.hist_w >= 1
+                self.inj_B = nn.Parameter(torch.zeros(a.hist_w, 1))
+            elif a.inj == "hist_channel":
+                assert a.hist_w >= 1
+                self.inj_B = nn.Parameter(torch.zeros(a.hist_w, d))
+        elif a.kind == "H":
+            assert a.mix in ("anchor", "residual"), a.mix
+            gk = a.gate_kind
+            assert gk in ("fixed", "learned_scalar", "learned_channel", "random_pair", "bimodal", "energy_token",
+                          "energy_token_detach", "energy_fixed"), gk
+            if gk.startswith("energy"):
+                assert a.mix == "residual", "energy-matched variants are defined in the residual (update) form"
+            if gk == "learned_scalar":
+                self.gate_a = nn.Parameter(torch.tensor(_logit(a.g)))
+            elif gk == "learned_channel":
+                self.gate_a = nn.Parameter(torch.full((d,), _logit(a.g)))
+            elif gk == "random_pair":
+                g = torch.Generator().manual_seed(int(a.mask_seed) + 9_100_003)
+                perm = torch.randperm(d, generator=g)
+                u = torch.rand(d // 2, generator=g, dtype=torch.float64)
+                gv = torch.empty(d, dtype=torch.float64)
+                gv[perm[: d // 2]] = u
+                gv[perm[d // 2:]] = 1.0 - u
+                self.register_buffer("g_fixed", gv.float(), persistent=False)
+            elif gk == "bimodal":
+                eps = float(a.g)
+                self.register_buffer("g_fixed", torch.where(self.m_s256, 1.0 - eps, eps).float(), persistent=False)
+            elif gk == "energy_fixed":
+                assert len(a.alphas) == 2, a.alphas
+        elif a.kind == "O":
+            assert a.reset in ("carry", "anchor") and a.mask_mode in ("fixed", "step_random", "step_random_indep", "cycle4")
+            m1, m2 = overlap_masks(d, a.rho)
+            self.register_buffer("m1", m1, persistent=False)
+            self.register_buffer("m2", m2, persistent=False)
+            if a.mask_mode != "fixed":
+                assert a.rho == 1.0 or a.mask_mode == "step_random_indep"
+                ge = torch.Generator().manual_seed(int(a.mask_seed) + 4_200_017)
+                n_pairs = 4
+                ev = torch.stack([torch.stack([random_mask(d, d // 2, ge), random_mask(d, d // 2, ge)])
+                                  for _ in range(n_pairs)])
+                if a.mask_mode != "step_random_indep":
+                    ev[:, 1] = ev[:, 0]
+                self.register_buffer("eval_masks", ev, persistent=False)      # [4, 2, d]
+                self._cur = (m1, m2)
+
+    @property
+    def n_eval_masks(self):
+        return 4 if self.arch.kind == "O" and self.arch.mask_mode != "fixed" else 1
+
+    def set_eval_mask(self, k):
+        self._eval_mask = int(k)
+
+    def set_train_step(self, step):
+        """Training loop hook (called before every forward). Random-mask modes draw the masks of this step from a
+        generator seeded by (mask_seed, step), so a run is reproducible and resumable."""
+        self._train_step = int(step)
+        a = self.arch
+        if a.kind != "O" or a.mask_mode == "fixed":
+            return
+        d = self.cfg.d
+        dev = self.m1.device
+        if a.mask_mode == "cycle4":
+            k = self._train_step % 4
+            m = self.eval_masks[k, 0]
+            self._cur = (m, m)
+            return
+        g = torch.Generator().manual_seed(int(a.mask_seed) * 1_000_003 + 7919 * self._train_step + 17)
+        m1 = random_mask(d, d // 2, g)
+        m2 = random_mask(d, d // 2, g) if a.mask_mode == "step_random_indep" else m1
+        self._cur = (m1.to(dev, non_blocking=True), m2.to(dev, non_blocking=True))
+
+    def _masks_v5(self):
+        a = self.arch
+        if a.mask_mode == "fixed":
+            return self.m1, self.m2
+        if self.training:
+            return self._cur
+        k = self._eval_mask
+        return self.eval_masks[k, 0], self.eval_masks[k, 1]
+
+    def _gate_v5(self, dtype):
+        a = self.arch
+        gk = a.gate_kind
+        if gk == "fixed":
+            return torch.tensor(float(a.g), dtype=dtype, device=self.m_s256.device)
+        if gk in ("learned_scalar", "learned_channel"):
+            return torch.sigmoid(self.gate_a.to(dtype))
+        return self.g_fixed.to(dtype)
+
+    def boundary_v5(self, t, x, y, b, e, outs):
+        """State passed into loop t + 2 (v5 kinds). outs = completed loop outputs [h_1 = b, h_2, …, current y]."""
+        a = self.arch
+        with torch.autocast("cuda", enabled=False):
+            xf, yf, bf = _hi(x), _hi(y), _hi(b)
+            if a.kind == "O":
+                m1, m2 = self._masks_v5()
+                m = m1 if t == 1 else m2
+                base = bf if (a.reset == "anchor" or t == 1) else xf
+                return torch.where(m, yf, base)
+            if a.kind == "H":
+                gk = a.gate_kind
+                if gk.startswith("energy"):
+                    dlt = yf - xf
+                    if gk == "energy_fixed":
+                        al = float(a.alphas[t - 1])
+                    else:
+                        num = (dlt * self.m_s256.to(dlt.dtype)).norm(dim=-1, keepdim=True)
+                        al = num / (dlt.norm(dim=-1, keepdim=True) + 1e-6)
+                        if gk == "energy_token_detach":
+                            al = al.detach()
+                    return xf + al * dlt
+                g = self._gate_v5(yf.dtype)
+                base = bf if a.mix == "anchor" else xf
+                return (1.0 - g) * base + g * yf          # exact at g ∈ {0, 1} (S256 identity)
+            # R: input injection
+            if a.inj_src == "b":
+                s = bf
+            else:
+                ef = _hi(e)
+                s = ef if a.inj_src == "e_raw" else ef * torch.rsqrt(ef.pow(2).mean(-1, keepdim=True) + 1e-6)
+            inj = a.inj
+            if inj == "scalar_fixed":
+                return yf + float(a.alpha) * s
+            if inj == "scalar":
+                return yf + self.inj_alpha.to(yf.dtype) * s
+            if inj == "channel":
+                return self.inj_a.to(yf.dtype) * yf + self.inj_c.to(yf.dtype) * s
+            if inj == "channel_res":
+                return (1.0 + self.inj_da.to(yf.dtype)) * yf + self.inj_c.to(yf.dtype) * s
+            if inj == "dense":
+                return yf + yf @ self.inj_dWy.to(yf.dtype).t() + s @ self.inj_Wb.to(yf.dtype).t()
+            # history-state injection: x' = y + Σ_j B_j (h_{ℓ−j} − y), window over completed outputs before y
+            prev = outs[:-1][::-1]                   # h_{ℓ−1}, h_{ℓ−2}, …  (most recent first)
+            out = yf
+            for j in range(min(a.hist_w, len(prev))):
+                out = out + self.inj_B[j].to(yf.dtype) * (_hi(prev[j]) - yf)
+            return out
+
+    def v5_stats(self):
+        """Scalar summaries of the learned v5 interface (logged with the evaluation diagnostics)."""
+        a, out = self.arch, {}
+        if a.kind not in V5_KINDS:
+            return out
+        with torch.no_grad():
+            if a.kind == "R":
+                if a.inj == "scalar":
+                    out["inj_alpha"] = float(self.inj_alpha)
+                elif a.inj in ("channel", "channel_res"):
+                    av = self.inj_a if a.inj == "channel" else 1.0 + self.inj_da
+                    out.update(inj_a_mean=float(av.mean()), inj_a_std=float(av.std()), inj_a_min=float(av.min()),
+                               inj_a_max=float(av.max()), inj_c_mean=float(self.inj_c.mean()),
+                               inj_c_std=float(self.inj_c.std()), inj_c_min=float(self.inj_c.min()),
+                               inj_c_max=float(self.inj_c.max()),
+                               inj_frac_a_lt_0p1=float((av.abs() < 0.1).float().mean()))
+                elif a.inj == "dense":
+                    out.update(inj_dWy_fro=float(self.inj_dWy.norm()), inj_Wb_fro=float(self.inj_Wb.norm()))
+                elif a.inj.startswith("hist"):
+                    for j in range(a.hist_w):
+                        out[f"inj_B{j + 1}_mean"] = float(self.inj_B[j].mean())
+                        out[f"inj_B{j + 1}_std"] = float(self.inj_B[j].std()) if self.inj_B.shape[1] > 1 else 0.0
+            elif a.kind == "H" and a.gate_kind in ("learned_scalar", "learned_channel"):
+                g = torch.sigmoid(self.gate_a.float()).reshape(-1)
+                ent = -(g * g.clamp_min(1e-12).log() + (1 - g) * (1 - g).clamp_min(1e-12).log()) / math.log(2)
+                out.update(g_mean=float(g.mean()), g_std=float(g.std()) if g.numel() > 1 else 0.0,
+                           g_frac_lt_0p1=float((g < 0.1).float().mean()), g_frac_gt_0p9=float((g > 0.9).float().mean()),
+                           g_entropy_bits=float(ent.mean()))
+        return out
 
     def __setattr__(self, name, value):
         # stack_fn is an alias of self.stack (or its torch.compile wrapper): keep it out of _modules so that it never
@@ -310,6 +575,9 @@ class LoopLM(nn.Module):
         except C; info = {"x_prev": state read by the loop that produced y, "y": F output, "b": first-loop output}.
         """
         a = self.arch
+        if a.kind in V5_KINDS:
+            assert z_hook is None, "z_hook is a v3 interface; use bhook with the v5 kinds"
+            return self._hidden_v5(ids, bhook, trace)
         if bhook is not None or a.kind in ("D2c", "Bu", "S"):
             assert z_hook is None, "z_hook is a v3 interface; use bhook with the v4 kinds"
             return self._hidden_v4(ids, bhook, trace)
@@ -436,6 +704,33 @@ class LoopLM(nn.Module):
             xn = self.boundary(x, y, b, U)
             if bhook is not None:
                 xn = bhook(t, xn, {"x_prev": x, "y": y, "b": b})
+            if trace:
+                tr[f"x{t}"] = xn.detach()
+            x = xn
+        raise AssertionError("unreachable")
+
+    # -------------------------------------------------------------------------------------------- v5 path
+    def _hidden_v5(self, ids, bhook=None, trace=False):
+        """Same loop structure as ``_hidden_v4`` (first and last loops full width); the boundary is ``boundary_v5``.
+        bhook(t, x, info) -> x with info = {"x_prev", "y", "b", "e"} (as in v4, plus e)."""
+        a = self.arch
+        tr = {} if trace else None
+        e = self.emb(ids)
+        b = self.F(e)
+        if trace:
+            tr["h1"] = b.detach()
+        outs = [b]
+        x = b
+        for t in range(1, a.loops):
+            y = self.F(x)
+            if trace:
+                tr[f"h{t + 1}"] = y.detach()
+            if t == a.loops - 1:
+                return y, tr
+            outs.append(y)
+            xn = self.boundary_v5(t, x, y, b, e, outs)
+            if bhook is not None:
+                xn = bhook(t, xn, {"x_prev": x, "y": y, "b": b, "e": e})
             if trace:
                 tr[f"x{t}"] = xn.detach()
             x = xn

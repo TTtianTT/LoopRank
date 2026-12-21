@@ -25,7 +25,9 @@ RES3 = ROOT / "results" / "pilot_v3"
 CK3 = ROOT / "cache" / "pilot_v3" / "ckpt"
 RES4 = ROOT / "results" / "pilot_v4"
 CK4 = ROOT / "cache" / "pilot_v4" / "ckpt"
-ROOTS = {"v3": (RES3, CK3), "v4": (RES4, CK4)}
+RES5 = ROOT / "results" / "pilot_v5"
+CK5 = ROOT / "cache" / "pilot_v5" / "ckpt"
+ROOTS = {"v3": (RES3, CK3), "v4": (RES4, CK4), "v5": (RES5, CK5)}
 
 
 @dataclass
@@ -62,6 +64,8 @@ class RunConfig:
     save_model_tokens_m: tuple = ()                  # model-only checkpoints (no optimizer state)
     stable_end_opt: bool = True                      # v3 saved the stable-end checkpoint WITH optimizer state
     eval_in_decay: bool = False                      # v3 dropped eval points inside the decay phase
+    # ---- Pilot v5 (defaults reproduce v4 exactly)
+    save_stable_end: bool = True                     # v5 short runs skip the stable-end checkpoint (disk budget)
 
     @property
     def tokens_per_step(self):
@@ -109,6 +113,18 @@ def make_optimizer(model: LoopLM, cfg: RunConfig):
 def evaluate(model: LoopLM, es: EvalSet, bs=64, z_hook=None, device="cuda", return_tok=False):
     """Per-document sums of NLL (nats) over valid tokens; also top-1 hits. Fixed batch shape."""
     model.eval()
+    n_masks = getattr(model, "n_eval_masks", 1)
+    if n_masks > 1:        # v5 random-mask models: mean per-document NLL over the fixed evaluation masks (PLAN §5.2)
+        rs = []
+        for k in range(n_masks):
+            model.set_eval_mask(k)
+            rs.append(evaluate(_OneMask(model), es, bs=bs, z_hook=z_hook, device=device, return_tok=False))
+        model.set_eval_mask(0)
+        model.train()
+        nd = np.mean([r["nll_doc"] for r in rs], 0)
+        td = np.mean([r["top1_doc"] for r in rs], 0)
+        return {"nll_doc": nd, "top1_doc": td, "ntok_doc": es.ntok_doc, "nll": float(nd.sum() / es.ntok_doc.sum()),
+                "top1": float(td.sum() / es.ntok_doc.sum()), "nll_per_mask": [r["nll"] for r in rs]}
     nll_doc = np.zeros(es.n_docs)
     top1_doc = np.zeros(es.n_docs)
     tok_out = [] if return_tok else None
@@ -130,6 +146,24 @@ def evaluate(model: LoopLM, es: EvalSet, bs=64, z_hook=None, device="cuda", retu
     return {"nll_doc": nll_doc, "top1_doc": top1_doc, "ntok_doc": es.ntok_doc,
             "nll": float(nll_doc.sum() / es.ntok_doc.sum()), "top1": float(top1_doc.sum() / es.ntok_doc.sum()),
             **({"tok": tok_out} if return_tok else {})}
+
+
+class _OneMask:
+    """Wrapper that hides n_eval_masks (so that ``evaluate`` evaluates the currently selected mask once)."""
+
+    n_eval_masks = 1
+
+    def __init__(self, m):
+        self.m = m
+
+    def __call__(self, *a, **k):
+        return self.m(*a, **k)
+
+    def eval(self):
+        self.m.eval()
+
+    def train(self):
+        self.m.train()
 
 
 @torch.no_grad()
@@ -158,6 +192,8 @@ def diagnostics(model: LoopLM, x, device="cuda"):
         U = model.U()
         out["orth_err"] = float((U.t() @ U - torch.eye(U.shape[1], device=U.device)).norm())
         out["Uraw_orth_err"] = float((model.U_raw.t() @ model.U_raw - torch.eye(U.shape[1], device=U.device)).norm())
+    if hasattr(model, "v5_stats"):
+        out.update(model.v5_stats())
     return out
 
 
@@ -242,6 +278,7 @@ def train(cfg: RunConfig, device="cuda", log=print):
     loss_hist, min_loss, bad_run, diverged = [], float("inf"), 0, False
     prof = {"fwd": [], "bwd": [], "opt": [], "qr": [], "data": []}
     torch.cuda.reset_peak_memory_stats()
+    v5_step_hook = model.arch.kind == "O" and model.arch.mask_mode != "fixed"
     t_first = None
     stop_at = cfg.steps if not cfg.max_steps_this_job else min(cfg.steps, start_step + cfg.max_steps_this_job)
     step = start_step
@@ -257,6 +294,8 @@ def train(cfg: RunConfig, device="cuda", log=print):
         lr = lr_at(step, cfg)
         for g in opt.param_groups:
             g["lr"] = lr
+        if v5_step_hook:
+            model.set_train_step(step)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             loss, _, _ = model(x, y)
         if profiling:
@@ -337,6 +376,8 @@ def train(cfg: RunConfig, device="cuda", log=print):
                 r = evaluate(model, es, bs=cfg.eval_bs, device=device)
                 rec[f"{n}_nll"] = r["nll"]
                 rec[f"{n}_top1"] = r["top1"]
+                if "nll_per_mask" in r:
+                    rec[f"{n}_nll_per_mask"] = r["nll_per_mask"]
                 if eval_steps[step] in ("final", "stable_end"):
                     np.savez(out_dir / f"perdoc_{n}_{eval_steps[step]}.npz", nll_doc=r["nll_doc"], ntok_doc=r["ntok_doc"],
                              top1_doc=r["top1_doc"])
@@ -347,7 +388,7 @@ def train(cfg: RunConfig, device="cuda", log=print):
             evf.flush()
             log(f"[{cfg.name}] step {step} {eval_steps[step]} " + " ".join(f"{k}={v:.4f}" for k, v in rec.items()
                                                                            if k.endswith("_nll")))
-            if eval_steps[step] == "stable_end":
+            if eval_steps[step] == "stable_end" and cfg.save_stable_end:
                 path, dt = save_ckpt(model, opt, cfg, step, "stable_end", with_opt=cfg.stable_end_opt)
                 ckpt_time += dt
     final_tag = "final" if step == cfg.steps and not diverged else f"partial_step{step}"

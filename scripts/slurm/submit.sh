@@ -11,6 +11,8 @@
 #   re-acquires the lock and re-checks budget + cap from scratch, so a waiting GPU submission cannot block others.
 # --pilot v4: job prefix l4-, budget 25 GPU-h (Pilot v4 only, PILOT_V4_PLAN.md §0), ledger results/pilot_v4/submissions.tsv,
 #   partition B300q. Same guards; the cap still counts every job of the account (all projects, running + pending).
+# --pilot v5: job prefix l5-, budget 25 GPU-h (Pilot v5 only, PILOT_V5_PLAN.md §0; counted from 2026-12-21 12:00, the
+#   start of v5, and only over l5-* jobs), ledger results/pilot_v5/submissions.tsv, partition B300q. Same guards.
 #
 # Guards (checked under a single flock so two submitters can never race):
 #   1. Global GPU cap: sum of GPUs over ALL of this user's jobs in squeue (running + pending + array tasks,
@@ -51,6 +53,7 @@ case "$PILOT" in
   v2) PREFIX=l2-; BUDGET_GPU_H=8.0;  SINCE=2026-12-19T00:00; LEDGER=results/pilot_v2/submissions.tsv; DEF_PART=B200q ;;
   v3) PREFIX=l3-; BUDGET_GPU_H=20.0; SINCE=2026-12-19T00:00; LEDGER=results/pilot_v3/submissions.tsv; DEF_PART=B300q ;;
   v4) PREFIX=l4-; BUDGET_GPU_H=25.0; SINCE=2026-12-20T00:00; LEDGER=results/pilot_v4/submissions.tsv; DEF_PART=B300q ;;
+  v5) PREFIX=l5-; BUDGET_GPU_H=25.0; SINCE=2026-12-21T12:00; LEDGER=results/pilot_v5/submissions.tsv; DEF_PART=B300q ;;
   *) echo "unknown pilot $PILOT" >&2; exit 2 ;;
 esac
 [[ -n "$PART" ]] || PART=$DEF_PART
