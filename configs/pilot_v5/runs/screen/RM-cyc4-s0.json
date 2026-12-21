@@ -1,0 +1,48 @@
+{
+ "lm": {},
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "save_tokens_m": [],
+ "compile": true,
+ "eval_bs": 64,
+ "pilot": "v5",
+ "stable_end_opt": false,
+ "steps": 1536,
+ "eval_tokens_m": [
+  5,
+  10,
+  25,
+  50,
+  75
+ ],
+ "eval_sets": [
+  "dev5",
+  "dev3"
+ ],
+ "log_every": 25,
+ "train_data": "train3",
+ "stream_tag": 3,
+ "save_model_tokens_m": [],
+ "save_stable_end": false,
+ "eval_in_decay": false,
+ "seed": 0,
+ "lr": 0.001,
+ "arch": {
+  "kind": "O",
+  "loops": 4,
+  "rho": 1.0,
+  "reset": "carry",
+  "label": "RM-cyc4",
+  "mask_mode": "cycle4",
+  "mask_seed": 0
+ },
+ "name": "RM-cyc4-s0",
+ "stage": "screen"
+}

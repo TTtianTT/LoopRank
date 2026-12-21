@@ -21,3 +21,9 @@ sbatch → srun (B300q).
 | 88451 | CPU tests (`tests/test_v5.py` + v4 + v3) | 145/156: 11 failures, all in the test code (position-based parameter pairing; wrong expected step count 57,868 vs 57,867); model code unchanged |
 | 88452 | CPU tests | **156/156 passed** |
 | 88453 | data prep (CPU, `scripts/v5_prep_data.py`) | running |
+
+## 2026-12-21 12:55 — related work, plan revision R1, screening config freeze
+- `RELATED_WORK_V5.md` written (two assigned papers read in full; ~25 searches; no prior fixed binary channel mask in a looped LM found; closest functional precedent: channel-wise initial-state injection of arXiv 2609.36636, of which S256 is a fixed binary complementary point).
+- Plan revision R1 (before any v5 result): HR-rect (Rectified Looped Transformer-style zero-parameter scalar damping, η = 1/3, 1/2) added to Stage 28.
+- Job 88456 (CPU): py_compile of the new scripts; `scripts/v5_make_runs.py screen` wrote 56 screening configs (`configs/pilot_v5/runs/screen/`). HE-cal (57th) is written inside screening chain A after the GPU-audit calibration (rule fixed in PLAN §4).
+- Data prep 88453 still running (hashing FineWeb shards 000–004 for the dedup audit).

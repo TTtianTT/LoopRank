@@ -2,3 +2,4 @@ submitted	job_id	name	gpus	time_limit	git_commit	dirty_files	config_hash	depende
 2026-12-21T12:38:59+08:00	88451	l5-pytest	0	00:20:00	bd28b3934e8c0c93e1c9eb2a39832b0d972890d7	5			scripts/v5_pytest.py	logs/slurm-l5-pytest-88451.out
 2026-12-21T12:40:53+08:00	88452	l5-pytest2	0	00:20:00	bd28b3934e8c0c93e1c9eb2a39832b0d972890d7	5			scripts/v5_pytest.py	logs/slurm-l5-pytest2-88452.out
 2026-12-21T12:41:00+08:00	88453	l5-prep	0	02:00:00	bd28b3934e8c0c93e1c9eb2a39832b0d972890d7	5			scripts/v5_prep_data.py	logs/slurm-l5-prep-88453.out
+2026-12-21T12:52:48+08:00	88456	l5-cfg-screen	0	00:10:00	2d75a2b0278fd992824ad64d1e5204e73a14e156	1			scripts/v3_chain.py -m py_compile scripts/v5_eval.py scripts/v5_gpu_audit.py scripts/v5_analyze_screen.py scripts/v5_train.py scripts/v5_make_runs.py scripts/v5_make_runs.py screen	logs/slurm-l5-cfg-screen-88456.out

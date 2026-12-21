@@ -256,4 +256,4 @@ overlap 系列上：词汇特化、上下文特化、静态 / 动态同 token do
 
 ## §R 修订记录（append-only）
 
-（暂无）
+- **R1（2026-12-21 13:10；尚无任何 v5 训练或评测结果，数据准备作业仍在运行）**：查重结果（`RELATED_WORK_V5.md`）发现一个零参数的已有“更新幅度缩小”方法：Rectified Looped Transformer（arXiv 2611.16265），x_{k+1} = (1 − η_k) x_k + η_k F(x_k)，η_k = 1/(K − k)。新增 Stage 28 运行 **HR-rect**（公式级适配：第一轮与最后一轮完整，两个中间边界 η = 1/3、1/2；不含时间步输入），实现为 H 的 energy_fixed（residual，α = (1/3, 1/2)）。Stage 28 的 100M 运行由 25 个变为 26 个（+0.04 GPU-h）。HR-rect 参与 §11.1 规则 3 的“最好的 soft”选择。Parcae / Done-Right 的对角注入（R3 为其无约束超集）与输入相关门、时间步条件化记为 Not Run（理由见 `RELATED_WORK_V5.md` §4）。
