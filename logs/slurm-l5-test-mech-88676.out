@@ -1,0 +1,6 @@
+JOB 88676 l5-test-mech on node01 start 2026-12-21T19:50:08+08:00 (CPU only)
+GIT fa7e6ef4c0a432d87693f0e69d80d228a1c100e4 dirty=4
+CMD: -m pytest -q tests/test_v5_mech_blocks.py
+.                                                                        [100%]
+1 passed in 5.52s
+END 2026-12-21T19:50:17+08:00

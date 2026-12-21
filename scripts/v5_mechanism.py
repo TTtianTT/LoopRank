@@ -28,6 +28,7 @@ donor (2 x 2): receivers = positions of confirm5 windows; donors = positions of 
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -42,7 +43,7 @@ from looprank.pretrain.data import EvalSet  # noqa: E402
 from looprank.pretrain.model import ArchConfig, LMConfig, LoopLM  # noqa: E402
 from looprank.pretrain.train import RES5  # noqa: E402
 
-dev = "cuda"
+dev = os.environ.get("V5_MECH_DEVICE", "cuda")      # "cpu" only for the unit test of the probe solvers
 SEED = 2026122132
 STAGES = ["e", "b", "y1", "x1", "y2", "x2", "h4"]
 LAMS = [1e-1, 1e-2, 1e-3, 1e-4]
@@ -283,53 +284,99 @@ def sense_inputs(es_tokens, offs_abs, smp):
     return torch.from_numpy(X), smp["pos"].astype(np.int64)
 
 
+def fit_probe_blocks(F, blocks, n_cls=2, max_iter=300):
+    """Several independent multinomial logistic probes solved jointly (block-separable objective: the sum over blocks of
+    each block's mean cross-entropy + its own L2 term, so the joint minimiser equals the separate minimisers). Each
+    block: dict(tr, dv, te index arrays into F, y full label array (np)). Features standardised per block on its train
+    split; lambda chosen per block on its dev accuracy. Returns a list of test predictions (np), one per block."""
+    nb = len(blocks)
+
+    def cat(key):
+        idx = np.concatenate([b[key] for b in blocks])
+        bid = np.concatenate([np.full(len(b[key]), q) for q, b in enumerate(blocks)])
+        y = np.concatenate([b["y"][b[key]] for b in blocks])
+        return (torch.as_tensor(idx, device=dev), torch.as_tensor(bid, device=dev), torch.as_tensor(y, device=dev))
+    (itr, btr, ytr), (idv, bdv, ydv), (ite, bte, yte) = cat("tr"), cat("dv"), cat("te")
+    k = F.shape[1]
+    Xtr = F[itr].float()
+    ntr = torch.bincount(btr, minlength=nb).float()
+    mu = torch.zeros(nb, k, device=dev).index_add_(0, btr, Xtr) / ntr[:, None]
+    var = torch.zeros(nb, k, device=dev).index_add_(0, btr, (Xtr - mu[btr]) ** 2) / (ntr[:, None] - 1).clamp(min=1)
+    sd = var.sqrt() + 1e-5
+    Z = {"tr": (Xtr - mu[btr]) / sd[btr], "dv": (F[idv].float() - mu[bdv]) / sd[bdv], "te": (F[ite].float() - mu[bte]) / sd[bte]}
+    W = torch.zeros(k, nb * n_cls, device=dev, requires_grad=True)
+    b = torch.zeros(nb * n_cls, device=dev, requires_grad=True)
+
+    def logits(X, bid):
+        out = (X @ W + b).view(len(X), nb, n_cls)
+        return out[torch.arange(len(X), device=dev), bid]
+    wtr = (1.0 / ntr)[btr]
+    best_acc = torch.full((nb,), -1.0, device=dev)
+    best_pred = torch.zeros(len(ite), dtype=torch.long, device=dev)
+    for lam in LAMS:
+        opt = torch.optim.LBFGS([W, b], lr=1, max_iter=max_iter, history_size=20, line_search_fn="strong_wolfe",
+                                tolerance_grad=1e-7, tolerance_change=1e-10)
+
+        def closure():
+            opt.zero_grad()
+            ce = Fn.cross_entropy(logits(Z["tr"], btr), ytr, reduction="none")
+            loss = (ce * wtr).sum() + 0.5 * lam * (W * W).sum()
+            loss.backward()
+            return loss
+        opt.step(closure)
+        with torch.no_grad():
+            ok = (logits(Z["dv"], bdv).argmax(1) == ydv).float()
+            acc = torch.zeros(nb, device=dev).index_add_(0, bdv, ok) / torch.bincount(bdv, minlength=nb).float()
+            better = acc > best_acc
+            best_acc = torch.where(better, acc, best_acc)
+            pt = logits(Z["te"], bte).argmax(1)
+            best_pred = torch.where(better[bte], pt, best_pred)
+    best_pred = best_pred.cpu().numpy()
+    bte = bte.cpu().numpy()
+    return [best_pred[bte == q] for q in range(nb)]
+
+
 def run_sense(Ss, grp, lexj, smp, corr):
-    out = {"keyword_disjoint": {}, "lexical_item_disjoint": {}}
+    """P6 (see module docstring). Train/dev splits are fixed per (word, direction) for every stage, group and model."""
+    out = {"keyword_disjoint": {}, "lexical_item_disjoint": {}, "solver": "joint block-separable L-BFGS (fit_probe_blocks)"}
     words = lexj["words_index"]
+    kw_blocks = []
+    for wi in np.unique(smp["word"]):
+        for htr, hte in ((1, 2), (2, 1)):
+            tr = np.flatnonzero((smp["word"] == wi) & (smp["half"] == htr))
+            te = np.flatnonzero((smp["word"] == wi) & (smp["half"] == hte))
+            tr = tr[np.random.default_rng(SEED + 6 + 100 * int(wi) + htr).permutation(len(tr))]
+            k = len(tr) // 4
+            kw_blocks.append({"wi": int(wi), "tr": tr[k:], "dv": tr[:k], "te": te, "y": smp["sense"]})
+    okm = smp["attribute"] >= 0
+    lx_blocks = []
+    for gtr, gte in ((1, 2), (2, 1)):
+        tr = np.flatnonzero(okm & (smp["word_group"] == gtr))
+        te = np.flatnonzero(okm & (smp["word_group"] == gte))
+        tr = tr[np.random.default_rng(SEED + 7 + gtr).permutation(len(tr))]
+        k = len(tr) // 4
+        lx_blocks.append({"tr": tr[k:], "dv": tr[:k], "te": te, "y": smp["attribute"].clip(0)})
     for st in FIT_STAGES:
         for gname, gi in grp[st].items():
             F = Ss[st][:, gi]
-            accs, cs = {}, []
-            for wi in np.unique(smp["word"]):
-                a = []
-                for htr, hte in ((1, 2), (2, 1)):
-                    tr = np.flatnonzero((smp["word"] == wi) & (smp["half"] == htr))
-                    te = np.flatnonzero((smp["word"] == wi) & (smp["half"] == hte))
-                    # the same train/dev split for every stage, group and model (independent of --stages)
-                    tr = tr[np.random.default_rng(SEED + 6 + 100 * int(wi) + htr).permutation(len(tr))]
-                    k = len(tr) // 4
-                    dv, tr2 = tr[:k], tr[k:]
-                    y = torch.as_tensor(smp["sense"], device=dev)
-                    r = fit_probe(F, y[tr2], y[dv], torch.as_tensor(tr2, device=dev), torch.as_tensor(dv, device=dev),
-                                  torch.as_tensor(te, device=dev), 2)
-                    c = r["pred"] == smp["sense"][te]
-                    a.append(float(c.mean()))
-                    cs.append((te, c))
-                accs[words[int(wi)]] = float(np.mean(a))
+            preds = fit_probe_blocks(F, kw_blocks)
             allc = np.zeros(len(smp["word"]), bool)
-            cnt = np.zeros(len(smp["word"]), np.int64)
-            for te, c in cs:
-                allc[te] = c
-                cnt[te] += 1
+            per = {}
+            for blk, pr in zip(kw_blocks, preds):
+                c = pr == smp["sense"][blk["te"]]
+                allc[blk["te"]] = c
+                per.setdefault(words[blk["wi"]], []).append(float(c.mean()))
+            accs = {w_: float(np.mean(v)) for w_, v in per.items()}
             corr[f"P6_kw|{st}|{gname}"] = allc
             out["keyword_disjoint"][f"{st}|{gname}"] = {"macro_over_words": float(np.mean(list(accs.values()))),
                                                          "per_word": accs}
-            # lexical-item-disjoint attribute probe
-            okm = smp["attribute"] >= 0
             if okm.sum() > 0:
-                a = []
+                preds = fit_probe_blocks(F, lx_blocks)
                 cl = np.zeros(len(smp["word"]), bool)
-                for gtr, gte in ((1, 2), (2, 1)):
-                    tr = np.flatnonzero(okm & (smp["word_group"] == gtr))
-                    te = np.flatnonzero(okm & (smp["word_group"] == gte))
-                    tr = tr[np.random.default_rng(SEED + 7 + gtr).permutation(len(tr))]
-                    k = len(tr) // 4
-                    dv, tr2 = tr[:k], tr[k:]
-                    y = torch.as_tensor(smp["attribute"].clip(0), device=dev)
-                    r = fit_probe(F, y[tr2], y[dv], torch.as_tensor(tr2, device=dev), torch.as_tensor(dv, device=dev),
-                                  torch.as_tensor(te, device=dev), 2)
-                    c = r["pred"] == smp["attribute"][te]
-                    cl[te] = c
+                a = []
+                for blk, pr in zip(lx_blocks, preds):
+                    c = pr == smp["attribute"][blk["te"]]
+                    cl[blk["te"]] = c
                     a.append(float(c.mean()))
                 corr[f"P6_lex|{st}|{gname}"] = cl
                 out["lexical_item_disjoint"][f"{st}|{gname}"] = {"acc": float(np.mean(a)), "per_direction": a}
