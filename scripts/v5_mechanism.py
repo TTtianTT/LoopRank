@@ -46,6 +46,7 @@ dev = "cuda"
 SEED = 2026122132
 STAGES = ["e", "b", "y1", "x1", "y2", "x2", "h4"]
 LAMS = [1e-1, 1e-2, 1e-3, 1e-4]
+FIT_STAGES = list(STAGES)          # --stages restricts the probe fits (states are still traced at every stage)
 TOPK = 1000
 CAP_TOK = (200, 50, 50)
 CAP_BKT = (4000, 1000, 1000)
@@ -236,7 +237,7 @@ def run_probe(m, name, es, pdat, sense, out_dir):
         tr_i, dv_i, te_i = (torch.as_tensor(idx[s], device=dev) for s in (0, 1, 2))
         res["tasks"][t] = {"n": {"train": int(n0), "dev": int(n1), "test": int(len(yt[2]))},
                            "n_classes": int(len(classes)), "fits": {}}
-        for st in STAGES:
+        for st in FIT_STAGES:
             if m.arch.kind == "A" and st in ("x1", "x2"):
                 continue
             for gname, gi in grp[st].items():
@@ -285,8 +286,7 @@ def sense_inputs(es_tokens, offs_abs, smp):
 def run_sense(Ss, grp, lexj, smp, corr):
     out = {"keyword_disjoint": {}, "lexical_item_disjoint": {}}
     words = lexj["words_index"]
-    rng = np.random.default_rng(SEED + 6)
-    for st in STAGES:
+    for st in FIT_STAGES:
         for gname, gi in grp[st].items():
             F = Ss[st][:, gi]
             accs, cs = {}, []
@@ -295,7 +295,8 @@ def run_sense(Ss, grp, lexj, smp, corr):
                 for htr, hte in ((1, 2), (2, 1)):
                     tr = np.flatnonzero((smp["word"] == wi) & (smp["half"] == htr))
                     te = np.flatnonzero((smp["word"] == wi) & (smp["half"] == hte))
-                    tr = tr[rng.permutation(len(tr))]
+                    # the same train/dev split for every stage, group and model (independent of --stages)
+                    tr = tr[np.random.default_rng(SEED + 6 + 100 * int(wi) + htr).permutation(len(tr))]
                     k = len(tr) // 4
                     dv, tr2 = tr[:k], tr[k:]
                     y = torch.as_tensor(smp["sense"], device=dev)
@@ -321,7 +322,7 @@ def run_sense(Ss, grp, lexj, smp, corr):
                 for gtr, gte in ((1, 2), (2, 1)):
                     tr = np.flatnonzero(okm & (smp["word_group"] == gtr))
                     te = np.flatnonzero(okm & (smp["word_group"] == gte))
-                    tr = tr[rng.permutation(len(tr))]
+                    tr = tr[np.random.default_rng(SEED + 7 + gtr).permutation(len(tr))]
                     k = len(tr) // 4
                     dv, tr2 = tr[:k], tr[k:]
                     y = torch.as_tensor(smp["attribute"].clip(0), device=dev)
@@ -499,7 +500,11 @@ def main():
     ap.add_argument("--n-rec", type=int, default=3000)
     ap.add_argument("--rec-set", default="confirm5")
     ap.add_argument("--don-set", default="stat5")
+    ap.add_argument("--stages", default=",".join(STAGES), help="probe-fit stages (A models use y1/y2 for x1/x2)")
+    ap.add_argument("--skip-done", action="store_true")
     a = ap.parse_args()
+    FIT_STAGES[:] = [st for st in a.stages.split(",") if st]
+    assert set(FIT_STAGES) <= set(STAGES), FIT_STAGES
     out_dir = RES5 / a.out
     out_dir.mkdir(parents=True, exist_ok=True)
     frozen = {}
@@ -539,6 +544,9 @@ def main():
         print(f"donor design: {len(design)} receivers", flush=True)
     for spec in a.models.split(","):
         name, ckpt = spec.split("=")
+        if a.skip_done and (out_dir / f"{name}_{a.what}.json").exists():
+            print(name, "done, skipped", flush=True)
+            continue
         if a.freeze:
             h = sha256(ckpt)
             assert frozen.get(str(Path(ckpt).resolve())) == h, f"{name}: checkpoint not frozen or hash mismatch"

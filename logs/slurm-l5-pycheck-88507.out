@@ -1,0 +1,4 @@
+JOB 88507 l5-pycheck on node01 start 2026-12-21T14:35:24+08:00 (CPU only)
+GIT 537216ddf9c55b58142a15712ddc527568034f6e dirty=3
+CMD: -m py_compile scripts/v5_mechanism.py scripts/v5_analyze_1b.py scripts/v5_figures.py
+END 2026-12-21T14:35:26+08:00

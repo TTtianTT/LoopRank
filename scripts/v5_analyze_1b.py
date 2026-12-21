@@ -68,8 +68,11 @@ def main():
     # rule 2: other R variants at 1B seed 0 vs R3 seed 0
     r_other = [n for n in sel["to_1b_seed0_injection"]]
     P["rule2"] = {n: cmp(n, "R3", [0]) for n in r_other}
-    trig2 = [n for n, c in P["rule2"].items() if c is not None and c["rel_ppl"] < -0.002]
-    out["rules"]["rule2_extra_seeds"] = trig2
+    trig2 = sorted([n for n, c in P["rule2"].items() if c is not None and c["rel_ppl"] < -0.002],
+                   key=lambda n: P["rule2"][n]["rel_ppl"])
+    out["rules"]["rule2_triggered"] = trig2
+    out["rules"]["rule2_extra_seeds"] = trig2[:2]          # PLAN revision R4: at most the two best get seeds 1-2
+    out["rules"]["rule2_not_run_budget"] = trig2[2:]
     # rule 3: best soft at 1B seed 0 vs S256 seed 0
     soft = sel["to_1b_seed0_soft"]
     P["rule3"] = {n: cmp(n, "S256", [0]) for n in soft}
