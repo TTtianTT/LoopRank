@@ -1,0 +1,2803 @@
+{
+ "frozen": "2026-12-21, before any Stage 32 probe or intervention result (PILOT_V5_PLAN.md §10.2)",
+ "rules": {
+  "prefix_tokens": 64,
+  "seq": 512,
+  "min_cell": 40,
+  "cap_per_cell": 250,
+  "seed": 2026122132,
+  "position_buckets": [
+   64.0,
+   120.0,
+   176.0,
+   232.0,
+   288.0,
+   344.0,
+   400.0,
+   456.0,
+   512.0
+  ],
+  "label_rule": "keywords of exactly one sense in the 64-token prefix; all of them in one keyword half",
+  "split_keyword_disjoint": "train half 1 -> test half 2 and train half 2 -> test half 1, per word, binary sense",
+  "split_lexical_item_disjoint": "attribute probe trained on word group 1, tested on group 2 and vice versa",
+  "base_capability_check": "h4 (full, final) probe on the keyword-disjoint test must exceed chance by >= 10 points (macro over words); otherwise P6 is INCONCLUSIVE"
+ },
+ "source": {
+  "sense5": "cache/pilot_v5/data/sense5.npz",
+  "sense5_sha256": "99c3a930cafa98b98a7c85fd1f563019abceee0bc14f5377b3a4e693e3cbbc43",
+  "tokenizer_sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e"
+ },
+ "words_index": [
+  "bank",
+  "bat",
+  "mouse",
+  "bass",
+  "plant",
+  "cell",
+  "spring",
+  "mole",
+  "organ",
+  "match",
+  "fan",
+  "tank",
+  "rock",
+  "virus",
+  "web",
+  "python",
+  "root",
+  "bug",
+  "horn",
+  "tongue"
+ ],
+ "selected_words": [
+  "mouse",
+  "plant",
+  "cell",
+  "spring",
+  "match",
+  "tank",
+  "rock",
+  "virus",
+  "root",
+  "bug",
+  "tongue"
+ ],
+ "lexical_item_words": [
+  "mouse",
+  "plant",
+  "cell",
+  "rock",
+  "virus",
+  "root",
+  "bug",
+  "tongue"
+ ],
+ "word_groups": {
+  "mouse": 1,
+  "plant": 2,
+  "cell": 1,
+  "rock": 2,
+  "virus": 1,
+  "root": 2,
+  "bug": 1,
+  "tongue": 2
+ },
+ "n_samples": 6088,
+ "samples_file": "cache/pilot_v5/mech/sense_samples.npz",
+ "samples_sha256": "c8fb499017b3a867525526e3868d78101b006ae24ad1e547697aba468516f091",
+ "lexicon": {
+  "bank": {
+   "target_token": "▁bank",
+   "target_id": 9124,
+   "senses": [
+    {
+     "name": "river",
+     "attribute": 0,
+     "keywords_kept": [
+      "river",
+      "shore",
+      "stream",
+      "creek",
+      "canal",
+      "lake",
+      "water"
+     ],
+     "keywords_dropped_multitoken": [
+      "erosion",
+      "flood",
+      "fishing"
+     ],
+     "keyword_half": {
+      "river": 1,
+      "shore": 2,
+      "stream": 1,
+      "creek": 2,
+      "canal": 1,
+      "lake": 2,
+      "water": 1
+     },
+     "keyword_ids": {
+      "river": [
+       8580,
+       6163
+      ],
+      "shore": [
+       19055
+      ],
+      "stream": [
+       4840,
+       13763
+      ],
+      "creek": [
+       15594
+      ],
+      "canal": [
+       18643,
+       22642
+      ],
+      "lake": [
+       19437,
+       9459
+      ],
+      "water": [
+       4094,
+       13062
+      ]
+     }
+    },
+    {
+     "name": "finance",
+     "attribute": 1,
+     "keywords_kept": [
+      "money",
+      "loan",
+      "credit",
+      "financial",
+      "account",
+      "interest"
+     ],
+     "keywords_dropped_multitoken": [
+      "deposit",
+      "cash",
+      "savings",
+      "mortgage",
+      "banking",
+      "loans"
+     ],
+     "keyword_half": {
+      "money": 1,
+      "loan": 2,
+      "credit": 1,
+      "financial": 2,
+      "account": 1,
+      "interest": 2
+     },
+     "keyword_ids": {
+      "money": [
+       6909
+      ],
+      "loan": [
+       24806
+      ],
+      "credit": [
+       16200
+      ],
+      "financial": [
+       18161
+      ],
+      "account": [
+       3633,
+       16535
+      ],
+      "interest": [
+       4066,
+       23829
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 10252,
+    "no_keyword": 6626,
+    "both_senses": 19,
+    "mixed_halves": 476
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 562,
+    "sense1_half1": 562,
+    "sense0_half2": 36,
+    "sense1_half2": 36
+   },
+   "selected": false
+  },
+  "bat": {
+   "target_token": "▁bat",
+   "target_id": 17152,
+   "senses": [
+    {
+     "name": "animal",
+     "attribute": 0,
+     "keywords_kept": [
+      "wings",
+      "cave",
+      "species"
+     ],
+     "keywords_dropped_multitoken": [
+      "nocturnal",
+      "mammal",
+      "echolocation",
+      "insects",
+      "colony",
+      "vampire",
+      "caves"
+     ],
+     "keyword_half": {
+      "wings": 1,
+      "cave": 2,
+      "species": 1
+     },
+     "keyword_ids": {
+      "wings": [
+       24745
+      ],
+      "cave": [
+       24230
+      ],
+      "species": [
+       6606,
+       21807
+      ]
+     }
+    },
+    {
+     "name": "sport",
+     "attribute": 1,
+     "keywords_kept": [
+      "baseball",
+      "ball",
+      "swing"
+     ],
+     "keywords_dropped_multitoken": [
+      "cricket",
+      "pitcher",
+      "batting",
+      "inning",
+      "wicket",
+      "bowler",
+      "innings"
+     ],
+     "keyword_half": {
+      "baseball": 1,
+      "ball": 2,
+      "swing": 1
+     },
+     "keyword_ids": {
+      "baseball": [
+       21573,
+       23185
+      ],
+      "ball": [
+       8287,
+       13402
+      ],
+      "swing": [
+       24500
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 2506,
+    "no_keyword": 1953,
+    "both_senses": 0,
+    "mixed_halves": 42
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 97,
+    "sense1_half1": 97,
+    "sense0_half2": 33,
+    "sense1_half2": 33
+   },
+   "selected": false
+  },
+  "crane": {
+   "target_token": "▁crane",
+   "target_id": null,
+   "senses": [
+    {
+     "name": "bird",
+     "attribute": 0,
+     "keywords_kept": [
+      "bird",
+      "birds",
+      "migration",
+      "nest",
+      "species"
+     ],
+     "keywords_dropped_multitoken": [
+      "wetland",
+      "feathers",
+      "heron",
+      "wetlands"
+     ],
+     "keyword_half": {
+      "bird": 1,
+      "birds": 2,
+      "migration": 1,
+      "nest": 2,
+      "species": 1
+     },
+     "keyword_ids": {
+      "bird": [
+       11199,
+       17777
+      ],
+      "birds": [
+       17952
+      ],
+      "migration": [
+       20332
+      ],
+      "nest": [
+       17763
+      ],
+      "species": [
+       6606,
+       21807
+      ]
+     }
+    },
+    {
+     "name": "machine",
+     "attribute": 1,
+     "keywords_kept": [
+      "construction",
+      "lift",
+      "load",
+      "tower",
+      "operator",
+      "cargo",
+      "steel"
+     ],
+     "keywords_dropped_multitoken": [
+      "truck",
+      "lifting"
+     ],
+     "keyword_half": {
+      "construction": 1,
+      "lift": 2,
+      "load": 1,
+      "tower": 2,
+      "operator": 1,
+      "cargo": 2,
+      "steel": 1
+     },
+     "keyword_ids": {
+      "construction": [
+       7632
+      ],
+      "lift": [
+       13777
+      ],
+      "load": [
+       2254,
+       16012
+      ],
+      "tower": [
+       19372,
+       23615
+      ],
+      "operator": [
+       5455
+      ],
+      "cargo": [
+       17040
+      ],
+      "steel": [
+       22973
+      ]
+     }
+    }
+   ],
+   "eligible_target": false
+  },
+  "mouse": {
+   "target_token": "▁mouse",
+   "target_id": 9495,
+   "senses": [
+    {
+     "name": "animal",
+     "attribute": 0,
+     "keywords_kept": [
+      "cat",
+      "rat",
+      "trap",
+      "tail"
+     ],
+     "keywords_dropped_multitoken": [
+      "rodent",
+      "mice",
+      "cheese",
+      "rats",
+      "cats",
+      "rodents"
+     ],
+     "keyword_half": {
+      "cat": 1,
+      "rat": 2,
+      "trap": 1,
+      "tail": 2
+     },
+     "keyword_ids": {
+      "cat": [
+       6635,
+       10459
+      ],
+      "rat": [
+       7548,
+       17450
+      ],
+      "trap": [
+       26505
+      ],
+      "tail": [
+       12464
+      ]
+     }
+    },
+    {
+     "name": "device",
+     "attribute": 1,
+     "keywords_kept": [
+      "click",
+      "computer",
+      "keyboard",
+      "cursor",
+      "screen",
+      "button",
+      "wireless",
+      "scroll",
+      "laptop",
+      "USB"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "click": 1,
+      "computer": 2,
+      "keyboard": 1,
+      "cursor": 2,
+      "screen": 1,
+      "button": 2,
+      "wireless": 1,
+      "scroll": 2,
+      "laptop": 1,
+      "USB": 2
+     },
+     "keyword_ids": {
+      "click": [
+       2828,
+       16297
+      ],
+      "computer": [
+       6601,
+       20972
+      ],
+      "keyboard": [
+       12247
+      ],
+      "cursor": [
+       10677
+      ],
+      "screen": [
+       4315,
+       22666
+      ],
+      "button": [
+       2826,
+       11025
+      ],
+      "wireless": [
+       26677
+      ],
+      "scroll": [
+       6355,
+       28797
+      ],
+      "laptop": [
+       19022
+      ],
+      "USB": [
+       12951
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 3095,
+    "no_keyword": 2291,
+    "both_senses": 3,
+    "mixed_halves": 176
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 91,
+    "sense1_half1": 91,
+    "sense0_half2": 61,
+    "sense1_half2": 61
+   },
+   "selected": true
+  },
+  "seal": {
+   "target_token": "▁seal",
+   "target_id": null,
+   "senses": [
+    {
+     "name": "animal",
+     "attribute": 0,
+     "keywords_kept": [
+      "ocean",
+      "marine",
+      "fur",
+      "pup",
+      "ice",
+      "sea"
+     ],
+     "keywords_dropped_multitoken": [
+      "whale",
+      "walrus",
+      "whales",
+      "pups"
+     ],
+     "keyword_half": {
+      "ocean": 1,
+      "marine": 2,
+      "fur": 1,
+      "pup": 2,
+      "ice": 1,
+      "sea": 2
+     },
+     "keyword_ids": {
+      "ocean": [
+       23474,
+       21091
+      ],
+      "marine": [
+       23585,
+       15929
+      ],
+      "fur": [
+       3261,
+       7509
+      ],
+      "pup": [
+       23449
+      ],
+      "ice": [
+       14890,
+       26998
+      ],
+      "sea": [
+       7205,
+       14070
+      ]
+     }
+    },
+    {
+     "name": "closure",
+     "attribute": 1,
+     "keywords_kept": [
+      "document",
+      "official",
+      "stamp",
+      "tight",
+      "leak",
+      "signature"
+     ],
+     "keywords_dropped_multitoken": [
+      "wax",
+      "envelope",
+      "airtight",
+      "rubber"
+     ],
+     "keyword_half": {
+      "document": 1,
+      "official": 2,
+      "stamp": 1,
+      "tight": 2,
+      "leak": 1,
+      "signature": 2
+     },
+     "keyword_ids": {
+      "document": [
+       1842,
+       10854
+      ],
+      "official": [
+       6221,
+       10564
+      ],
+      "stamp": [
+       25214
+      ],
+      "tight": [
+       19932
+      ],
+      "leak": [
+       24993
+      ],
+      "signature": [
+       12608
+      ]
+     }
+    }
+   ],
+   "eligible_target": false
+  },
+  "bass": {
+   "target_token": "▁bass",
+   "target_id": 12760,
+   "senses": [
+    {
+     "name": "fish",
+     "attribute": 0,
+     "keywords_kept": [
+      "fish",
+      "lake",
+      "catch"
+     ],
+     "keywords_dropped_multitoken": [
+      "fishing",
+      "lure",
+      "trout",
+      "angler",
+      "bait",
+      "anglers"
+     ],
+     "keyword_half": {
+      "fish": 1,
+      "lake": 2,
+      "catch": 1
+     },
+     "keyword_ids": {
+      "fish": [
+       9427,
+       12030
+      ],
+      "lake": [
+       19437,
+       9459
+      ],
+      "catch": [
+       4380
+      ]
+     }
+    },
+    {
+     "name": "music",
+     "attribute": 1,
+     "keywords_kept": [
+      "guitar",
+      "music",
+      "drum",
+      "band",
+      "sound",
+      "notes",
+      "singer",
+      "amp",
+      "drums"
+     ],
+     "keywords_dropped_multitoken": [
+      "guitarist"
+     ],
+     "keyword_half": {
+      "guitar": 1,
+      "music": 2,
+      "drum": 1,
+      "band": 2,
+      "sound": 1,
+      "notes": 2,
+      "singer": 1,
+      "amp": 2,
+      "drums": 1
+     },
+     "keyword_ids": {
+      "guitar": [
+       11210
+      ],
+      "music": [
+       4696,
+       6125
+      ],
+      "drum": [
+       24103
+      ],
+      "band": [
+       3719,
+       5158
+      ],
+      "sound": [
+       6047,
+       14976
+      ],
+      "notes": [
+       11486,
+       8695
+      ],
+      "singer": [
+       15640
+      ],
+      "amp": [
+       21332
+      ],
+      "drums": [
+       28987
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 1299,
+    "no_keyword": 689,
+    "both_senses": 5,
+    "mixed_halves": 95
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 160,
+    "sense1_half1": 160,
+    "sense0_half2": 14,
+    "sense1_half2": 14
+   },
+   "selected": false
+  },
+  "plant": {
+   "target_token": "▁plant",
+   "target_id": 8024,
+   "senses": [
+    {
+     "name": "organism",
+     "attribute": 0,
+     "keywords_kept": [
+      "leaves",
+      "soil",
+      "flower",
+      "roots",
+      "garden",
+      "species",
+      "flowers",
+      "grow"
+     ],
+     "keywords_dropped_multitoken": [
+      "seeds",
+      "sunlight"
+     ],
+     "keyword_half": {
+      "leaves": 1,
+      "soil": 2,
+      "flower": 1,
+      "roots": 2,
+      "garden": 1,
+      "species": 2,
+      "flowers": 1,
+      "grow": 2
+     },
+     "keyword_ids": {
+      "leaves": [
+       11308
+      ],
+      "soil": [
+       22473
+      ],
+      "flower": [
+       28149
+      ],
+      "roots": [
+       16778
+      ],
+      "garden": [
+       16423,
+       19906
+      ],
+      "species": [
+       6606,
+       21807
+      ],
+      "flowers": [
+       18281
+      ],
+      "grow": [
+       6548
+      ]
+     }
+    },
+    {
+     "name": "factory",
+     "attribute": 1,
+     "keywords_kept": [
+      "power",
+      "factory",
+      "nuclear",
+      "workers",
+      "production",
+      "energy",
+      "facility",
+      "coal"
+     ],
+     "keywords_dropped_multitoken": [
+      "manufacturing",
+      "electricity"
+     ],
+     "keyword_half": {
+      "power": 1,
+      "factory": 2,
+      "nuclear": 1,
+      "workers": 2,
+      "production": 1,
+      "energy": 2,
+      "facility": 1,
+      "coal": 2
+     },
+     "keyword_ids": {
+      "power": [
+       3081,
+       9206
+      ],
+      "factory": [
+       12529,
+       27561
+      ],
+      "nuclear": [
+       20346
+      ],
+      "workers": [
+       17162
+      ],
+      "production": [
+       5802,
+       19561
+      ],
+      "energy": [
+       5864,
+       24836
+      ],
+      "facility": [
+       24454
+      ],
+      "coal": [
+       17148
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 43917,
+    "no_keyword": 26415,
+    "both_senses": 380,
+    "mixed_halves": 2494
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 2334,
+    "sense1_half1": 2334,
+    "sense0_half2": 942,
+    "sense1_half2": 942
+   },
+   "selected": true
+  },
+  "cell": {
+   "target_token": "▁cell",
+   "target_id": 3038,
+   "senses": [
+    {
+     "name": "biology",
+     "attribute": 0,
+     "keywords_kept": [
+      "DNA",
+      "protein"
+     ],
+     "keywords_dropped_multitoken": [
+      "membrane",
+      "nucleus",
+      "organism",
+      "tissue",
+      "molecules",
+      "bacteria",
+      "proteins",
+      "mitochondria"
+     ],
+     "keyword_half": {
+      "DNA": 1,
+      "protein": 2
+     },
+     "keyword_ids": {
+      "DNA": [
+       25348
+      ],
+      "protein": [
+       26823
+      ]
+     }
+    },
+    {
+     "name": "device_prison",
+     "attribute": 1,
+     "keywords_kept": [
+      "phone",
+      "prison",
+      "battery",
+      "mobile",
+      "solar",
+      "prisoner"
+     ],
+     "keywords_dropped_multitoken": [
+      "inmates",
+      "jail",
+      "phones",
+      "batteries"
+     ],
+     "keyword_half": {
+      "phone": 1,
+      "prison": 2,
+      "battery": 1,
+      "mobile": 2,
+      "solar": 1,
+      "prisoner": 2
+     },
+     "keyword_ids": {
+      "phone": [
+       9008,
+       24323
+      ],
+      "prison": [
+       8475
+      ],
+      "battery": [
+       16988
+      ],
+      "mobile": [
+       10426,
+       21600
+      ],
+      "solar": [
+       21635
+      ],
+      "prisoner": [
+       27314
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 27505,
+    "no_keyword": 23392,
+    "both_senses": 10,
+    "mixed_halves": 206
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 974,
+    "sense1_half1": 974,
+    "sense0_half2": 272,
+    "sense1_half2": 272
+   },
+   "selected": true
+  },
+  "spring": {
+   "target_token": "▁spring",
+   "target_id": 6709,
+   "senses": [
+    {
+     "name": "season",
+     "attribute": null,
+     "keywords_kept": [
+      "summer",
+      "winter",
+      "season",
+      "seasons",
+      "April",
+      "March"
+     ],
+     "keywords_dropped_multitoken": [
+      "autumn",
+      "bloom"
+     ],
+     "keyword_half": {
+      "summer": 1,
+      "winter": 2,
+      "season": 1,
+      "seasons": 2,
+      "April": 1,
+      "March": 2
+     },
+     "keyword_ids": {
+      "summer": [
+       11801,
+       13329
+      ],
+      "winter": [
+       13851,
+       12267
+      ],
+      "season": [
+       4259,
+       24791
+      ],
+      "seasons": [
+       20084
+      ],
+      "April": [
+       3786
+      ],
+      "March": [
+       4779
+      ]
+     }
+    },
+    {
+     "name": "coil",
+     "attribute": null,
+     "keywords_kept": [
+      "metal",
+      "steel",
+      "mechanism",
+      "pressure"
+     ],
+     "keywords_dropped_multitoken": [
+      "coil",
+      "tension",
+      "compressed",
+      "valve"
+     ],
+     "keyword_half": {
+      "metal": 1,
+      "steel": 2,
+      "mechanism": 1,
+      "pressure": 2
+     },
+     "keyword_ids": {
+      "metal": [
+       11915,
+       24992
+      ],
+      "steel": [
+       22973
+      ],
+      "mechanism": [
+       13336
+      ],
+      "pressure": [
+       12959
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 10984,
+    "no_keyword": 8183,
+    "both_senses": 11,
+    "mixed_halves": 392
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 56,
+    "sense1_half1": 56,
+    "sense0_half2": 109,
+    "sense1_half2": 109
+   },
+   "selected": true
+  },
+  "trunk": {
+   "target_token": "▁trunk",
+   "target_id": null,
+   "senses": [
+    {
+     "name": "tree_animal",
+     "attribute": 0,
+     "keywords_kept": [
+      "tree",
+      "branches",
+      "roots",
+      "leaves",
+      "trees"
+     ],
+     "keywords_dropped_multitoken": [
+      "elephant",
+      "bark",
+      "elephants"
+     ],
+     "keyword_half": {
+      "tree": 1,
+      "branches": 2,
+      "roots": 1,
+      "leaves": 2,
+      "trees": 1
+     },
+     "keyword_ids": {
+      "tree": [
+       5447,
+       15472
+      ],
+      "branches": [
+       14202
+      ],
+      "roots": [
+       16778
+      ],
+      "leaves": [
+       11308
+      ],
+      "trees": [
+       10697
+      ]
+     }
+    },
+    {
+     "name": "car",
+     "attribute": 1,
+     "keywords_kept": [
+      "car",
+      "vehicle",
+      "storage",
+      "seat"
+     ],
+     "keywords_dropped_multitoken": [
+      "luggage",
+      "hood",
+      "bags",
+      "suitcase"
+     ],
+     "keyword_half": {
+      "car": 1,
+      "vehicle": 2,
+      "storage": 1,
+      "seat": 2
+     },
+     "keyword_ids": {
+      "car": [
+       1559,
+       1704
+      ],
+      "vehicle": [
+       19716
+      ],
+      "storage": [
+       8635,
+       26162
+      ],
+      "seat": [
+       12949
+      ]
+     }
+    }
+   ],
+   "eligible_target": false
+  },
+  "mole": {
+   "target_token": "▁mole",
+   "target_id": 13206,
+   "senses": [
+    {
+     "name": "animal",
+     "attribute": 0,
+     "keywords_kept": [
+      "animal",
+      "garden",
+      "tunnel"
+     ],
+     "keywords_dropped_multitoken": [
+      "burrow",
+      "underground",
+      "rodent",
+      "lawn",
+      "tunnels"
+     ],
+     "keyword_half": {
+      "animal": 1,
+      "garden": 2,
+      "tunnel": 1
+     },
+     "keyword_ids": {
+      "animal": [
+       13019,
+       22809
+      ],
+      "garden": [
+       16423,
+       19906
+      ],
+      "tunnel": [
+       26086
+      ]
+     }
+    },
+    {
+     "name": "chemistry",
+     "attribute": 1,
+     "keywords_kept": [
+      "atoms",
+      "chemical",
+      "mass"
+     ],
+     "keywords_dropped_multitoken": [
+      "molecules",
+      "grams",
+      "molar",
+      "chemistry",
+      "molecule"
+     ],
+     "keyword_half": {
+      "atoms": 1,
+      "chemical": 2,
+      "mass": 1
+     },
+     "keyword_ids": {
+      "atoms": [
+       28422
+      ],
+      "chemical": [
+       22233
+      ],
+      "mass": [
+       4158,
+       7360
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 14276,
+    "no_keyword": 12284,
+    "both_senses": 9,
+    "mixed_halves": 78
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 111,
+    "sense1_half1": 111,
+    "sense0_half2": 8,
+    "sense1_half2": 8
+   },
+   "selected": false
+  },
+  "palm": {
+   "target_token": "▁palm",
+   "target_id": null,
+   "senses": [
+    {
+     "name": "tree",
+     "attribute": null,
+     "keywords_kept": [
+      "tree",
+      "trees",
+      "tropical",
+      "beach",
+      "oil",
+      "leaves",
+      "dates"
+     ],
+     "keywords_dropped_multitoken": [
+      "coconut"
+     ],
+     "keyword_half": {
+      "tree": 1,
+      "trees": 2,
+      "tropical": 1,
+      "beach": 2,
+      "oil": 1,
+      "leaves": 2,
+      "dates": 1
+     },
+     "keyword_ids": {
+      "tree": [
+       5447,
+       15472
+      ],
+      "trees": [
+       10697
+      ],
+      "tropical": [
+       21881
+      ],
+      "beach": [
+       25695,
+       17594
+      ],
+      "oil": [
+       17182
+      ],
+      "leaves": [
+       11308
+      ],
+      "dates": [
+       10116
+      ]
+     }
+    },
+    {
+     "name": "hand",
+     "attribute": null,
+     "keywords_kept": [
+      "hand",
+      "fingers",
+      "thumb",
+      "hands",
+      "finger",
+      "arm"
+     ],
+     "keywords_dropped_multitoken": [
+      "wrist",
+      "grip"
+     ],
+     "keyword_half": {
+      "hand": 1,
+      "fingers": 2,
+      "thumb": 1,
+      "hands": 2,
+      "finger": 1,
+      "arm": 2
+     },
+     "keyword_ids": {
+      "hand": [
+       1361,
+       5166
+      ],
+      "fingers": [
+       23915
+      ],
+      "thumb": [
+       28968
+      ],
+      "hands": [
+       6567
+      ],
+      "finger": [
+       19917
+      ],
+      "arm": [
+       5075,
+       8481
+      ]
+     }
+    }
+   ],
+   "eligible_target": false
+  },
+  "organ": {
+   "target_token": "▁organ",
+   "target_id": 2894,
+   "senses": [
+    {
+     "name": "body",
+     "attribute": 0,
+     "keywords_kept": [
+      "heart",
+      "liver",
+      "body"
+     ],
+     "keywords_dropped_multitoken": [
+      "kidney",
+      "transplant",
+      "tissue",
+      "donor",
+      "lungs",
+      "kidneys",
+      "donors"
+     ],
+     "keyword_half": {
+      "heart": 1,
+      "liver": 2,
+      "body": 1
+     },
+     "keyword_ids": {
+      "heart": [
+       5192,
+       17778
+      ],
+      "liver": [
+       22469
+      ],
+      "body": [
+       3573,
+       24928
+      ]
+     }
+    },
+    {
+     "name": "instrument",
+     "attribute": 1,
+     "keywords_kept": [
+      "church",
+      "music",
+      "keyboard",
+      "played",
+      "piano"
+     ],
+     "keywords_dropped_multitoken": [
+      "pipes",
+      "musician",
+      "choir"
+     ],
+     "keyword_half": {
+      "church": 1,
+      "music": 2,
+      "keyboard": 1,
+      "played": 2,
+      "piano": 1
+     },
+     "keyword_ids": {
+      "church": [
+       6586,
+       6291
+      ],
+      "music": [
+       4696,
+       6125
+      ],
+      "keyboard": [
+       12247
+      ],
+      "played": [
+       5318
+      ],
+      "piano": [
+       11914
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 29570,
+    "no_keyword": 27536,
+    "both_senses": 10,
+    "mixed_halves": 49
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 210,
+    "sense1_half1": 210,
+    "sense0_half2": 20,
+    "sense1_half2": 20
+   },
+   "selected": false
+  },
+  "match": {
+   "target_token": "▁match",
+   "target_id": 1993,
+   "senses": [
+    {
+     "name": "fire",
+     "attribute": null,
+     "keywords_kept": [
+      "fire",
+      "light",
+      "burn",
+      "lit",
+      "stick",
+      "smoke"
+     ],
+     "keywords_dropped_multitoken": [
+      "flame",
+      "candle"
+     ],
+     "keyword_half": {
+      "fire": 1,
+      "light": 2,
+      "burn": 1,
+      "lit": 2,
+      "stick": 1,
+      "smoke": 2
+     },
+     "keyword_ids": {
+      "fire": [
+       3974,
+       6438
+      ],
+      "light": [
+       3578,
+       12790
+      ],
+      "burn": [
+       12138,
+       16640
+      ],
+      "lit": [
+       11872,
+       21395
+      ],
+      "stick": [
+       12070
+      ],
+      "smoke": [
+       25158
+      ]
+     }
+    },
+    {
+     "name": "game",
+     "attribute": null,
+     "keywords_kept": [
+      "game",
+      "team",
+      "win",
+      "player",
+      "score",
+      "tournament",
+      "goal",
+      "league"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "game": 1,
+      "team": 2,
+      "win": 1,
+      "player": 2,
+      "score": 1,
+      "tournament": 2,
+      "goal": 1,
+      "league": 2
+     },
+     "keyword_ids": {
+      "game": [
+       3748,
+       8448
+      ],
+      "team": [
+       3815,
+       8583
+      ],
+      "win": [
+       5401,
+       8892
+      ],
+      "player": [
+       4847,
+       14574
+      ],
+      "score": [
+       8158
+      ],
+      "tournament": [
+       14743,
+       29427
+      ],
+      "goal": [
+       7306
+      ],
+      "league": [
+       13225,
+       5165
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 5281,
+    "no_keyword": 4719,
+    "both_senses": 9,
+    "mixed_halves": 67
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 58,
+    "sense1_half1": 58,
+    "sense0_half2": 111,
+    "sense1_half2": 111
+   },
+   "selected": true
+  },
+  "bark": {
+   "target_token": "▁bark",
+   "target_id": null,
+   "senses": [
+    {
+     "name": "dog",
+     "attribute": null,
+     "keywords_kept": [
+      "dog",
+      "dogs",
+      "loud",
+      "pet"
+     ],
+     "keywords_dropped_multitoken": [
+      "barking",
+      "puppy",
+      "growl"
+     ],
+     "keyword_half": {
+      "dog": 1,
+      "dogs": 2,
+      "loud": 1,
+      "pet": 2
+     },
+     "keyword_ids": {
+      "dog": [
+       11203,
+       18776
+      ],
+      "dogs": [
+       26361
+      ],
+      "loud": [
+       22526
+      ],
+      "pet": [
+       5697,
+       5879
+      ]
+     }
+    },
+    {
+     "name": "tree",
+     "attribute": null,
+     "keywords_kept": [
+      "tree",
+      "trees",
+      "wood",
+      "branches",
+      "oak"
+     ],
+     "keywords_dropped_multitoken": [
+      "trunk",
+      "pine"
+     ],
+     "keyword_half": {
+      "tree": 1,
+      "trees": 2,
+      "wood": 1,
+      "branches": 2,
+      "oak": 1
+     },
+     "keyword_ids": {
+      "tree": [
+       5447,
+       15472
+      ],
+      "trees": [
+       10697
+      ],
+      "wood": [
+       8112,
+       10180
+      ],
+      "branches": [
+       14202
+      ],
+      "oak": [
+       24132
+      ]
+     }
+    }
+   ],
+   "eligible_target": false
+  },
+  "fan": {
+   "target_token": "▁fan",
+   "target_id": 13524,
+   "senses": [
+    {
+     "name": "person",
+     "attribute": 0,
+     "keywords_kept": [
+      "fans",
+      "concert",
+      "audience",
+      "singer"
+     ],
+     "keywords_dropped_multitoken": [
+      "supporters",
+      "fanbase",
+      "celebrity"
+     ],
+     "keyword_half": {
+      "fans": 1,
+      "concert": 2,
+      "audience": 1,
+      "singer": 2
+     },
+     "keyword_ids": {
+      "fans": [
+       24909
+      ],
+      "concert": [
+       13135
+      ],
+      "audience": [
+       20026
+      ],
+      "singer": [
+       15640
+      ]
+     }
+    },
+    {
+     "name": "device",
+     "attribute": 1,
+     "keywords_kept": [
+      "air",
+      "electric",
+      "motor",
+      "heat"
+     ],
+     "keywords_dropped_multitoken": [
+      "cooling",
+      "blade",
+      "blades",
+      "ceiling"
+     ],
+     "keyword_half": {
+      "air": 1,
+      "electric": 2,
+      "motor": 1,
+      "heat": 2
+     },
+     "keyword_ids": {
+      "air": [
+       4799,
+       5593
+      ],
+      "electric": [
+       12646,
+       26953
+      ],
+      "motor": [
+       10992,
+       16843
+      ],
+      "heat": [
+       12871
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 2351,
+    "no_keyword": 1815,
+    "both_senses": 42,
+    "mixed_halves": 49
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 81,
+    "sense1_half1": 81,
+    "sense0_half2": 7,
+    "sense1_half2": 7
+   },
+   "selected": false
+  },
+  "pupil": {
+   "target_token": "▁pupil",
+   "target_id": null,
+   "senses": [
+    {
+     "name": "eye",
+     "attribute": null,
+     "keywords_kept": [
+      "eye",
+      "eyes",
+      "vision"
+     ],
+     "keywords_dropped_multitoken": [
+      "iris",
+      "retina",
+      "lens",
+      "dilated"
+     ],
+     "keyword_half": {
+      "eye": 1,
+      "eyes": 2,
+      "vision": 1
+     },
+     "keyword_ids": {
+      "eye": [
+       10977
+      ],
+      "eyes": [
+       5076
+      ],
+      "vision": [
+       18551
+      ]
+     }
+    },
+    {
+     "name": "student",
+     "attribute": null,
+     "keywords_kept": [
+      "school",
+      "teacher",
+      "teachers",
+      "students",
+      "class",
+      "education"
+     ],
+     "keywords_dropped_multitoken": [
+      "classroom"
+     ],
+     "keyword_half": {
+      "school": 1,
+      "teacher": 2,
+      "teachers": 1,
+      "students": 2,
+      "class": 1,
+      "education": 2
+     },
+     "keyword_ids": {
+      "school": [
+       3762,
+       4523
+      ],
+      "teacher": [
+       15703
+      ],
+      "teachers": [
+       27335
+      ],
+      "students": [
+       8041
+      ],
+      "class": [
+       770,
+       4134
+      ],
+      "education": [
+       9793,
+       13151
+      ]
+     }
+    }
+   ],
+   "eligible_target": false
+  },
+  "tank": {
+   "target_token": "▁tank",
+   "target_id": 23735,
+   "senses": [
+    {
+     "name": "military",
+     "attribute": null,
+     "keywords_kept": [
+      "army",
+      "military",
+      "soldiers",
+      "war",
+      "gun",
+      "troops"
+     ],
+     "keywords_dropped_multitoken": [
+      "armored"
+     ],
+     "keyword_half": {
+      "army": 1,
+      "military": 2,
+      "soldiers": 1,
+      "war": 2,
+      "gun": 1,
+      "troops": 2
+     },
+     "keyword_ids": {
+      "army": [
+       9987,
+       8811
+      ],
+      "military": [
+       9121,
+       20080
+      ],
+      "soldiers": [
+       13936
+      ],
+      "war": [
+       1370,
+       3362
+      ],
+      "gun": [
+       13736,
+       21429
+      ],
+      "troops": [
+       13230
+      ]
+     }
+    },
+    {
+     "name": "container",
+     "attribute": null,
+     "keywords_kept": [
+      "water",
+      "fish",
+      "fuel",
+      "gas"
+     ],
+     "keywords_dropped_multitoken": [
+      "aquarium",
+      "gallon",
+      "gallons"
+     ],
+     "keyword_half": {
+      "water": 1,
+      "fish": 2,
+      "fuel": 1,
+      "gas": 2
+     },
+     "keyword_ids": {
+      "water": [
+       4094,
+       13062
+      ],
+      "fish": [
+       9427,
+       12030
+      ],
+      "fuel": [
+       26413
+      ],
+      "gas": [
+       10489,
+       19141
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 5089,
+    "no_keyword": 2657,
+    "both_senses": 34,
+    "mixed_halves": 279
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 79,
+    "sense1_half1": 79,
+    "sense0_half2": 142,
+    "sense1_half2": 142
+   },
+   "selected": true
+  },
+  "rock": {
+   "target_token": "▁rock",
+   "target_id": 7679,
+   "senses": [
+    {
+     "name": "stone",
+     "attribute": 0,
+     "keywords_kept": [
+      "stone",
+      "stones"
+     ],
+     "keywords_dropped_multitoken": [
+      "granite",
+      "mineral",
+      "minerals",
+      "geology",
+      "sediment",
+      "volcanic"
+     ],
+     "keyword_half": {
+      "stone": 1,
+      "stones": 2
+     },
+     "keyword_ids": {
+      "stone": [
+       12565,
+       15681
+      ],
+      "stones": [
+       25702
+      ]
+     }
+    },
+    {
+     "name": "music",
+     "attribute": 1,
+     "keywords_kept": [
+      "band",
+      "music",
+      "guitar",
+      "album",
+      "songs",
+      "punk",
+      "concert",
+      "singer"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "band": 1,
+      "music": 2,
+      "guitar": 1,
+      "album": 2,
+      "songs": 1,
+      "punk": 2,
+      "concert": 1,
+      "singer": 2
+     },
+     "keyword_ids": {
+      "band": [
+       3719,
+       5158
+      ],
+      "music": [
+       4696,
+       6125
+      ],
+      "guitar": [
+       11210
+      ],
+      "album": [
+       3769,
+       10217
+      ],
+      "songs": [
+       12516,
+       22828
+      ],
+      "punk": [
+       21356,
+       22723
+      ],
+      "concert": [
+       13135
+      ],
+      "singer": [
+       15640
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 11450,
+    "no_keyword": 10626,
+    "both_senses": 4,
+    "mixed_halves": 78
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 109,
+    "sense1_half1": 109,
+    "sense0_half2": 63,
+    "sense1_half2": 63
+   },
+   "selected": true
+  },
+  "virus": {
+   "target_token": "▁virus",
+   "target_id": 24424,
+   "senses": [
+    {
+     "name": "biological",
+     "attribute": 0,
+     "keywords_kept": [
+      "disease",
+      "cells",
+      "flu",
+      "patients"
+     ],
+     "keywords_dropped_multitoken": [
+      "infection",
+      "immune",
+      "vaccine",
+      "bacteria"
+     ],
+     "keyword_half": {
+      "disease": 1,
+      "cells": 2,
+      "flu": 1,
+      "patients": 2
+     },
+     "keyword_ids": {
+      "disease": [
+       17135
+      ],
+      "cells": [
+       9101
+      ],
+      "flu": [
+       20501
+      ],
+      "patients": [
+       22069
+      ]
+     }
+    },
+    {
+     "name": "software",
+     "attribute": 1,
+     "keywords_kept": [
+      "computer",
+      "software",
+      "email",
+      "files"
+     ],
+     "keywords_dropped_multitoken": [
+      "malware",
+      "antivirus",
+      "hackers",
+      "infected"
+     ],
+     "keyword_half": {
+      "computer": 1,
+      "software": 2,
+      "email": 1,
+      "files": 2
+     },
+     "keyword_ids": {
+      "computer": [
+       6601,
+       20972
+      ],
+      "software": [
+       7047,
+       18540
+      ],
+      "email": [
+       4876,
+       22608
+      ],
+      "files": [
+       2066,
+       12745
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 14186,
+    "no_keyword": 10282,
+    "both_senses": 19,
+    "mixed_halves": 219
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 243,
+    "sense1_half1": 243,
+    "sense0_half2": 134,
+    "sense1_half2": 134
+   },
+   "selected": true
+  },
+  "web": {
+   "target_token": "▁web",
+   "target_id": 1856,
+   "senses": [
+    {
+     "name": "spider",
+     "attribute": 0,
+     "keywords_kept": [
+      "spider",
+      "insect"
+     ],
+     "keywords_dropped_multitoken": [
+      "spiders",
+      "silk",
+      "insects",
+      "prey"
+     ],
+     "keyword_half": {
+      "spider": 1,
+      "insect": 2
+     },
+     "keyword_ids": {
+      "spider": [
+       26778
+      ],
+      "insect": [
+       17564
+      ]
+     }
+    },
+    {
+     "name": "internet",
+     "attribute": 1,
+     "keywords_kept": [
+      "internet",
+      "site",
+      "online",
+      "browser",
+      "page",
+      "pages",
+      "website",
+      "server"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "internet": 1,
+      "site": 2,
+      "online": 1,
+      "browser": 2,
+      "page": 1,
+      "pages": 2,
+      "website": 1,
+      "server": 2
+     },
+     "keyword_ids": {
+      "internet": [
+       8986,
+       4685
+      ],
+      "site": [
+       3268,
+       10781
+      ],
+      "online": [
+       7395,
+       13542
+      ],
+      "browser": [
+       4714,
+       27088
+      ],
+      "page": [
+       1813,
+       9305
+      ],
+      "pages": [
+       6515
+      ],
+      "website": [
+       4700,
+       13253
+      ],
+      "server": [
+       1923,
+       5656
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 13400,
+    "no_keyword": 9234,
+    "both_senses": 6,
+    "mixed_halves": 667
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 36,
+    "sense1_half1": 36,
+    "sense0_half2": 64,
+    "sense1_half2": 64
+   },
+   "selected": false
+  },
+  "python": {
+   "target_token": "▁python",
+   "target_id": 3017,
+   "senses": [
+    {
+     "name": "snake",
+     "attribute": 0,
+     "keywords_kept": [
+      "species",
+      "zoo"
+     ],
+     "keywords_dropped_multitoken": [
+      "snake",
+      "snakes",
+      "reptile",
+      "prey",
+      "reptiles"
+     ],
+     "keyword_half": {
+      "species": 1,
+      "zoo": 2
+     },
+     "keyword_ids": {
+      "species": [
+       6606,
+       21807
+      ],
+      "zoo": [
+       22424
+      ]
+     }
+    },
+    {
+     "name": "programming",
+     "attribute": 1,
+     "keywords_kept": [
+      "code",
+      "programming",
+      "script",
+      "Java",
+      "library",
+      "function",
+      "software",
+      "install"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "code": 1,
+      "programming": 2,
+      "script": 1,
+      "Java": 2,
+      "library": 1,
+      "function": 2,
+      "software": 1,
+      "install": 2
+     },
+     "keyword_ids": {
+      "code": [
+       775,
+       5920
+      ],
+      "programming": [
+       8720
+      ],
+      "script": [
+       2471,
+       14415
+      ],
+      "Java": [
+       3355
+      ],
+      "library": [
+       3489,
+       9538
+      ],
+      "function": [
+       740,
+       6680
+      ],
+      "software": [
+       7047,
+       18540
+      ],
+      "install": [
+       2601,
+       16052
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 571,
+    "no_keyword": 350,
+    "both_senses": 0,
+    "mixed_halves": 29
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 22,
+    "sense1_half1": 22,
+    "sense0_half2": 3,
+    "sense1_half2": 3
+   },
+   "selected": false
+  },
+  "root": {
+   "target_token": "▁root",
+   "target_id": 3876,
+   "senses": [
+    {
+     "name": "plant",
+     "attribute": 0,
+     "keywords_kept": [
+      "plant",
+      "plants",
+      "soil",
+      "tree",
+      "leaves",
+      "stem",
+      "growth"
+     ],
+     "keywords_dropped_multitoken": [
+      "seeds"
+     ],
+     "keyword_half": {
+      "plant": 1,
+      "plants": 2,
+      "soil": 1,
+      "tree": 2,
+      "leaves": 1,
+      "stem": 2,
+      "growth": 1
+     },
+     "keyword_ids": {
+      "plant": [
+       8024,
+       18058
+      ],
+      "plants": [
+       18577
+      ],
+      "soil": [
+       22473
+      ],
+      "tree": [
+       5447,
+       15472
+      ],
+      "leaves": [
+       11308
+      ],
+      "stem": [
+       20805
+      ],
+      "growth": [
+       14321
+      ]
+     }
+    },
+    {
+     "name": "math_computing",
+     "attribute": 1,
+     "keywords_kept": [
+      "square",
+      "equation",
+      "number",
+      "user",
+      "directory",
+      "admin",
+      "password",
+      "numbers"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "square": 1,
+      "equation": 2,
+      "number": 1,
+      "user": 2,
+      "directory": 1,
+      "admin": 2,
+      "password": 1,
+      "numbers": 2
+     },
+     "keyword_ids": {
+      "square": [
+       6862,
+       19256
+      ],
+      "equation": [
+       6306
+      ],
+      "number": [
+       1353,
+       9681
+      ],
+      "user": [
+       1404,
+       4911
+      ],
+      "directory": [
+       3884,
+       18862
+      ],
+      "admin": [
+       4113,
+       10229
+      ],
+      "password": [
+       4800,
+       25280
+      ],
+      "numbers": [
+       3694
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 11206,
+    "no_keyword": 7448,
+    "both_senses": 63,
+    "mixed_halves": 863
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 501,
+    "sense1_half1": 501,
+    "sense0_half2": 128,
+    "sense1_half2": 128
+   },
+   "selected": true
+  },
+  "bug": {
+   "target_token": "▁bug",
+   "target_id": 6494,
+   "senses": [
+    {
+     "name": "insect",
+     "attribute": 0,
+     "keywords_kept": [
+      "insect",
+      "species",
+      "garden",
+      "spider"
+     ],
+     "keywords_dropped_multitoken": [
+      "insects",
+      "beetle",
+      "bite"
+     ],
+     "keyword_half": {
+      "insect": 1,
+      "species": 2,
+      "garden": 1,
+      "spider": 2
+     },
+     "keyword_ids": {
+      "insect": [
+       17564
+      ],
+      "species": [
+       6606,
+       21807
+      ],
+      "garden": [
+       16423,
+       19906
+      ],
+      "spider": [
+       26778
+      ]
+     }
+    },
+    {
+     "name": "software",
+     "attribute": 1,
+     "keywords_kept": [
+      "software",
+      "code",
+      "fix",
+      "fixed",
+      "error",
+      "program",
+      "developers",
+      "version"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "software": 1,
+      "code": 2,
+      "fix": 1,
+      "fixed": 2,
+      "error": 1,
+      "program": 2,
+      "developers": 1,
+      "version": 2
+     },
+     "keyword_ids": {
+      "software": [
+       7047,
+       18540
+      ],
+      "code": [
+       775,
+       5920
+      ],
+      "fix": [
+       2329,
+       24778
+      ],
+      "fixed": [
+       4343
+      ],
+      "error": [
+       1059,
+       4829
+      ],
+      "program": [
+       1824,
+       7835
+      ],
+      "developers": [
+       18777
+      ],
+      "version": [
+       1873,
+       10079
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 1832,
+    "no_keyword": 1379,
+    "both_senses": 9,
+    "mixed_halves": 58
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 73,
+    "sense1_half1": 73,
+    "sense0_half2": 44,
+    "sense1_half2": 44
+   },
+   "selected": true
+  },
+  "horn": {
+   "target_token": "▁horn",
+   "target_id": 25341,
+   "senses": [
+    {
+     "name": "animal",
+     "attribute": 0,
+     "keywords_kept": [
+      "animal",
+      "cattle",
+      "bull"
+     ],
+     "keywords_dropped_multitoken": [
+      "rhino",
+      "antelope",
+      "goat",
+      "deer"
+     ],
+     "keyword_half": {
+      "animal": 1,
+      "cattle": 2,
+      "bull": 1
+     },
+     "keyword_ids": {
+      "animal": [
+       13019,
+       22809
+      ],
+      "cattle": [
+       27498
+      ],
+      "bull": [
+       20293
+      ]
+     }
+    },
+    {
+     "name": "instrument_car",
+     "attribute": 1,
+     "keywords_kept": [
+      "car",
+      "music",
+      "band",
+      "orchestra",
+      "player"
+     ],
+     "keywords_dropped_multitoken": [
+      "honk",
+      "trumpet"
+     ],
+     "keyword_half": {
+      "car": 1,
+      "music": 2,
+      "band": 1,
+      "orchestra": 2,
+      "player": 1
+     },
+     "keyword_ids": {
+      "car": [
+       1559,
+       1704
+      ],
+      "music": [
+       4696,
+       6125
+      ],
+      "band": [
+       3719,
+       5158
+      ],
+      "orchestra": [
+       23685
+      ],
+      "player": [
+       4847,
+       14574
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 2268,
+    "no_keyword": 2013,
+    "both_senses": 3,
+    "mixed_halves": 6
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 70,
+    "sense1_half1": 70,
+    "sense0_half2": 27,
+    "sense1_half2": 27
+   },
+   "selected": false
+  },
+  "tongue": {
+   "target_token": "▁tongue",
+   "target_id": 26820,
+   "senses": [
+    {
+     "name": "body",
+     "attribute": 0,
+     "keywords_kept": [
+      "mouth",
+      "teeth",
+      "taste",
+      "lips"
+     ],
+     "keywords_dropped_multitoken": [
+      "throat",
+      "tooth"
+     ],
+     "keyword_half": {
+      "mouth": 1,
+      "teeth": 2,
+      "taste": 1,
+      "lips": 2
+     },
+     "keyword_ids": {
+      "mouth": [
+       13394
+      ],
+      "teeth": [
+       25287
+      ],
+      "taste": [
+       21779
+      ],
+      "lips": [
+       17186
+      ]
+     }
+    },
+    {
+     "name": "language",
+     "attribute": 1,
+     "keywords_kept": [
+      "language",
+      "native",
+      "speak",
+      "mother",
+      "languages",
+      "spoken"
+     ],
+     "keywords_dropped_multitoken": [],
+     "keyword_half": {
+      "language": 1,
+      "native": 2,
+      "speak": 1,
+      "mother": 2,
+      "languages": 1,
+      "spoken": 2
+     },
+     "keyword_ids": {
+      "language": [
+       4086,
+       17088
+      ],
+      "native": [
+       7531,
+       19042
+      ],
+      "speak": [
+       7726
+      ],
+      "mother": [
+       5637,
+       21869
+      ],
+      "languages": [
+       10276
+      ],
+      "spoken": [
+       19182
+      ]
+     }
+    }
+   ],
+   "eligible_target": true,
+   "mining": {
+    "occurrences_p_ge_64": 3226,
+    "no_keyword": 1827,
+    "both_senses": 20,
+    "mixed_halves": 336
+   },
+   "cell_counts_balanced": {
+    "sense0_half1": 143,
+    "sense1_half1": 143,
+    "sense0_half2": 150,
+    "sense1_half2": 150
+   },
+   "selected": true
+  }
+ }
+}

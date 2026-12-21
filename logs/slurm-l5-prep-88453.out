@@ -1,0 +1,164 @@
+JOB 88453 l5-prep on node01 start 2026-12-21T12:41:01+08:00 (CPU only)
+GIT bd28b3934e8c0c93e1c9eb2a39832b0d972890d7 dirty=5
+CMD: scripts/v5_prep_data.py
+train5 = train4 verified
+hashed 000_00000.parquet (220s)
+hashed 001_00000.parquet (415s)
+hashed 002_00000.parquet (618s)
+hashed 003_00000.parquet (818s)
+hashed 004_00000.parquet (1015s)
+005: 738000 docs, 860,769,964 tokens (1367s)
+dedup {'n_docs_005': 738000, 'dropped_dup_of_earlier_shard_doc': 27364, 'dropped_dup_within_005': 2561, 'n_docs_with_copies': 32474}
+  13-gram scan 20/133 chunks (1441s)
+  13-gram scan 40/133 chunks (1469s)
+  13-gram scan 60/133 chunks (1502s)
+  13-gram scan 80/133 chunks (1530s)
+  13-gram scan 100/133 chunks (1565s)
+  13-gram scan 120/133 chunks (1596s)
+overlap {
+ "dev5": {
+  "mean_13gram_frac_in_train5": 0.08163240083471308,
+  "max": 1.0,
+  "n_ge_0.5_removed": 55,
+  "n_ge_0.2": 109
+ },
+ "confirm5": {
+  "mean_13gram_frac_in_train5": 0.07579063687467694,
+  "max": 1.0,
+  "n_ge_0.5_removed": 89,
+  "n_ge_0.2": 216
+ },
+ "stat5": {
+  "mean_13gram_frac_in_train5": 0.06843894004551235,
+  "max": 1.0,
+  "n_ge_0.5_removed": 81,
+  "n_ge_0.2": 185
+ },
+ "probe5": {
+  "mean_13gram_frac_in_train5": 0.07280027290155314,
+  "max": 1.0,
+  "n_ge_0.5_removed": 143,
+  "n_ge_0.2": 296
+ },
+ "cross5": {
+  "mean_13gram_frac_in_train5": 0.006510235906169896,
+  "max": 0.8757396449704142,
+  "n_ge_0.5_removed": 5,
+  "n_ge_0.2": 17
+ },
+ "between_eval_sets_13gram_frac": {
+  "dev5|confirm5": 0.0012053000709776537,
+  "dev5|stat5": 0.0013180113665787654,
+  "dev5|probe5": 0.0013119188641138404,
+  "dev5|cross5": 1.7262090317287373e-05,
+  "dev5|dev3": 0.00011372671267859917,
+  "dev5|confirm3": 0.0005158318753636463,
+  "dev5|stat3": 0.0005178627095186213,
+  "dev5|cross3": 1.523125616231239e-05,
+  "dev5|dev4": 0.0003472726405007225,
+  "dev5|confirm4": 0.0006062039952600331,
+  "dev5|stat4": 0.0005747260658579208,
+  "dev5|cross4": 1.2185004929849912e-05,
+  "confirm5|stat5": 0.0011807562629597523,
+  "confirm5|probe5": 0.0013026407804265653,
+  "confirm5|cross5": 4.164387680116115e-05,
+  "confirm5|dev3": 0.0005911399097140436,
+  "confirm5|confirm3": 0.0004819516961500236,
+  "confirm5|stat3": 0.0005571138152545583,
+  "confirm5|cross3": 8.125634497787541e-06,
+  "confirm5|dev4": 0.00022396280084526914,
+  "confirm5|confirm4": 0.0005007422259261573,
+  "confirm5|stat4": 0.0005276583902000785,
+  "confirm5|cross4": 8.125634497787541e-06,
+  "stat5|probe5": 0.00152345604857202,
+  "stat5|cross5": 3.196061640360881e-05,
+  "stat5|dev3": 0.00010653538801202936,
+  "stat5|confirm3": 0.0005139064193151702,
+  "stat5|stat3": 0.0003495375349537535,
+  "stat5|cross3": 8.116981943773666e-06,
+  "stat5|dev4": 0.000413966079132457,
+  "stat5|confirm4": 0.0010653538801202937,
+  "stat5|stat4": 0.0003814981513573623,
+  "stat5|cross4": 9.131604686745374e-06,
+  "probe5|cross5": 1.9978639786479133e-05,
+  "probe5|dev3": 0.00017879189503832173,
+  "probe5|confirm3": 0.0005042066888486005,
+  "probe5|stat3": 0.00046797424042227396,
+  "probe5|cross3": 1.04972514132348e-05,
+  "probe5|dev4": 0.0002946002815972347,
+  "probe5|confirm4": 0.0004676356194089438,
+  "probe5|stat4": 0.0007957593813258638,
+  "probe5|cross4": 1.8624155733158516e-05,
+  "cross5|dev3": 1.5444833261992913e-05,
+  "cross5|confirm3": 3.456700777684128e-05,
+  "cross5|stat3": 2.3534984018274916e-05,
+  "cross5|cross3": 0.0006575086160105554,
+  "cross5|dev4": 3.0154198273414735e-05,
+  "cross5|confirm4": 3.236060302512801e-05,
+  "cross5|stat4": 1.6915769763135096e-05,
+  "cross5|cross4": 0.00038170802204639626
+ }
+}
+{
+ "dev5": {
+  "file": "cache/pilot_v5/data/dev5.npz",
+  "sha256": "02ae635af4c0bdf3b1aded6b35e4633d73b3b5fd6f0656f2f846da83b1ad0f52",
+  "n_docs": 909,
+  "n_tokens_incl_bos": 938132,
+  "n_valid_tokens": 937223,
+  "doc_ids_sha256": "32ee8f00168d807d40bf2df2f00492a525bf32c6437345ce6e4f6298fca3880b",
+  "removed_near_dup": 55,
+  "source": "fineweb-edu sample/10BT 005 (new in v5)"
+ },
+ "confirm5": {
+  "file": "cache/pilot_v5/data/confirm5.npz",
+  "sha256": "0f983d23b28acf840603f4b638785f07521235dc92c92c325c3ceba4931bea94",
+  "n_docs": 1943,
+  "n_tokens_incl_bos": 1901935,
+  "n_valid_tokens": 1899992,
+  "doc_ids_sha256": "8d9bcfdcb2e0e5d465a5195f2aeb49725e76879ddbee65eae3a6eebe2eff7ef4",
+  "removed_near_dup": 89,
+  "source": "fineweb-edu sample/10BT 005 (new in v5)"
+ },
+ "stat5": {
+  "file": "cache/pilot_v5/data/stat5.npz",
+  "sha256": "8ac2bd43ae35b5a416cf8566988f73ce237ae4c7525d53e49a43907adebd1e6c",
+  "n_docs": 1938,
+  "n_tokens_incl_bos": 1936684,
+  "n_valid_tokens": 1934746,
+  "doc_ids_sha256": "6bbcad9f8bb225ca41f9d6de0048200d7c60c363e36b955a3ca742ffd002b670",
+  "removed_near_dup": 81,
+  "source": "fineweb-edu sample/10BT 005 (new in v5)"
+ },
+ "probe5": {
+  "file": "cache/pilot_v5/data/probe5.npz",
+  "sha256": "a4de7ea6d9106fcd3e1f727a757c330a147c7e622b07ee6e40a09e02dacbcdfd",
+  "n_docs": 2951,
+  "n_tokens_incl_bos": 2873292,
+  "n_valid_tokens": 2870341,
+  "doc_ids_sha256": "28bf4328245421aa2d309f2895df4bd1dc67477f52750c185696ad62de389fa4",
+  "removed_near_dup": 143,
+  "source": "fineweb-edu sample/10BT 005 (new in v5)"
+ },
+ "cross5": {
+  "file": "cache/pilot_v5/data/cross5.npz",
+  "sha256": "dca9fac3e2b54267ba326a0ad29a2f5666bb64db88146b2fa285f0c0ac9b9bdf",
+  "n_docs": 1840,
+  "n_tokens_incl_bos": 1001927,
+  "n_valid_tokens": 1000087,
+  "doc_ids_sha256": "50b9bb183aa4334fdeb47c7800c2cc400ffcfcb34a78b49e77a53bc98e0c2df0",
+  "removed_near_dup": 5,
+  "source": "c4-validation.00002-of-00008.json.gz"
+ },
+ "sense5": {
+  "file": "cache/pilot_v5/data/sense5.npz",
+  "sha256": "99c3a930cafa98b98a7c85fd1f563019abceee0bc14f5377b3a4e693e3cbbc43",
+  "n_docs": 200366,
+  "n_tokens_incl_bos": 200203289,
+  "n_valid_tokens": 200002923,
+  "doc_ids_sha256": "801c287edb69ad8b3232e97879751d042072fd3f101566b3f611693a323ef0a8",
+  "source": "fineweb-edu 005, eligible documents not in any other v5 set (no 13-gram audit; Stage 32 only)"
+ }
+}
+done in 1664s
+END 2026-12-21T13:08:49+08:00

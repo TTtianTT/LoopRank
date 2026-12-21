@@ -1,0 +1,31 @@
+JOB 88465 l5-sense-lex on node01 start 2026-12-21T13:08:50+08:00 (CPU only)
+GIT 406893e077a213fdcc39ababe62c79090a2d7d43 dirty=2
+CMD: scripts/v3_chain.py -m py_compile scripts/v5_mechanism.py scripts/v5_sense_lexicon.py
++ -m py_compile scripts/v5_mechanism.py
+= rc=0 0s
++ scripts/v5_sense_lexicon.py
+20 candidate words with a single-token target; selected 11: ['mouse', 'plant', 'cell', 'spring', 'match', 'tank', 'rock', 'virus', 'root', 'bug', 'tongue']
+lexical-item-disjoint words: ['mouse', 'plant', 'cell', 'rock', 'virus', 'root', 'bug', 'tongue']
+bank     sel=False {'occurrences_p_ge_64': 10252, 'no_keyword': 6626, 'both_senses': 19, 'mixed_halves': 476} {'sense0_half1': 562, 'sense1_half1': 562, 'sense0_half2': 36, 'sense1_half2': 36}
+bat      sel=False {'occurrences_p_ge_64': 2506, 'no_keyword': 1953, 'both_senses': 0, 'mixed_halves': 42} {'sense0_half1': 97, 'sense1_half1': 97, 'sense0_half2': 33, 'sense1_half2': 33}
+mouse    sel=True  {'occurrences_p_ge_64': 3095, 'no_keyword': 2291, 'both_senses': 3, 'mixed_halves': 176} {'sense0_half1': 91, 'sense1_half1': 91, 'sense0_half2': 61, 'sense1_half2': 61}
+bass     sel=False {'occurrences_p_ge_64': 1299, 'no_keyword': 689, 'both_senses': 5, 'mixed_halves': 95} {'sense0_half1': 160, 'sense1_half1': 160, 'sense0_half2': 14, 'sense1_half2': 14}
+plant    sel=True  {'occurrences_p_ge_64': 43917, 'no_keyword': 26415, 'both_senses': 380, 'mixed_halves': 2494} {'sense0_half1': 2334, 'sense1_half1': 2334, 'sense0_half2': 942, 'sense1_half2': 942}
+cell     sel=True  {'occurrences_p_ge_64': 27505, 'no_keyword': 23392, 'both_senses': 10, 'mixed_halves': 206} {'sense0_half1': 974, 'sense1_half1': 974, 'sense0_half2': 272, 'sense1_half2': 272}
+spring   sel=True  {'occurrences_p_ge_64': 10984, 'no_keyword': 8183, 'both_senses': 11, 'mixed_halves': 392} {'sense0_half1': 56, 'sense1_half1': 56, 'sense0_half2': 109, 'sense1_half2': 109}
+mole     sel=False {'occurrences_p_ge_64': 14276, 'no_keyword': 12284, 'both_senses': 9, 'mixed_halves': 78} {'sense0_half1': 111, 'sense1_half1': 111, 'sense0_half2': 8, 'sense1_half2': 8}
+organ    sel=False {'occurrences_p_ge_64': 29570, 'no_keyword': 27536, 'both_senses': 10, 'mixed_halves': 49} {'sense0_half1': 210, 'sense1_half1': 210, 'sense0_half2': 20, 'sense1_half2': 20}
+match    sel=True  {'occurrences_p_ge_64': 5281, 'no_keyword': 4719, 'both_senses': 9, 'mixed_halves': 67} {'sense0_half1': 58, 'sense1_half1': 58, 'sense0_half2': 111, 'sense1_half2': 111}
+fan      sel=False {'occurrences_p_ge_64': 2351, 'no_keyword': 1815, 'both_senses': 42, 'mixed_halves': 49} {'sense0_half1': 81, 'sense1_half1': 81, 'sense0_half2': 7, 'sense1_half2': 7}
+tank     sel=True  {'occurrences_p_ge_64': 5089, 'no_keyword': 2657, 'both_senses': 34, 'mixed_halves': 279} {'sense0_half1': 79, 'sense1_half1': 79, 'sense0_half2': 142, 'sense1_half2': 142}
+rock     sel=True  {'occurrences_p_ge_64': 11450, 'no_keyword': 10626, 'both_senses': 4, 'mixed_halves': 78} {'sense0_half1': 109, 'sense1_half1': 109, 'sense0_half2': 63, 'sense1_half2': 63}
+virus    sel=True  {'occurrences_p_ge_64': 14186, 'no_keyword': 10282, 'both_senses': 19, 'mixed_halves': 219} {'sense0_half1': 243, 'sense1_half1': 243, 'sense0_half2': 134, 'sense1_half2': 134}
+web      sel=False {'occurrences_p_ge_64': 13400, 'no_keyword': 9234, 'both_senses': 6, 'mixed_halves': 667} {'sense0_half1': 36, 'sense1_half1': 36, 'sense0_half2': 64, 'sense1_half2': 64}
+python   sel=False {'occurrences_p_ge_64': 571, 'no_keyword': 350, 'both_senses': 0, 'mixed_halves': 29} {'sense0_half1': 22, 'sense1_half1': 22, 'sense0_half2': 3, 'sense1_half2': 3}
+root     sel=True  {'occurrences_p_ge_64': 11206, 'no_keyword': 7448, 'both_senses': 63, 'mixed_halves': 863} {'sense0_half1': 501, 'sense1_half1': 501, 'sense0_half2': 128, 'sense1_half2': 128}
+bug      sel=True  {'occurrences_p_ge_64': 1832, 'no_keyword': 1379, 'both_senses': 9, 'mixed_halves': 58} {'sense0_half1': 73, 'sense1_half1': 73, 'sense0_half2': 44, 'sense1_half2': 44}
+horn     sel=False {'occurrences_p_ge_64': 2268, 'no_keyword': 2013, 'both_senses': 3, 'mixed_halves': 6} {'sense0_half1': 70, 'sense1_half1': 70, 'sense0_half2': 27, 'sense1_half2': 27}
+tongue   sel=True  {'occurrences_p_ge_64': 3226, 'no_keyword': 1827, 'both_senses': 20, 'mixed_halves': 336} {'sense0_half1': 143, 'sense1_half1': 143, 'sense0_half2': 150, 'sense1_half2': 150}
+samples 6088 c8fb499017b3a867525526e3868d78101b006ae24ad1e547697aba468516f091
+= rc=0 5s
+END 2026-12-21T13:08:57+08:00

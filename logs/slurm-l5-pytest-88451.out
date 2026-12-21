@@ -1,0 +1,355 @@
+JOB 88451 l5-pytest on node01 start 2026-12-21T12:39:01+08:00 (CPU only)
+GIT bd28b3934e8c0c93e1c9eb2a39832b0d972890d7 dirty=5
+CMD: scripts/v5_pytest.py
+FFFFFFFFFF..........................F................................... [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch0] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v5.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],
+        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],
+        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]])
+b = tensor([[-2.1290e-05,  2.0473e-05,  2.0819e-05,  ...,  4.7033e-05,
+          1.3848e-05,  4.5801e-05],
+        [ 2.155...,  2.1861e-03],
+        [-1.4049e-03,  2.1874e-03, -2.4816e-03,  ..., -1.8915e-03,
+          2.7920e-04,  4.6896e-03]])
+
+    def maxdiff(a, b):
+>       return float((a - b).abs().max())
+                      ^^^^^
+E       RuntimeError: The size of tensor a (97) must match the size of tensor b (96) at non-singleton dimension 0
+
+tests/test_v5.py:45: RuntimeError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch1] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v5.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],
+        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],
+        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]])
+b = tensor([[-2.1290e-05,  2.0473e-05,  2.0819e-05,  ...,  4.7033e-05,
+          1.3848e-05,  4.5801e-05],
+        [ 2.155...,  2.1861e-03],
+        [-1.4049e-03,  2.1874e-03, -2.4816e-03,  ..., -1.8915e-03,
+          2.7920e-04,  4.6896e-03]])
+
+    def maxdiff(a, b):
+>       return float((a - b).abs().max())
+                      ^^^^^
+E       RuntimeError: The size of tensor a (97) must match the size of tensor b (96) at non-singleton dimension 0
+
+tests/test_v5.py:45: RuntimeError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch2] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+E               AssertionError: emb.weight
+E               assert 0.11342264409009299 < 1e-13
+E                +  where 0.11342264409009299 = maxdiff(tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]), tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]))
+E                +    where tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]) = Parameter containing:\ntensor([[-0.0462, -0.0075, -0.0212,  ...,  0.0298, -0.0090, -0.0178],\n        [-0.0018,  0.0111,...4, -0.0155, -0.0098],\n        [-0.0032, -0.0419, -0.0031,  ..., -0.0206, -0.0247, -0.0269]],\n       requires_grad=True).grad
+E                +    and   tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]) = Parameter containing:\ntensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n       requires_grad=True).grad
+
+tests/test_v5.py:95: AssertionError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch3] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v5.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],
+        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],
+        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]])
+b = tensor([[-2.1290e-05,  2.0473e-05,  2.0819e-05,  ...,  4.7033e-05,
+          1.3848e-05,  4.5801e-05],
+        [ 2.155...,  2.1861e-03],
+        [-1.4049e-03,  2.1874e-03, -2.4816e-03,  ..., -1.8915e-03,
+          2.7920e-04,  4.6896e-03]])
+
+    def maxdiff(a, b):
+>       return float((a - b).abs().max())
+                      ^^^^^
+E       RuntimeError: The size of tensor a (97) must match the size of tensor b (96) at non-singleton dimension 0
+
+tests/test_v5.py:45: RuntimeError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch4] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+E               AssertionError: emb.weight
+E               assert 0.11342264409009299 < 1e-13
+E                +  where 0.11342264409009299 = maxdiff(tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]), tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]))
+E                +    where tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]) = Parameter containing:\ntensor([[-0.0462, -0.0075, -0.0212,  ...,  0.0298, -0.0090, -0.0178],\n        [-0.0018,  0.0111,...4, -0.0155, -0.0098],\n        [-0.0032, -0.0419, -0.0031,  ..., -0.0206, -0.0247, -0.0269]],\n       requires_grad=True).grad
+E                +    and   tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]) = Parameter containing:\ntensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n       requires_grad=True).grad
+
+tests/test_v5.py:95: AssertionError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch5] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+E               AssertionError: emb.weight
+E               assert 0.11342264409009299 < 1e-13
+E                +  where 0.11342264409009299 = maxdiff(tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]), tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]))
+E                +    where tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]) = Parameter containing:\ntensor([[-0.0462, -0.0075, -0.0212,  ...,  0.0298, -0.0090, -0.0178],\n        [-0.0018,  0.0111,...4, -0.0155, -0.0098],\n        [-0.0032, -0.0419, -0.0031,  ..., -0.0206, -0.0247, -0.0269]],\n       requires_grad=True).grad
+E                +    and   tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]) = Parameter containing:\ntensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n       requires_grad=True).grad
+
+tests/test_v5.py:95: AssertionError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch6] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=1, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+E               AssertionError: emb.weight
+E               assert 0.11342264409009299 < 1e-13
+E                +  where 0.11342264409009299 = maxdiff(tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]), tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]))
+E                +    where tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]) = Parameter containing:\ntensor([[-0.0462, -0.0075, -0.0212,  ...,  0.0298, -0.0090, -0.0178],\n        [-0.0018,  0.0111,...4, -0.0155, -0.0098],\n        [-0.0032, -0.0419, -0.0031,  ..., -0.0206, -0.0247, -0.0269]],\n       requires_grad=True).grad
+E                +    and   tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]) = Parameter containing:\ntensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n       requires_grad=True).grad
+
+tests/test_v5.py:95: AssertionError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch7] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+E               AssertionError: emb.weight
+E               assert 0.11342264409009299 < 1e-13
+E                +  where 0.11342264409009299 = maxdiff(tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]), tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]))
+E                +    where tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]) = Parameter containing:\ntensor([[-0.0462, -0.0075, -0.0212,  ...,  0.0298, -0.0090, -0.0178],\n        [-0.0018,  0.0111,...4, -0.0155, -0.0098],\n        [-0.0032, -0.0419, -0.0031,  ..., -0.0206, -0.0247, -0.0269]],\n       requires_grad=True).grad
+E                +    and   tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]) = Parameter containing:\ntensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n       requires_grad=True).grad
+
+tests/test_v5.py:95: AssertionError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch8] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v5.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],
+        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],
+        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]])
+b = tensor([[-2.1290e-05,  2.0473e-05,  2.0819e-05,  ...,  4.7033e-05,
+          1.3848e-05,  4.5801e-05],
+        [ 2.155...,  2.1861e-03],
+        [-1.4049e-03,  2.1874e-03, -2.4816e-03,  ..., -1.8915e-03,
+          2.7920e-04,  4.6896e-03]])
+
+    def maxdiff(a, b):
+>       return float((a - b).abs().max())
+                      ^^^^^
+E       RuntimeError: The size of tensor a (97) must match the size of tensor b (96) at non-singleton dimension 0
+
+tests/test_v5.py:45: RuntimeError
+__ test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch9] __
+
+arch = ArchConfig(kind='R', loops=4, r=0, gate=None, fixed_U=False, identity_U=False, gate_init_c=0.0, split='last', split_se...ha=0.0, hist_w=2, mix='anchor', gate_kind='', g=0.5, alphas=(), rho=1.0, reset='carry', mask_mode='fixed', mask_seed=0)
+
+    @pytest.mark.parametrize("arch", [R("channel"), R("channel_res"), R("scalar"), R("dense"), R("hist_scalar", hist_w=2),
+                                      R("hist_channel", hist_w=2), R("hist_channel", hist_w=1), R("scalar", inj_src="e_norm"),
+                                      R("channel", inj_src="e_norm"), R("scalar", inj_src="e_raw")])
+    def test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients(arch):
+        m, a = mk(arch), mk(A())
+        assert backbone_fingerprint(m) == backbone_fingerprint(a)
+        x = ids()
+        assert torch.equal(m(x)[0], a(x)[0])
+        lm, la = loss_of(m, x), loss_of(a, x)
+        lm.backward()
+        la.backward()
+        for (n, p), (_, q) in zip(m.named_parameters(), a.named_parameters()):
+            if n.startswith(("emb.", "stack.")):
+>               assert maxdiff(p.grad, q.grad) < 1e-13, n
+E               AssertionError: emb.weight
+E               assert 0.11342264409009299 < 1e-13
+E                +  where 0.11342264409009299 = maxdiff(tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]), tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]))
+E                +    where tensor([[ 0.0016, -0.0032,  0.0020,  ...,  0.0025,  0.0019, -0.0051],\n        [ 0.0294,  0.0251, -0.0092,  ..., -0.044...0178, -0.0142,  ...,  0.0239,  0.0062,  0.0162],\n        [ 0.0248,  0.0321, -0.0061,  ...,  0.0169, -0.0317,  0.0012]]) = Parameter containing:\ntensor([[-0.0462, -0.0075, -0.0212,  ...,  0.0298, -0.0090, -0.0178],\n        [-0.0018,  0.0111,...4, -0.0155, -0.0098],\n        [-0.0032, -0.0419, -0.0031,  ..., -0.0206, -0.0247, -0.0269]],\n       requires_grad=True).grad
+E                +    and   tensor([ 5.7647e-05, -1.7907e-04,  7.9832e-05, -2.8318e-04, -1.4776e-05,\n         3.8424e-04,  1.8602e-04,  1.4475e-04...2.1509e-05,\n        -3.4169e-05, -5.3453e-04, -2.0484e-04,  9.9995e-05, -4.5506e-04,\n         2.7231e-04, -7.7420e-05]) = Parameter containing:\ntensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n       requires_grad=True).grad
+
+tests/test_v5.py:95: AssertionError
+________________________ test_param_and_flop_accounting ________________________
+
+    def test_param_and_flop_accounting():
+        big = LMConfig()
+        d = big.d
+        a4 = flops_per_token(big, ArchConfig("A", 4))
+        s = flops_per_token(big, ArchConfig("S", 4, r=256))
+        assert a4["train"] == s["train"] == 598_548_480
+        for arch, extra_p in ((R("channel"), 2 * d), (R("scalar"), 1), (R("scalar_fixed", alpha=0.5), 0),
+                              (R("dense"), 2 * d * d), (R("hist_channel", hist_w=2), 2 * d), (R("hist_scalar", hist_w=2), 2),
+                              (Hm("learned_channel"), d), (Hm("learned_scalar"), 1), (Hm("fixed"), 0), (O(0.0), 0)):
+            pc = param_counts(big, arch)
+            assert pc["total"] == 35_658_240 + extra_p, arch
+            f = flops_per_token(big, arch)
+            if arch.kind == "R" and arch.inj == "dense":
+                assert f["fwd"] - a4["fwd"] == 2 * 4 * d * d
+            else:
+                assert f["fwd"] == a4["fwd"] and f["train"] == a4["train"], arch
+        a3 = flops_per_token(big, ArchConfig("A", 3))
+        steps = round(598_548_480 * 45_776 / a3["train"])
+>       assert abs(steps * a3["train"] / (598_548_480 * 45_776) - 1) < 1e-4 and steps == 57_868
+E       assert (5.030835399599809e-06 < 0.0001 and 57867 == 57868)
+E        +  where 5.030835399599809e-06 = abs((((57867 * 473487360.0) / (598548480 * 45776)) - 1))
+
+tests/test_v5.py:392: AssertionError
+=============================== warnings summary ===============================
+tests/test_v5.py::test_learned_channel_gate_saturated_at_M_approaches_S256
+  /dataset1/zailong/workspace/LoopRank/tests/test_v5.py:45: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    return float((a - b).abs().max())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch0]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch1]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch2]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch3]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch4]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch5]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch6]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch7]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch8]
+FAILED tests/test_v5.py::test_injection_at_init_is_exactly_A4_forward_and_backbone_gradients[arch9]
+FAILED tests/test_v5.py::test_param_and_flop_accounting - assert (5.030835399...
+11 failed, 145 passed, 1 warning in 32.57s
+srun: error: node01: task 0: Exited with exit code 1

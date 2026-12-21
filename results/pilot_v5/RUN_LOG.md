@@ -33,3 +33,8 @@ sbatch → srun (B300q).
 - 88459 `l5-screen-A` (1 GPU, 2:45, after 88453): GPU audit → HE-cal config → 28 runs (R ×13, S256-v5, O ×9, HE-cal, A4/S256 at lr 1.5e-3 / 2.5e-3).
 - 88460 `l5-screen-B` (1 GPU, 3:15, after 88453): dev5 evaluation of reused checkpoints (v3/v4 100M screen, v3 s18 / v4 s23 1B, v4 s24 3B) → 29 runs (H ×25 incl. HR-rect, R3/A3 at lr 1.5e-3 / 2.5e-3).
 - 88465 `l5-sense-lex` (CPU, after 88453): builds and freezes the P6 word-sense task (`configs/pilot_v5/sense_lexicon.json`) before any probe result.
+
+## 2026-12-21 13:10 — data ready; P6 lexicon frozen
+- 88453 `l5-prep` COMPLETED (1664 s, CPU). New v5 sets from FineWeb-Edu shard 005 (exact-dup removal against shards 000–004: 27,364 docs; within 005: 2,561), 13-gram near-dup removal (≥ 0.5 of a doc's 13-grams in train5): dev5 909 docs / 937,223 valid tokens; confirm5 1,943 / 1,899,992; stat5 1,938 / 1,934,746; probe5 2,951 / 2,870,341; cross5 (C4 val shard 2) 1,840 / 1,000,087; sense5 pool 200,366 docs / 200.0M tokens. Mean 13-gram fraction found in train5: 0.068–0.082 (FineWeb sets; boilerplate), 0.0065 (cross5). Between-set 13-gram overlap ≤ 0.0015. Manifest: `manifests/pilot_v5/data_manifest.json`.
+- 88465 `l5-sense-lex` COMPLETED: rule-based P6 task frozen in `configs/pilot_v5/sense_lexicon.json` (samples `cache/pilot_v5/mech/sense_samples.npz`, sha256 c8fb4990…). 20 of 26 candidate words have a single-token target; 11 pass the pre-set cell rule (≥ 40 balanced samples per sense × keyword half): mouse, plant, cell, spring, match, tank, rock, virus, root, bug, tongue; 8 of them carry opposite attributes (lexical-item-disjoint task). 6,088 samples. No probe has been run.
+- 88459 / 88460 started 13:08 on node01 / node02 (account GPUs = 2 = cap).
