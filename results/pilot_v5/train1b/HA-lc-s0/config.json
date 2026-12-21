@@ -1,0 +1,54 @@
+{
+ "name": "HA-lc-s0",
+ "stage": "train1b",
+ "arch": {
+  "kind": "H",
+  "loops": 4,
+  "gate_kind": "learned_channel",
+  "mix": "anchor",
+  "label": "HA-lc",
+  "g": 0.5
+ },
+ "lm": {},
+ "seed": 0,
+ "lr": 0.001,
+ "steps": 15360,
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "eval_tokens_m": [
+  50,
+  100,
+  200,
+  300,
+  500,
+  750
+ ],
+ "save_tokens_m": [],
+ "compile": true,
+ "eval_sets": [
+  "dev5",
+  "dev3"
+ ],
+ "eval_bs": 64,
+ "log_every": 50,
+ "init_from": null,
+ "init_U": null,
+ "resume_step": 0,
+ "profile_steps": 0,
+ "max_steps_this_job": 0,
+ "keep_final_optimizer": false,
+ "pilot": "v5",
+ "train_data": "train3",
+ "stream_tag": 3,
+ "save_model_tokens_m": [],
+ "stable_end_opt": false,
+ "eval_in_decay": false,
+ "save_stable_end": true
+}

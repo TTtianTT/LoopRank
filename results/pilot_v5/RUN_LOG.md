@@ -49,3 +49,11 @@ sbatch → srun (B300q).
 - 88499 `scripts/v5_analyze_screen.py` → `results/pilot_v5/analysis/screen.json`, `screen_table.csv`. Selection (PLAN §11.1, rules 1, 3): injection → 1B seed 0: R1-0.25 (scalar best), R5, R7c2 (history best), R6c (beats R3 by > 0.3 %); R3 → seeds 0–2; soft → HE-tok (best H and best H7) + HA-lc. LR at 1B: A4, R3 {5e-4, 1.25e-3}; S256, A3 {5e-4, 1.5e-3}.
 - Exploratory 100M highlights (seed 0, dev5, relPPL vs S256): HE-tok −0.73 %, HA-bm0.1 −0.47 %, HA-0.5 −0.46 %, HA-lc −0.26 %, R1-0.25 +0.07 %, R3 +2.28 %, R5 +4.54 % (worse than A4), O50 +0.61 %, O0 +1.16 %, O0a −0.11 %, RM-step / RM-indep / RM-cyc4 worse than A4; S256-v5 (code reproduction) −0.03 % [−0.18, +0.13]. S256 @1.5e-3 −2.48 % vs S256 @1e-3. Learned channel gates (HA-lc, HR-lc) stay in 0.41–0.54 (no binarisation); R3 learns a ≈ 1.04, c ≈ 0.18 uniformly over both halves.
 - 88500 (CPU): 23 certain 1B configs generated (`configs/pilot_v5/runs/train1b/`).
+
+## 2026-12-21 17:00 — 1B phase 1 complete; rules 2, 3, 5 applied
+- 88501 / 88502: 12/12 COMPLETED (≈ 1,440–1,480 s each, 0.41 GPU-h). Phase 2 (88556 / 88557, 11 runs) submitted automatically by the waiting queue when the slots freed.
+- 88558 `scripts/v5_analyze_1b.py` (dev5, seed 0, `results/pilot_v5/analysis/train1b_dev5.json`):
+  - rule 2 (other R vs R3-s0, threshold −0.2 %): R7c2 −0.44 %, R5 −0.33 %, R6c −0.28 % triggered, R1-0.25 −0.19 % not. PLAN R4 → R7c2 and R5 get seeds 1–2; R6c seeds 1–2 = Not Run (budget).
+  - rule 3: best soft at 1B = HA-lc (−0.20 % vs S256-s0; HE-tok +0.10 %) → HA-lc seeds 1–2.
+  - rule 5: A4 best 1e-3 (5e-4: 3.1369, 1.25e-3: 3.2785 — completed but 0.18 nat worse; no plateau), S256 best 1.5e-3 by only 0.05 % (< 0.3 %, so 3B stays at 1e-3 / reuse), R3 best 1e-3 (5e-4 3.1350, 1.25e-3 3.1679). R3's 3B LR = 1e-3. P1b = overlap variant (decided after O50/O0 seeds 0–2).
+- 88560 (CPU): configs R7c2/R5/HA-lc seeds 1–2. Queued 1b-C1 (probe S256-s3 3B first = mechanism timing measurement, then R7c2-s1, R5-s1, HA-lc-s1) and 1b-C2 (seeds 2) with `--wait-slot`.
