@@ -1,0 +1,7 @@
+JOB 88678 l5-figs on node01 start 2026-12-21T19:53:11+08:00 (CPU only)
+GIT 51bb95ebfd8bade8acd39d21a190ae6d3b3decfe dirty=4
+CMD: scripts/v5_figures.py fig04 fig06
+wrote fig04_overlap
+wrote fig06_lr
+skipped: []
+END 2026-12-21T19:53:16+08:00

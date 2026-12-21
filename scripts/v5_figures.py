@@ -201,8 +201,10 @@ def fig04():
     for i, n in enumerate(("RM-step", "RM-indep", "RM-cyc4")):
         if n in v:
             m, a, b = pct(v[n])
-            ax.errorbar(1.12 + 0.05 * i, m, yerr=[[m - a], [b - m]], fmt="D", color=C["RM"], ms=5, capsize=0,
-                        label="random masks (RM)" if i == 0 else None)
+            ax.errorbar(1.12 + 0.06 * i, m, yerr=[[m - a], [b - m]], fmt="D", color=C["RM"], ms=5, capsize=0,
+                        label="random masks (no fixed ρ)" if i == 0 else None)
+            ax.annotate(n.replace("RM-", ""), (1.12 + 0.06 * i, b), xytext=(0, 3), textcoords="offset points",
+                        fontsize=7, color=INK2, ha="center")
     ax.axhline(0, color=INK2, lw=0.8)
     ax.set_xlabel("overlap ρ between the boundary-1 and boundary-2 dynamic sets (1 = S256)")
     ax.set_ylabel("relative PPL vs A4 (%)")
@@ -252,16 +254,17 @@ def fig06():
     for i, (a, col) in enumerate(cols.items()):
         xs, ys = [], []
         for lr, n in ((1e-3, a), (1.5e-3, f"{a}-lr0.0015"), (2.5e-3, f"{a}-lr0.0025")):
-            if n in nll:
-                xs.append(lr), ys.append(min(nll[n], YT))
-                if nll[n] > YT:
-                    ax.plot(lr, YT, "^", color=col, ms=8)
-                    ax.annotate(f"{nll[n]:.3f}", (lr, YT), xytext=(-6, -12), textcoords="offset points", fontsize=7.5,
-                                color=col, ha="right")
+            if n in nll and nll[n] > YT:                 # off-scale: dotted link + value, not part of the curve
+                ax.plot([xs[-1], lr], [ys[-1], YT], ":", color=col, lw=1.5)
+                ax.plot(lr, YT, "^", color=col, ms=8, clip_on=False)
+                ax.annotate(f"{nll[n]:.3f} (off scale)", (lr, YT), xytext=(-8, -4), textcoords="offset points",
+                            fontsize=7.5, color=INK2, ha="right", va="top")
+            elif n in nll:
+                xs.append(lr), ys.append(nll[n])
             elif st.get(n) == "DIVERGED":
-                ax.plot(lr * (1 + 0.035 * (i - 1.5)), 3.655, "x", color=col, ms=8, mew=2)
+                ax.plot(lr * (1 + 0.035 * (i - 1.5)), 3.645, "x", color=col, ms=8, mew=2)
         ax.plot(xs, ys, "o-", color=col, label=a, mec="white")
-    ax.text(2.6e-3, 3.6455, "× = stopped by the step-300 plateau rule (loss ≥ 7)", fontsize=7.5, color=INK2, ha="right")
+    ax.text(2.6e-3, 3.636, "× = stopped by the step-300 plateau rule (loss ≥ 7)", fontsize=7.5, color=INK2, ha="right")
     ax.set_xscale("log")
     ax.minorticks_off()
     ax.set_xticks([1e-3, 1.5e-3, 2.5e-3])
