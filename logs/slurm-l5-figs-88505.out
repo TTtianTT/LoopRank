@@ -1,0 +1,6 @@
+JOB 88505 l5-figs on node01 start 2026-12-21T14:30:19+08:00 (CPU only)
+GIT 533484eef6f9d6452b1cbf43fad487c577a65b89 dirty=1
+CMD: scripts/v5_figures.py fig11
+wrote fig11_complexity
+skipped: []
+END 2026-12-21T14:30:22+08:00
