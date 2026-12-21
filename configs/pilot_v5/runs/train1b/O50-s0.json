@@ -1,0 +1,47 @@
+{
+ "lm": {},
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "save_tokens_m": [],
+ "compile": true,
+ "eval_bs": 64,
+ "pilot": "v5",
+ "stable_end_opt": false,
+ "steps": 15360,
+ "eval_tokens_m": [
+  50,
+  100,
+  200,
+  300,
+  500,
+  750
+ ],
+ "eval_sets": [
+  "dev5",
+  "dev3"
+ ],
+ "log_every": 50,
+ "train_data": "train3",
+ "stream_tag": 3,
+ "save_model_tokens_m": [],
+ "save_stable_end": true,
+ "eval_in_decay": false,
+ "seed": 0,
+ "lr": 0.001,
+ "arch": {
+  "kind": "O",
+  "loops": 4,
+  "rho": 0.5,
+  "reset": "carry",
+  "label": "O50"
+ },
+ "name": "O50-s0",
+ "stage": "train1b"
+}

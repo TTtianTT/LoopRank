@@ -1,0 +1,17 @@
+{
+ "name": "v4-s23-S384-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/S384-s0/final.pt",
+ "ckpt_sha256": "d0788d215734ffc4ca874e512e7158d98fc4a44a13780b364b203d597ec4e888",
+ "hash_verified": false,
+ "step": 15360,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 384
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev5_nll": 3.095984650047824,
+ "dev5_top1": 0.4165273366103905,
+ "eval_s": 1.3757257461547852
+}

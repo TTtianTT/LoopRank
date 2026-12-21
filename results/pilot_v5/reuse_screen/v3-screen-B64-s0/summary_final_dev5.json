@@ -1,0 +1,17 @@
+{
+ "name": "v3-screen-B64-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/ckpt/screen/B64-s0/final.pt",
+ "ckpt_sha256": "af11d0e71acd5c7b41371dcee4bdca5378324888ed7160f779ad5f6ba575c10a",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "B",
+  "loops": 4,
+  "r": 64
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev5_nll": 3.5827258179897346,
+ "dev5_top1": 0.364633603742119,
+ "eval_s": 1.3296866416931152
+}

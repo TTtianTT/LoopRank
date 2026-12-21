@@ -1,0 +1,18 @@
+{
+ "name": "v4-screen-S256-interleave-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/S256-interleave-s0/final.pt",
+ "ckpt_sha256": "462df0c81df1c59d0e8b4cd7a520adad4bbddae51298fef198f81c416ba02e85",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 256,
+  "split": "interleave"
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev5_nll": 3.5918023811083777,
+ "dev5_top1": 0.3636317077152396,
+ "eval_s": 1.1643545627593994
+}

@@ -1,0 +1,102 @@
+JOB 88499 l5-an-screen on node01 start 2026-12-21T14:23:12+08:00 (CPU only)
+GIT 495a72af9b0153d24461ea3f07597d585e397fc8 dirty=1
+CMD: scripts/v5_analyze_screen.py
+{
+ "scalar_best": "R1-0.25",
+ "history_best": "R7c2",
+ "dense": "R5",
+ "R6c_beats_R3_by_0.3pct": true,
+ "to_1b_seed0_injection": [
+  "R1-0.25",
+  "R5",
+  "R7c2",
+  "R6c"
+ ],
+ "to_1b_seeds012": [
+  "R3"
+ ],
+ "soft_best": "HE-tok",
+ "energy_best": "HE-tok",
+ "to_1b_seed0_soft": [
+  "HE-tok",
+  "HA-lc"
+ ],
+ "rule_text": "rule 1: best of {R1 x4, R2, R6r, R6n}, R5, best of {R7s2, R7c2, R7c1} -> 1B seed 0; R3 -> 1B seeds 0-2; R6c if it beats R3 by > 0.3 %. rule 3: best of the 26 H runs + HA-lc + best of {HE-tok, HE-tokd, HE-sqrt, HE-cal} -> 1B seed 0."
+}
+{
+ "A4": "1.25e-3 at 1B (diverged at 1.5e-3 in 100M)",
+ "S256": "1.5e-3 at 1B",
+ "R3": "1.25e-3 at 1B (diverged at 1.5e-3 in 100M)",
+ "A3": "1.5e-3 at 1B"
+}
+S256-lr0.0015    3.5630  vsA4 -6.33%  vsS256 -2.48%
+B256             3.5807  vsA4 -4.67%  vsS256 -0.75%
+Bu256            3.5808  vsA4 -4.66%  vsS256 -0.74%
+HE-tok           3.5809  vsA4 -4.65%  vsS256 -0.73%
+B64              3.5827  vsA4 -4.47%  vsS256 -0.54%
+HA-bm0.1         3.5835  vsA4 -4.40%  vsS256 -0.47%
+B256(v4)         3.5835  vsA4 -4.40%  vsS256 -0.47%
+HA-0.5           3.5836  vsA4 -4.39%  vsS256 -0.46%
+HR-bm0.1         3.5851  vsA4 -4.24%  vsS256 -0.30%
+HA-lc            3.5856  vsA4 -4.20%  vsS256 -0.26%
+HR-bm0.05        3.5857  vsA4 -4.19%  vsS256 -0.25%
+HA-ls            3.5859  vsA4 -4.17%  vsS256 -0.23%
+S192             3.5861  vsA4 -4.15%  vsS256 -0.21%
+S256-first       3.5863  vsA4 -4.13%  vsS256 -0.19%
+HA-bm0.05        3.5868  vsA4 -4.09%  vsS256 -0.14%
+HR-bm0.25        3.5868  vsA4 -4.08%  vsS256 -0.14%
+S320             3.5869  vsA4 -4.08%  vsS256 -0.13%
+O0a              3.5871  vsA4 -4.06%  vsS256 -0.11%
+HA-rp            3.5878  vsA4 -3.99%  vsS256 -0.04%
+S256-v5          3.5879  vsA4 -3.98%  vsS256 -0.03%
+HA-bm0.25        3.5880  vsA4 -3.97%  vsS256 -0.02%
+D256             3.5881  vsA4 -3.96%  vsS256 -0.01%
+S256             3.5882  vsA4 -3.95%  vsS256 +0.00%
+R1-0.25          3.5888  vsA4 -3.89%  vsS256 +0.07%
+O50a             3.5904  vsA4 -3.74%  vsS256 +0.22%
+HR-rp            3.5905  vsA4 -3.73%  vsS256 +0.23%
+HE-cal           3.5905  vsA4 -3.73%  vsS256 +0.23%
+HR-rect          3.5912  vsA4 -3.66%  vsS256 +0.30%
+HR-lc            3.5913  vsA4 -3.65%  vsS256 +0.31%
+O75              3.5915  vsA4 -3.63%  vsS256 +0.34%
+HR-ls            3.5916  vsA4 -3.63%  vsS256 +0.34%
+R1-0.5           3.5916  vsA4 -3.62%  vsS256 +0.34%
+O25              3.5916  vsA4 -3.62%  vsS256 +0.35%
+R6c              3.5917  vsA4 -3.61%  vsS256 +0.35%
+S256-interleave  3.5918  vsA4 -3.60%  vsS256 +0.36%
+S128             3.5920  vsA4 -3.58%  vsS256 +0.39%
+HR-0.5           3.5921  vsA4 -3.57%  vsS256 +0.39%
+HR-0.25          3.5929  vsA4 -3.50%  vsS256 +0.47%
+HA-0.9           3.5932  vsA4 -3.47%  vsS256 +0.50%
+HE-sqrt          3.5934  vsA4 -3.45%  vsS256 +0.53%
+A3               3.5934  vsA4 -3.44%  vsS256 +0.53%
+HA-ls95          3.5938  vsA4 -3.40%  vsS256 +0.57%
+O50              3.5942  vsA4 -3.37%  vsS256 +0.61%
+HR-0.75          3.5943  vsA4 -3.36%  vsS256 +0.61%
+R1-1.0           3.5947  vsA4 -3.33%  vsS256 +0.65%
+HA-0.75          3.5948  vsA4 -3.31%  vsS256 +0.66%
+S384             3.5953  vsA4 -3.26%  vsS256 +0.72%
+HE-tokd          3.5956  vsA4 -3.23%  vsS256 +0.75%
+D64              3.5958  vsA4 -3.22%  vsS256 +0.77%
+S64              3.5988  vsA4 -2.93%  vsS256 +1.07%
+A3-lr0.0015      3.5995  vsA4 -2.86%  vsS256 +1.14%
+O0               3.5997  vsA4 -2.84%  vsS256 +1.16%
+HA-0.25          3.6007  vsA4 -2.74%  vsS256 +1.26%
+A2               3.6044  vsA4 -2.38%  vsS256 +1.64%
+R1-0.1           3.6064  vsA4 -2.18%  vsS256 +1.84%
+D1-256           3.6081  vsA4 -2.02%  vsS256 +2.01%
+R2               3.6082  vsA4 -2.01%  vsS256 +2.02%
+R3               3.6107  vsA4 -1.76%  vsS256 +2.28%
+R6n              3.6113  vsA4 -1.70%  vsS256 +2.34%
+HR-0.9           3.6125  vsA4 -1.58%  vsS256 +2.46%
+R6r              3.6159  vsA4 -1.25%  vsS256 +2.81%
+R7c2             3.6275  vsA4 -0.10%  vsS256 +4.01%
+A4               3.6285  vsA4 +0.00%  vsS256 +4.11%
+RM-indep         3.6318  vsA4 +0.34%  vsS256 +4.46%
+R5               3.6326  vsA4 +0.41%  vsS256 +4.54%
+R7s2             3.6370  vsA4 +0.86%  vsS256 +5.00%
+R7c1             3.6430  vsA4 +1.46%  vsS256 +5.64%
+RM-step          3.6442  vsA4 +1.59%  vsS256 +5.77%
+RM-cyc4          3.6496  vsA4 +2.14%  vsS256 +6.34%
+S256-lr0.0025    3.7398  vsA4 +11.78%  vsS256 +16.37%
+END 2026-12-21T14:23:22+08:00

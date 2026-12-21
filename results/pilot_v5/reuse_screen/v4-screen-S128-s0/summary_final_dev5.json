@@ -1,0 +1,17 @@
+{
+ "name": "v4-screen-S128-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/screen/S128-s0/final.pt",
+ "ckpt_sha256": "f6f79c47b8fdab600f042bc81f713299b0faf39741a236415d613a061dae49a4",
+ "hash_verified": false,
+ "step": 1536,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 128
+ },
+ "seed": 0,
+ "tag": "final",
+ "dev5_nll": 3.592032200273928,
+ "dev5_top1": 0.36329880935487074,
+ "eval_s": 1.1251554489135742
+}

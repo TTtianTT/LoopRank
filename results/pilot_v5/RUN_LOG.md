@@ -42,3 +42,10 @@ sbatch → srun (B300q).
 ## 2026-12-21 13:15 — GPU audit passed (milestone 3)
 - 88459 step 1 `scripts/v5_gpu_audit.py`: 42/42 checks pass in 166 s (details in `PILOT_V5_MODEL_AUDIT.md` §4). HE-cal config written from the 100M calibration (α = 0.717, 0.596).
 - 88460 step 1: dev5 evaluation of reused v3/v4 100M screening checkpoints done; 1B / 3B reuse evaluation running.
+
+## 2026-12-21 14:30 — Stage 27–29 screening complete (milestone 4)
+- 88459 (4194 s) / 88460 (4133 s): 57/57 screening runs executed; 52 COMPLETED, 5 stopped by the pre-defined step-300 plateau rule (loss ≥ 7.0 at step 300 = unigram plateau): A4-lr1.5e-3, A4-lr2.5e-3, R3-lr1.5e-3, R3-lr2.5e-3, A3-lr2.5e-3. The chains returned rc = 1 only because of these DIVERGED statuses; the dependent analysis job 88493 could therefore never start and was cancelled by me (own job) and resubmitted as 88499 without dependency.
+- Reused checkpoints evaluated on dev5: v3/v4 100M screen (18), v3 s18 / v4 s23 1B (27), v4 s24 3B (12).
+- 88499 `scripts/v5_analyze_screen.py` → `results/pilot_v5/analysis/screen.json`, `screen_table.csv`. Selection (PLAN §11.1, rules 1, 3): injection → 1B seed 0: R1-0.25 (scalar best), R5, R7c2 (history best), R6c (beats R3 by > 0.3 %); R3 → seeds 0–2; soft → HE-tok (best H and best H7) + HA-lc. LR at 1B: A4, R3 {5e-4, 1.25e-3}; S256, A3 {5e-4, 1.5e-3}.
+- Exploratory 100M highlights (seed 0, dev5, relPPL vs S256): HE-tok −0.73 %, HA-bm0.1 −0.47 %, HA-0.5 −0.46 %, HA-lc −0.26 %, R1-0.25 +0.07 %, R3 +2.28 %, R5 +4.54 % (worse than A4), O50 +0.61 %, O0 +1.16 %, O0a −0.11 %, RM-step / RM-indep / RM-cyc4 worse than A4; S256-v5 (code reproduction) −0.03 % [−0.18, +0.13]. S256 @1.5e-3 −2.48 % vs S256 @1e-3. Learned channel gates (HA-lc, HR-lc) stay in 0.41–0.54 (no binarisation); R3 learns a ≈ 1.04, c ≈ 0.18 uniformly over both halves.
+- 88500 (CPU): 23 certain 1B configs generated (`configs/pilot_v5/runs/train1b/`).

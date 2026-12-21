@@ -1,0 +1,46 @@
+{
+ "lm": {},
+ "batch_seqs": 128,
+ "warmup": 100,
+ "decay_frac": 0.2,
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "clip": 1.0,
+ "save_tokens_m": [],
+ "compile": true,
+ "eval_bs": 64,
+ "pilot": "v5",
+ "stable_end_opt": false,
+ "steps": 15360,
+ "eval_tokens_m": [
+  50,
+  100,
+  200,
+  300,
+  500,
+  750
+ ],
+ "eval_sets": [
+  "dev5",
+  "dev3"
+ ],
+ "log_every": 50,
+ "train_data": "train3",
+ "stream_tag": 3,
+ "save_model_tokens_m": [],
+ "save_stable_end": true,
+ "eval_in_decay": false,
+ "seed": 0,
+ "lr": 0.00125,
+ "arch": {
+  "kind": "R",
+  "loops": 4,
+  "inj": "channel",
+  "label": "R3"
+ },
+ "name": "R3-lr0.00125-s0",
+ "stage": "train1b"
+}

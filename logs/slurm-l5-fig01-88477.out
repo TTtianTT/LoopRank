@@ -1,0 +1,5 @@
+JOB 88477 l5-fig01 on node01 start 2026-12-21T13:33:31+08:00 (CPU only)
+GIT c93730cc4e1ac59ed14d15a6147f2e7e96d6d008 dirty=1
+CMD: scripts/v5_fig_arch.py
+wrote fig01_architectures
+END 2026-12-21T13:33:35+08:00

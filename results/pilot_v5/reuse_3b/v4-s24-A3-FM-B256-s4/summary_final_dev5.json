@@ -1,0 +1,16 @@
+{
+ "name": "v4-s24-A3-FM-B256-s4",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A3-FM-B256-s4/final.pt",
+ "ckpt_sha256": "fc7895d6dc444022e4a10a32011cf3d877bd19c558260cea39dec0c9a2fd9b2d",
+ "hash_verified": false,
+ "step": 58172,
+ "arch": {
+  "kind": "A",
+  "loops": 3
+ },
+ "seed": 4,
+ "tag": "final",
+ "dev5_nll": 2.9941999759733275,
+ "dev5_top1": 0.4285426200594736,
+ "eval_s": 1.2654318809509277
+}
