@@ -1,0 +1,28 @@
+{
+ "name": "B256-s5",
+ "ckpt": "cache/pilot_v4/ckpt/s24/B256-s5/final.pt",
+ "groups": [
+  "rand_a"
+ ],
+ "mean": {
+  "D1|rand_a|dnll_pos": 0.694814920425415,
+  "D1|rand_a|dnll_next16": 0.005077827256172895,
+  "D1|rand_a|pert_raw": 14.686198234558105,
+  "D1|rand_a|pert_applied": 14.642848014831543,
+  "D2|rand_a|dnll_pos": 0.7364664673805237,
+  "D2|rand_a|dnll_next16": 0.0057171364314854145,
+  "D2|rand_a|pert_raw": 15.22726821899414,
+  "D2|rand_a|pert_applied": 15.186073303222656,
+  "D3|rand_a|dnll_pos": 2.6216869354248047,
+  "D3|rand_a|dnll_next16": 0.018934039399027824,
+  "D3|rand_a|pert_raw": 19.659425735473633,
+  "D3|rand_a|pert_applied": 19.56987953186035,
+  "D4|rand_a|dnll_pos": 2.607464075088501,
+  "D4|rand_a|dnll_next16": 0.01751522906124592,
+  "D4|rand_a|pert_raw": 19.80195426940918,
+  "D4|rand_a|pert_applied": 19.711198806762695,
+  "base_nll_pos": 3.2490789890289307,
+  "base_nll_next16": 2.859379529953003
+ },
+ "elapsed_s": 6.811070442199707
+}

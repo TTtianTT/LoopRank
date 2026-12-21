@@ -1,0 +1,14 @@
+JOB 88863 l5-freeze2 on node01 start 2026-12-22T01:01:42+08:00 (CPU only)
+GIT 2c990803f11e27f0b2747752551c0c52d707c9a5 dirty=1
+CMD: scripts/v3_chain.py scripts/v5_freeze.py confirm scripts/v5_freeze.py verify
++ scripts/v5_freeze.py confirm
+{
+ "n_models": 65,
+ "n_mech": 36,
+ "problems": []
+}
+= rc=0 24s
++ scripts/v5_freeze.py verify
+verified 111 files; mismatches: []
+= rc=0 10s
+END 2026-12-22T01:02:19+08:00

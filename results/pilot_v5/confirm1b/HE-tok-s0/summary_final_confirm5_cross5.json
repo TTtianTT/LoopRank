@@ -1,0 +1,21 @@
+{
+ "name": "HE-tok-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v5/ckpt/train1b/HE-tok-s0/final.pt",
+ "ckpt_sha256": "7e4e52506eba0a5320f3d1e2feb52b25db23a52992986f11def6e5efc8e6867e",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "H",
+  "loops": 4,
+  "gate_kind": "energy_token",
+  "mix": "residual",
+  "label": "HE-tok"
+ },
+ "seed": 0,
+ "tag": "final",
+ "confirm5_nll": 3.075353109031134,
+ "confirm5_top1": 0.41779649598524626,
+ "cross5_nll": 3.4929646372155365,
+ "cross5_top1": 0.370218790965186,
+ "eval_s": 10.192618131637573
+}

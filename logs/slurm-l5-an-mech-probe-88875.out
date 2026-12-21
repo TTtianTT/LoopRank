@@ -1,0 +1,52 @@
+JOB 88875 l5-an-mech-probe on node01 start 2026-12-22T01:38:30+08:00 (CPU only)
+GIT be6c2faea790fc6a2c357b79ecac5dd2ff793ec3 dirty=1
+CMD: scripts/v3_chain.py --keep-going scripts/v5_analyze_mech.py --donor-dir mechanism/none --others B256,R7c2 --out mechanism_probeonly.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t300M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t300M.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1000M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1000M.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1500M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1500M.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/stable_end --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_stable_end.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe1b --donor-dir mechanism/none --seeds 0,1,2 --others O50,O0 --out mechanism_1b_probeonly.json
++ scripts/v5_analyze_mech.py --donor-dir mechanism/none --others B256,R7c2 --out mechanism_probeonly.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": false
+}
+= rc=0 53s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t300M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t300M.json
+{
+ "E1_static_lexical": false,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": false
+}
+= rc=0 2s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1000M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1000M.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": true,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": true
+}
+= rc=0 6s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1500M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1500M.json
+{
+ "E1_static_lexical": false,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": false
+}
+= rc=0 1s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/stable_end --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_stable_end.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": false
+}
+= rc=0 6s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe1b --donor-dir mechanism/none --seeds 0,1,2 --others O50,O0 --out mechanism_1b_probeonly.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": true,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": true
+}
+= rc=0 22s
+END 2026-12-22T01:40:01+08:00

@@ -1,0 +1,164 @@
+{
+ "budget_gpu_h": 25.0,
+ "consumed_gpu_h": 23.0269,
+ "remaining_gpu_h": 1.9731,
+ "by_stage_gpu_h": {
+  "S27-30 1B": 11.8411,
+  "S27-30 screen": 2.4067,
+  "S31 3B": 8.6181,
+  "confirm": 0.1611
+ },
+ "n_jobs": 45,
+ "n_gpu_jobs": 11,
+ "n_cpu_jobs": 34,
+ "by_state_gpu_h": {
+  "COMPLETED": 20.6203,
+  "FAILED": 2.4067
+ },
+ "failed_or_cancelled": [
+  {
+   "job_id": "88451",
+   "name": "l5-pytest",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "88459",
+   "name": "l5-screen-A",
+   "state": "FAILED",
+   "gpu_h": 1.2138888888888888
+  },
+  {
+   "job_id": "88460",
+   "name": "l5-screen-B",
+   "state": "FAILED",
+   "gpu_h": 1.1927777777777777
+  },
+  {
+   "job_id": "88472",
+   "name": "l5-mech-dry",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "88753",
+   "name": "l5-an-check-sense",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  }
+ ],
+ "peak_concurrent_gpus_this_pilot": 2,
+ "peak_concurrent_gpus_account_all_projects_since_start": 2,
+ "max_concurrent_gpus_note": "enforced at submission by scripts/slurm/submit.sh (all projects, running+pending <= 2)",
+ "partitions": [
+  "B300q"
+ ],
+ "disk_bytes": {
+  "looprank_v5_total(/export/home4/zailong/looprank_v5)": 23921121649,
+  "results_pilot_v5": 62786553,
+  "figures_v5": 2180338
+ },
+ "disk_total_gb": 23.99,
+ "disk_cap_gb": 40,
+ "gpu_jobs": [
+  {
+   "job_id": "88459",
+   "name": "l5-screen-A",
+   "stage": "S27-30 screen",
+   "state": "FAILED",
+   "elapsed_s": 4370,
+   "gpus": 1,
+   "gpu_h": 1.2139
+  },
+  {
+   "job_id": "88460",
+   "name": "l5-screen-B",
+   "stage": "S27-30 screen",
+   "state": "FAILED",
+   "elapsed_s": 4294,
+   "gpus": 1,
+   "gpu_h": 1.1928
+  },
+  {
+   "job_id": "88501",
+   "name": "l5-1b-A",
+   "stage": "S27-30 1B",
+   "state": "COMPLETED",
+   "elapsed_s": 8779,
+   "gpus": 1,
+   "gpu_h": 2.4386
+  },
+  {
+   "job_id": "88502",
+   "name": "l5-1b-B",
+   "stage": "S27-30 1B",
+   "state": "COMPLETED",
+   "elapsed_s": 8735,
+   "gpus": 1,
+   "gpu_h": 2.4264
+  },
+  {
+   "job_id": "88556",
+   "name": "l5-1b-A",
+   "stage": "S27-30 1B",
+   "state": "COMPLETED",
+   "elapsed_s": 8417,
+   "gpus": 1,
+   "gpu_h": 2.3381
+  },
+  {
+   "job_id": "88557",
+   "name": "l5-1b-B",
+   "stage": "S27-30 1B",
+   "state": "COMPLETED",
+   "elapsed_s": 7006,
+   "gpus": 1,
+   "gpu_h": 1.9461
+  },
+  {
+   "job_id": "88670",
+   "name": "l5-1b-C1",
+   "stage": "S27-30 1B",
+   "state": "COMPLETED",
+   "elapsed_s": 4971,
+   "gpus": 1,
+   "gpu_h": 1.3808
+  },
+  {
+   "job_id": "88671",
+   "name": "l5-1b-C2",
+   "stage": "S27-30 1B",
+   "state": "COMPLETED",
+   "elapsed_s": 4720,
+   "gpus": 1,
+   "gpu_h": 1.3111
+  },
+  {
+   "job_id": "88741",
+   "name": "l5-3b-A",
+   "stage": "S31 3B",
+   "state": "COMPLETED",
+   "elapsed_s": 15587,
+   "gpus": 1,
+   "gpu_h": 4.3297
+  },
+  {
+   "job_id": "88742",
+   "name": "l5-3b-B",
+   "stage": "S31 3B",
+   "state": "COMPLETED",
+   "elapsed_s": 15438,
+   "gpus": 1,
+   "gpu_h": 4.2883
+  },
+  {
+   "job_id": "88877",
+   "name": "l5-confirm-eval",
+   "stage": "confirm",
+   "state": "COMPLETED",
+   "elapsed_s": 580,
+   "gpus": 1,
+   "gpu_h": 0.1611
+  }
+ ]
+}

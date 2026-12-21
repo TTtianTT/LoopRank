@@ -1,0 +1,18 @@
+{
+ "name": "A4-s4",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s24/A4-s4/final.pt",
+ "ckpt_sha256": "4ccffa317670e29dfedeb2af66030299b7f8cdea346d6224dc32b98e86191b3f",
+ "hash_verified": true,
+ "step": 45776,
+ "arch": {
+  "kind": "A",
+  "loops": 4
+ },
+ "seed": 4,
+ "tag": "final",
+ "confirm5_nll": 2.973319303233043,
+ "confirm5_top1": 0.43033444351344635,
+ "cross5_nll": 3.3984156572428987,
+ "cross5_top1": 0.38103884962008305,
+ "eval_s": 2.736793279647827
+}

@@ -1,0 +1,21 @@
+{
+ "name": "R1-0.25-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v5/ckpt/train1b/R1-0.25-s0/final.pt",
+ "ckpt_sha256": "48e40f69000d79e2611a71b28af3eda1f553547a879ed22c501a70c79f4d3099",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "R",
+  "loops": 4,
+  "inj": "scalar_fixed",
+  "label": "R1-0.25",
+  "alpha": 0.25
+ },
+ "seed": 0,
+ "tag": "final",
+ "confirm5_nll": 3.0772487879435895,
+ "confirm5_top1": 0.4179754441071331,
+ "cross5_nll": 3.4953242191277116,
+ "cross5_top1": 0.3702247904432314,
+ "eval_s": 2.8857080936431885
+}

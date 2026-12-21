@@ -1,0 +1,19 @@
+{
+ "name": "S256-s1",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/ckpt/s23/S256-s1/final.pt",
+ "ckpt_sha256": "319a6efb5000c4c57f45360debcce06a1be4f803fce47016c3be342abe5cc58f",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "S",
+  "loops": 4,
+  "r": 256
+ },
+ "seed": 1,
+ "tag": "final",
+ "confirm5_nll": 3.0818733004117127,
+ "confirm5_top1": 0.4177628116328911,
+ "cross5_nll": 3.5005422008085283,
+ "cross5_top1": 0.370100801230293,
+ "eval_s": 2.7757766246795654
+}

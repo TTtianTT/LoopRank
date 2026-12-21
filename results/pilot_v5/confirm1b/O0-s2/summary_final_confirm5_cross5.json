@@ -1,0 +1,21 @@
+{
+ "name": "O0-s2",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v5/ckpt/train1b/O0-s2/final.pt",
+ "ckpt_sha256": "54d29e097d9c5be79ec80565daeb7392f90a1abc7600dac9b35be07202fa289d",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "O",
+  "loops": 4,
+  "rho": 0.0,
+  "reset": "carry",
+  "label": "O0"
+ },
+ "seed": 2,
+ "tag": "final",
+ "confirm5_nll": 3.088638953159888,
+ "confirm5_top1": 0.41632175293369655,
+ "cross5_nll": 3.506320216641744,
+ "cross5_top1": 0.3691588831771636,
+ "eval_s": 2.7537965774536133
+}

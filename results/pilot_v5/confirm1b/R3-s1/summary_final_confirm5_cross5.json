@@ -1,0 +1,20 @@
+{
+ "name": "R3-s1",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v5/ckpt/train1b/R3-s1/final.pt",
+ "ckpt_sha256": "4d0313ec501806f2d3cc40ffd89b33e790d7be82c5ff7aea943cbeb1141ccb51",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "R",
+  "loops": 4,
+  "inj": "channel",
+  "label": "R3"
+ },
+ "seed": 1,
+ "tag": "final",
+ "confirm5_nll": 3.0795893778560495,
+ "confirm5_top1": 0.41748491572596097,
+ "cross5_nll": 3.498624597633586,
+ "cross5_top1": 0.37012279931645947,
+ "eval_s": 2.868781805038452
+}

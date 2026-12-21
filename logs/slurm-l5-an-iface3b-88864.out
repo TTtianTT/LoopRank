@@ -1,0 +1,70 @@
+JOB 88864 l5-an-iface3b on node01 start 2026-12-22T01:04:08+08:00 (CPU only)
+GIT 484642e3fa6a3cd151c413eae35081dfe9ba09d2 dirty=1
+CMD: scripts/v5_iface.py --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/final.pt,R7c2-s4=cache/pilot_v5/ckpt/train3b/R7c2-s4/final.pt,R7c2-s5=cache/pilot_v5/ckpt/train3b/R7c2-s5/final.pt,R7c2-s3-t300M=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok300M.pt,R7c2-s3-t1000M=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok1000M.pt,R7c2-s3-t1500M=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok1500M.pt,R7c2-s3-stable_end=cache/pilot_v5/ckpt/train3b/R7c2-s3/stable_end.pt --out iface_3b.json
+R7c2-s3 {'B0': -0.15, 'B1': 0.647}
+R7c2-s4 {'B0': -0.122, 'B1': 0.606}
+R7c2-s5 {'B0': -0.156, 'B1': 0.628}
+R7c2-s3-t300M {'B0': 0.103, 'B1': 0.441}
+R7c2-s3-t1000M {'B0': -0.066, 'B1': 0.575}
+R7c2-s3-t1500M {'B0': -0.106, 'B1': 0.605}
+R7c2-s3-stable_end {'B0': -0.143, 'B1': 0.632}
+wrote /dataset1/zailong/workspace/LoopRank/results/pilot_v5/analysis/iface_3b.json
+{
+ "R7c2|B0": {
+  "models": [
+   "R7c2-s3",
+   "R7c2-s3-t1000M",
+   "R7c2-s3-t1500M",
+   "R7c2-s3-t300M",
+   "R7c2-s4",
+   "R7c2-s5"
+  ],
+  "pairwise_corr": [
+   0.8064993544249187,
+   0.8770160338866628,
+   0.5250296571519584,
+   0.028935747064194096,
+   0.02323567738067867,
+   0.9579420153854533,
+   0.7673029418951387,
+   0.05013014923404746,
+   0.05534182220672473,
+   0.6809809968350734,
+   0.039720117843365786,
+   0.042548344311558524,
+   0.038154215038895704,
+   0.03325233266765862,
+   -0.010077207225182086
+  ],
+  "mean_pairwise_corr": 0.3277341465400765
+ },
+ "R7c2|B1": {
+  "models": [
+   "R7c2-s3",
+   "R7c2-s3-t1000M",
+   "R7c2-s3-t1500M",
+   "R7c2-s3-t300M",
+   "R7c2-s4",
+   "R7c2-s5"
+  ],
+  "pairwise_corr": [
+   0.9762890047908146,
+   0.9893853397304726,
+   0.8952675033456495,
+   -0.03176418743545454,
+   0.04210873203430005,
+   0.9923638401910486,
+   0.9488442516757096,
+   -0.027688570938290417,
+   0.04825348863856318,
+   0.9235081891980206,
+   -0.03448229497591161,
+   0.04668094073059906,
+   -0.027834319614995006,
+   0.055148416962585295,
+   -0.008598632367479294
+  ],
+  "mean_pairwise_corr": 0.3858321134643755
+ }
+}
+END 2026-12-22T01:04:14+08:00

@@ -1,0 +1,28 @@
+{
+ "name": "A4-s0",
+ "ckpt": "cache/pilot_v3/ckpt/s18/A4-s0/final.pt",
+ "groups": [
+  "rand_a"
+ ],
+ "mean": {
+  "D1|rand_a|dnll_pos": 0.7590844035148621,
+  "D1|rand_a|dnll_next16": 0.004753318149596453,
+  "D1|rand_a|pert_raw": 20.33062171936035,
+  "D1|rand_a|pert_applied": 20.201751708984375,
+  "D2|rand_a|dnll_pos": 0.7905230522155762,
+  "D2|rand_a|dnll_next16": 0.005646528676152229,
+  "D2|rand_a|pert_raw": 21.081815719604492,
+  "D2|rand_a|pert_applied": 20.91110610961914,
+  "D3|rand_a|dnll_pos": 2.296884536743164,
+  "D3|rand_a|dnll_next16": 0.0144021762534976,
+  "D3|rand_a|pert_raw": 25.403064727783203,
+  "D3|rand_a|pert_applied": 25.123445510864258,
+  "D4|rand_a|dnll_pos": 2.255253314971924,
+  "D4|rand_a|dnll_next16": 0.013419578783214092,
+  "D4|rand_a|pert_raw": 25.533742904663086,
+  "D4|rand_a|pert_applied": 25.238067626953125,
+  "base_nll_pos": 3.388294219970703,
+  "base_nll_next16": 2.9835944175720215
+ },
+ "elapsed_s": 6.30117392539978
+}

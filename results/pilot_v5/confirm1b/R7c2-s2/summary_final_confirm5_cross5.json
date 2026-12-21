@@ -1,0 +1,21 @@
+{
+ "name": "R7c2-s2",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v5/ckpt/train1b/R7c2-s2/final.pt",
+ "ckpt_sha256": "6f703afec97ddf0ba08757e998db2476bbef34201094013ebc1ee3371d2aea89",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "R",
+  "loops": 4,
+  "inj": "hist_channel",
+  "label": "R7c2",
+  "hist_w": 2
+ },
+ "seed": 2,
+ "tag": "final",
+ "confirm5_nll": 3.0700988332114134,
+ "confirm5_top1": 0.41877807906559605,
+ "cross5_nll": 3.4885437176521745,
+ "cross5_top1": 0.371140710758164,
+ "eval_s": 2.8652281761169434
+}

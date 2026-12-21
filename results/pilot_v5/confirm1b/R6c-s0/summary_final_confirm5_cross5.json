@@ -1,0 +1,21 @@
+{
+ "name": "R6c-s0",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v5/ckpt/train1b/R6c-s0/final.pt",
+ "ckpt_sha256": "82374fe8a7ffbd4921a544d002fa85a12f0699e1848f6e1de359fda89f167bb3",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "R",
+  "loops": 4,
+  "inj": "channel",
+  "label": "R6c",
+  "inj_src": "e_norm"
+ },
+ "seed": 0,
+ "tag": "final",
+ "confirm5_nll": 3.0763836265979574,
+ "confirm5_top1": 0.41838018265340066,
+ "cross5_nll": 3.4948611515468735,
+ "cross5_top1": 0.3708497360729617,
+ "eval_s": 7.627248764038086
+}

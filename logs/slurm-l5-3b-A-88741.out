@@ -1,0 +1,177 @@
+JOB 88741 l5-3b-A on node01 start 2026-12-21T21:16:23+08:00
+GIT 22949d6076f1451fe7730e8f59e69e17ce3dc46f dirty=2
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v3_chain.py --keep-going scripts/v5_train.py --skip-done --continue-on-error configs/pilot_v5/runs/train3b/R7c2-s3.json configs/pilot_v5/runs/train3b/R7c2-s4.json configs/pilot_v5/runs/train3b/R7c2-s5.json scripts/v5_mechanism.py probe --skip-done --out mechanism/probe --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/final.pt scripts/v5_mechanism.py probe --skip-done --stages b,y2,x2,h4 --out mechanism/probe --models R7c2-s4=cache/pilot_v5/ckpt/train3b/R7c2-s4/final.pt,R7c2-s5=cache/pilot_v5/ckpt/train3b/R7c2-s5/final.pt scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/t300M --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok300M.pt scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/t1000M --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok1000M.pt scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/t1500M --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok1500M.pt scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/stable_end --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/stable_end.pt scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe1b --models S256-s0=cache/pilot_v4/ckpt/s23/S256-s0/final.pt,A4-s0=cache/pilot_v3/ckpt/s18/A4-s0/final.pt,O50-s0=cache/pilot_v5/ckpt/train1b/O50-s0/final.pt,O0-s0=cache/pilot_v5/ckpt/train1b/O0-s0/final.pt,S256-s1=cache/pilot_v4/ckpt/s23/S256-s1/final.pt,A4-s1=cache/pilot_v3/ckpt/s18/A4-s1/final.pt,O50-s1=cache/pilot_v5/ckpt/train1b/O50-s1/final.pt,O0-s1=cache/pilot_v5/ckpt/train1b/O0-s1/final.pt,S256-s2=cache/pilot_v4/ckpt/s23/S256-s2/final.pt,A4-s2=cache/pilot_v3/ckpt/s18/A4-s2/final.pt,O50-s2=cache/pilot_v5/ckpt/train1b/O50-s2/final.pt,O0-s2=cache/pilot_v5/ckpt/train1b/O0-s2/final.pt
++ scripts/v5_train.py --skip-done --continue-on-error configs/pilot_v5/runs/train3b/R7c2-s3.json configs/pilot_v5/runs/train3b/R7c2-s4.json configs/pilot_v5/runs/train3b/R7c2-s5.json
+=== R7c2-s3 (configs/pilot_v5/runs/train3b/R7c2-s3.json)
+{"params": {"embedding": 16384000, "per_layer": 3212288, "shared_stack": 19274240, "non_embedding": 19275264, "interface_U": 0, "interface_v5": 1024, "gate": 0, "total": 35659264, "trainable": 35659264, "effective_depth_layers": 24}, "flops": {"fwd": 199516160.0, "fwd_backbone": 199516160.0, "fwd_interface": 0, "fwd_gate": 0, "fwd_elementwise_interface": 6144, "train": 598548480.0, "qr_per_step": 0}, "n_train_windows": 8258684, "steps_per_epoch": 64520, "device": "NVIDIA B300 SXM6 AC", "torch": "2.11.0+cu128", "slurm_job": "88741", "start_step": 0, "init_backbone_fp": "bb6cf3174f5b8656d711dc9f7a6232b41af599b038b335a71eb1650dbb3d9ed8", "train_files": ["/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16", "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/data/train4_ext.u16"], "stream_tag": 4}
+[R7c2-s3] step 1526 100M dev5_nll=3.7130 dev4_nll=3.6699 dev3_nll=3.6711
+[R7c2-s3] step 3815 250M dev5_nll=3.4535 dev4_nll=3.4134 dev3_nll=3.4117
+[R7c2-s3] step 7629 500M dev5_nll=3.3236 dev4_nll=3.2865 dev3_nll=3.2838
+[R7c2-s3] step 11444 750M dev5_nll=3.2705 dev4_nll=3.2319 dev3_nll=3.2299
+[R7c2-s3] step 15259 1000M dev5_nll=3.2415 dev4_nll=3.2054 dev3_nll=3.2019
+[R7c2-s3] step 22888 1500M dev5_nll=3.2068 dev4_nll=3.1708 dev3_nll=3.1676
+[R7c2-s3] step 30518 2000M dev5_nll=3.1887 dev4_nll=3.1524 dev3_nll=3.1478
+[R7c2-s3] step 36621 stable_end dev5_nll=3.1774 dev4_nll=3.1426 dev3_nll=3.1365
+[R7c2-s3] step 38147 2500M dev5_nll=3.1480 dev4_nll=3.1114 dev3_nll=3.1064
+[R7c2-s3] step 45776 final dev5_nll=2.9820 dev4_nll=2.9475 dev3_nll=2.9415
+{"name": "R7c2-s3", "stage": "train3b", "status": "COMPLETED", "steps_done": 45776, "tokens_seen": 2999975936, "unique_tokens": 2999975936, "epochs": 0.7094747783060836, "train_s": 4319.790761470795, "eval_s": 22.122917413711548, "ckpt_s": 3.0986335277557373, "wall_s": 4514.0658411979675, "first_step_s": 178.60277318954468, "tokens_per_s_train": 694472.5107422966, "peak_mem_gb": 53.65723657608032, "train_flops_total": 1.7956310365293773e+18}
+=== R7c2-s3 COMPLETED in 4514s
+=== R7c2-s4 (configs/pilot_v5/runs/train3b/R7c2-s4.json)
+{"params": {"embedding": 16384000, "per_layer": 3212288, "shared_stack": 19274240, "non_embedding": 19275264, "interface_U": 0, "interface_v5": 1024, "gate": 0, "total": 35659264, "trainable": 35659264, "effective_depth_layers": 24}, "flops": {"fwd": 199516160.0, "fwd_backbone": 199516160.0, "fwd_interface": 0, "fwd_gate": 0, "fwd_elementwise_interface": 6144, "train": 598548480.0, "qr_per_step": 0}, "n_train_windows": 8258684, "steps_per_epoch": 64520, "device": "NVIDIA B300 SXM6 AC", "torch": "2.11.0+cu128", "slurm_job": "88741", "start_step": 0, "init_backbone_fp": "2c594a80ad32fdf796594326311a93d52b3dcda38aead4bda99cf58a1d6dfd45", "train_files": ["/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16", "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/data/train4_ext.u16"], "stream_tag": 4}
+[R7c2-s4] step 1526 100M dev5_nll=3.7142 dev4_nll=3.6759 dev3_nll=3.6742
+[R7c2-s4] step 3815 250M dev5_nll=3.4556 dev4_nll=3.4143 dev3_nll=3.4134
+[R7c2-s4] step 7629 500M dev5_nll=3.3293 dev4_nll=3.2914 dev3_nll=3.2868
+[R7c2-s4] step 11444 750M dev5_nll=3.2750 dev4_nll=3.2346 dev3_nll=3.2325
+[R7c2-s4] step 15259 1000M dev5_nll=3.2423 dev4_nll=3.2023 dev3_nll=3.1982
+[R7c2-s4] step 22888 1500M dev5_nll=3.2084 dev4_nll=3.1697 dev3_nll=3.1666
+[R7c2-s4] step 30518 2000M dev5_nll=3.1878 dev4_nll=3.1507 dev3_nll=3.1438
+[R7c2-s4] step 36621 stable_end dev5_nll=3.1776 dev4_nll=3.1382 dev3_nll=3.1325
+[R7c2-s4] step 38147 2500M dev5_nll=3.1471 dev4_nll=3.1083 dev3_nll=3.1048
+[R7c2-s4] step 45776 final dev5_nll=2.9822 dev4_nll=2.9458 dev3_nll=2.9395
+{"name": "R7c2-s4", "stage": "train3b", "status": "COMPLETED", "steps_done": 45776, "tokens_seen": 2999975936, "unique_tokens": 2999975936, "epochs": 0.7094747783060836, "train_s": 4310.386995077133, "eval_s": 20.583542823791504, "ckpt_s": 2.7282164096832275, "wall_s": 4334.811992645264, "first_step_s": 1.0421757698059082, "tokens_per_s_train": 695987.6084041303, "peak_mem_gb": 53.65467309951782, "train_flops_total": 1.7956310365293773e+18}
+=== R7c2-s4 COMPLETED in 4335s
+=== R7c2-s5 (configs/pilot_v5/runs/train3b/R7c2-s5.json)
+{"params": {"embedding": 16384000, "per_layer": 3212288, "shared_stack": 19274240, "non_embedding": 19275264, "interface_U": 0, "interface_v5": 1024, "gate": 0, "total": 35659264, "trainable": 35659264, "effective_depth_layers": 24}, "flops": {"fwd": 199516160.0, "fwd_backbone": 199516160.0, "fwd_interface": 0, "fwd_gate": 0, "fwd_elementwise_interface": 6144, "train": 598548480.0, "qr_per_step": 0}, "n_train_windows": 8258684, "steps_per_epoch": 64520, "device": "NVIDIA B300 SXM6 AC", "torch": "2.11.0+cu128", "slurm_job": "88741", "start_step": 0, "init_backbone_fp": "8fe92beaebbf1d8b9df8b9ca2ade2bff7965ca3fc2c9fd395b4e6bfe6bbd19ee", "train_files": ["/dataset1/zailong/workspace/LoopRank/cache/pilot_v3/data/train3.u16", "/dataset1/zailong/workspace/LoopRank/cache/pilot_v4/data/train4_ext.u16"], "stream_tag": 4}
+[R7c2-s5] step 1526 100M dev5_nll=3.7094 dev4_nll=3.6676 dev3_nll=3.6705
+[R7c2-s5] step 3815 250M dev5_nll=3.4512 dev4_nll=3.4081 dev3_nll=3.4078
+[R7c2-s5] step 7629 500M dev5_nll=3.3265 dev4_nll=3.2852 dev3_nll=3.2831
+[R7c2-s5] step 11444 750M dev5_nll=3.2689 dev4_nll=3.2315 dev3_nll=3.2307
+[R7c2-s5] step 15259 1000M dev5_nll=3.2388 dev4_nll=3.2005 dev3_nll=3.1982
+[R7c2-s5] step 22888 1500M dev5_nll=3.2059 dev4_nll=3.1695 dev3_nll=3.1655
+[R7c2-s5] step 30518 2000M dev5_nll=3.1851 dev4_nll=3.1465 dev3_nll=3.1436
+[R7c2-s5] step 36621 stable_end dev5_nll=3.1795 dev4_nll=3.1390 dev3_nll=3.1347
+[R7c2-s5] step 38147 2500M dev5_nll=3.1475 dev4_nll=3.1104 dev3_nll=3.1045
+[R7c2-s5] step 45776 final dev5_nll=2.9807 dev4_nll=2.9458 dev3_nll=2.9401
+{"name": "R7c2-s5", "stage": "train3b", "status": "COMPLETED", "steps_done": 45776, "tokens_seen": 2999975936, "unique_tokens": 2999975936, "epochs": 0.7094747783060836, "train_s": 4314.536878585815, "eval_s": 20.564043521881104, "ckpt_s": 2.89768123626709, "wall_s": 4339.105585336685, "first_step_s": 1.0373449325561523, "tokens_per_s_train": 695318.1813996473, "peak_mem_gb": 53.65467309951782, "train_flops_total": 1.7956310365293773e+18}
+=== R7c2-s5 COMPLETED in 4339s
+= rc=0 13194s
++ scripts/v5_mechanism.py probe --skip-done --out mechanism/probe --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/final.pt
+R7c2-s3 P1_cur done 55s
+R7c2-s3 P2_prev done 100s
+R7c2-s3 P3_next done 163s
+R7c2-s3 P4_freq done 194s
+R7c2-s3 P5_pos done 209s
+R7c2-s3 310s {"x2|full": 0.996, "x2|pca256": 0.992, "x2|rand_a": 0.991, "x2|rand_b": 0.991, "x2|static": 0.991, "x2|dynamic": 0.991}
+= rc=0 328s
++ scripts/v5_mechanism.py probe --skip-done --stages b,y2,x2,h4 --out mechanism/probe --models R7c2-s4=cache/pilot_v5/ckpt/train3b/R7c2-s4/final.pt,R7c2-s5=cache/pilot_v5/ckpt/train3b/R7c2-s5/final.pt
+R7c2-s4 P1_cur done 36s
+R7c2-s4 P2_prev done 60s
+R7c2-s4 P3_next done 95s
+R7c2-s4 P4_freq done 113s
+R7c2-s4 P5_pos done 122s
+R7c2-s4 175s {"x2|full": 0.996, "x2|pca256": 0.991, "x2|rand_a": 0.99, "x2|rand_b": 0.99, "x2|static": 0.99, "x2|dynamic": 0.99}
+R7c2-s5 P1_cur done 29s
+R7c2-s5 P2_prev done 52s
+R7c2-s5 P3_next done 86s
+R7c2-s5 P4_freq done 103s
+R7c2-s5 P5_pos done 110s
+R7c2-s5 155s {"x2|full": 0.996, "x2|pca256": 0.991, "x2|rand_a": 0.99, "x2|rand_b": 0.991, "x2|static": 0.99, "x2|dynamic": 0.991}
+= rc=0 343s
++ scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/t300M --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok300M.pt
+R7c2-s3 P1_cur done 35s
+R7c2-s3 P2_prev done 59s
+R7c2-s3 P3_next done 94s
+R7c2-s3 P4_freq done 111s
+R7c2-s3 P5_pos done 118s
+R7c2-s3 119s {"x2|full": 0.999, "x2|pca256": 0.999, "x2|rand_a": 0.998, "x2|rand_b": 0.998, "x2|static": 0.998, "x2|dynamic": 0.998}
+= rc=0 132s
++ scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/t1000M --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok1000M.pt
+R7c2-s3 P1_cur done 33s
+R7c2-s3 P2_prev done 58s
+R7c2-s3 P3_next done 92s
+R7c2-s3 P4_freq done 107s
+R7c2-s3 P5_pos done 114s
+R7c2-s3 115s {"x2|full": 0.999, "x2|pca256": 0.998, "x2|rand_a": 0.997, "x2|rand_b": 0.997, "x2|static": 0.997, "x2|dynamic": 0.997}
+= rc=0 127s
++ scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/t1500M --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/model_tok1500M.pt
+R7c2-s3 P1_cur done 33s
+R7c2-s3 P2_prev done 57s
+R7c2-s3 P3_next done 91s
+R7c2-s3 P4_freq done 104s
+R7c2-s3 P5_pos done 109s
+R7c2-s3 109s {"x2|full": 0.998, "x2|pca256": 0.997, "x2|rand_a": 0.997, "x2|rand_b": 0.996, "x2|static": 0.996, "x2|dynamic": 0.997}
+= rc=0 121s
++ scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe_tc/stable_end --models R7c2-s3=cache/pilot_v5/ckpt/train3b/R7c2-s3/stable_end.pt
+R7c2-s3 P1_cur done 34s
+R7c2-s3 P2_prev done 58s
+R7c2-s3 P3_next done 91s
+R7c2-s3 P4_freq done 108s
+R7c2-s3 P5_pos done 115s
+R7c2-s3 115s {"x2|full": 0.998, "x2|pca256": 0.996, "x2|rand_a": 0.996, "x2|rand_b": 0.996, "x2|static": 0.995, "x2|dynamic": 0.996}
+= rc=0 127s
++ scripts/v5_mechanism.py probe --skip-done --no-sense --stages b,y2,x2,h4 --out mechanism/probe1b --models S256-s0=cache/pilot_v4/ckpt/s23/S256-s0/final.pt,A4-s0=cache/pilot_v3/ckpt/s18/A4-s0/final.pt,O50-s0=cache/pilot_v5/ckpt/train1b/O50-s0/final.pt,O0-s0=cache/pilot_v5/ckpt/train1b/O0-s0/final.pt,S256-s1=cache/pilot_v4/ckpt/s23/S256-s1/final.pt,A4-s1=cache/pilot_v3/ckpt/s18/A4-s1/final.pt,O50-s1=cache/pilot_v5/ckpt/train1b/O50-s1/final.pt,O0-s1=cache/pilot_v5/ckpt/train1b/O0-s1/final.pt,S256-s2=cache/pilot_v4/ckpt/s23/S256-s2/final.pt,A4-s2=cache/pilot_v3/ckpt/s18/A4-s2/final.pt,O50-s2=cache/pilot_v5/ckpt/train1b/O50-s2/final.pt,O0-s2=cache/pilot_v5/ckpt/train1b/O0-s2/final.pt
+S256-s0 P1_cur done 35s
+S256-s0 P2_prev done 60s
+S256-s0 P3_next done 95s
+S256-s0 P4_freq done 113s
+S256-s0 P5_pos done 121s
+S256-s0 121s {"x2|full": 0.998, "x2|pca256": 0.997, "x2|rand_a": 0.995, "x2|rand_b": 0.996, "x2|static": 0.998, "x2|dynamic": 0.819}
+A4-s0 P1_cur done 16s
+A4-s0 P2_prev done 28s
+A4-s0 P3_next done 46s
+A4-s0 P4_freq done 54s
+A4-s0 P5_pos done 58s
+A4-s0 58s {}
+O50-s0 P1_cur done 29s
+O50-s0 P2_prev done 53s
+O50-s0 P3_next done 89s
+O50-s0 P4_freq done 105s
+O50-s0 P5_pos done 112s
+O50-s0 113s {"x2|full": 0.995, "x2|pca256": 0.995, "x2|rand_a": 0.99, "x2|rand_b": 0.988, "x2|static": 0.997, "x2|dynamic": 0.91}
+O0-s0 P1_cur done 29s
+O0-s0 P2_prev done 53s
+O0-s0 P3_next done 88s
+O0-s0 P4_freq done 104s
+O0-s0 P5_pos done 111s
+O0-s0 111s {"x2|full": 0.986, "x2|pca256": 0.969, "x2|rand_a": 0.969, "x2|rand_b": 0.968, "x2|static": 0.971, "x2|dynamic": 0.967}
+S256-s1 P1_cur done 28s
+S256-s1 P2_prev done 53s
+S256-s1 P3_next done 88s
+S256-s1 P4_freq done 105s
+S256-s1 P5_pos done 113s
+S256-s1 113s {"x2|full": 0.997, "x2|pca256": 0.997, "x2|rand_a": 0.996, "x2|rand_b": 0.996, "x2|static": 0.998, "x2|dynamic": 0.829}
+A4-s1 P1_cur done 15s
+A4-s1 P2_prev done 28s
+A4-s1 P3_next done 45s
+A4-s1 P4_freq done 54s
+A4-s1 P5_pos done 57s
+A4-s1 57s {}
+O50-s1 P1_cur done 29s
+O50-s1 P2_prev done 54s
+O50-s1 P3_next done 89s
+O50-s1 P4_freq done 106s
+O50-s1 P5_pos done 113s
+O50-s1 113s {"x2|full": 0.995, "x2|pca256": 0.995, "x2|rand_a": 0.991, "x2|rand_b": 0.99, "x2|static": 0.997, "x2|dynamic": 0.921}
+O0-s1 P1_cur done 28s
+O0-s1 P2_prev done 52s
+O0-s1 P3_next done 87s
+O0-s1 P4_freq done 103s
+O0-s1 P5_pos done 109s
+O0-s1 110s {"x2|full": 0.986, "x2|pca256": 0.969, "x2|rand_a": 0.97, "x2|rand_b": 0.97, "x2|static": 0.973, "x2|dynamic": 0.966}
+S256-s2 P1_cur done 29s
+S256-s2 P2_prev done 54s
+S256-s2 P3_next done 89s
+S256-s2 P4_freq done 106s
+S256-s2 P5_pos done 114s
+S256-s2 114s {"x2|full": 0.998, "x2|pca256": 0.998, "x2|rand_a": 0.996, "x2|rand_b": 0.997, "x2|static": 0.999, "x2|dynamic": 0.808}
+A4-s2 P1_cur done 16s
+A4-s2 P2_prev done 28s
+A4-s2 P3_next done 46s
+A4-s2 P4_freq done 54s
+A4-s2 P5_pos done 58s
+A4-s2 58s {}
+O50-s2 P1_cur done 28s
+O50-s2 P2_prev done 53s
+O50-s2 P3_next done 88s
+O50-s2 P4_freq done 105s
+O50-s2 P5_pos done 111s
+O50-s2 112s {"x2|full": 0.995, "x2|pca256": 0.996, "x2|rand_a": 0.99, "x2|rand_b": 0.99, "x2|static": 0.997, "x2|dynamic": 0.911}
+O0-s2 P1_cur done 29s
+O0-s2 P2_prev done 53s
+O0-s2 P3_next done 87s
+O0-s2 P4_freq done 105s
+O0-s2 P5_pos done 112s
+O0-s2 112s {"x2|full": 0.986, "x2|pca256": 0.97, "x2|rand_a": 0.969, "x2|rand_b": 0.97, "x2|static": 0.972, "x2|dynamic": 0.967}
+= rc=0 1213s
+END 2026-12-22T01:36:09+08:00

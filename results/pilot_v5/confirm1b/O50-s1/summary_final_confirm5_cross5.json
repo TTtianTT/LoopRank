@@ -1,0 +1,21 @@
+{
+ "name": "O50-s1",
+ "ckpt": "/dataset1/zailong/workspace/LoopRank/cache/pilot_v5/ckpt/train1b/O50-s1/final.pt",
+ "ckpt_sha256": "3c148e2a86aff184c0c55f4b2528d58f3f73118f6bc425c203b58894826bad63",
+ "hash_verified": true,
+ "step": 15360,
+ "arch": {
+  "kind": "O",
+  "loops": 4,
+  "rho": 0.5,
+  "reset": "carry",
+  "label": "O50"
+ },
+ "seed": 1,
+ "tag": "final",
+ "confirm5_nll": 3.086559877856096,
+ "confirm5_top1": 0.41684701830323495,
+ "cross5_nll": 3.5035075666840827,
+ "cross5_top1": 0.3694718559485325,
+ "eval_s": 2.77887225151062
+}

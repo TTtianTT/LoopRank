@@ -1,0 +1,18 @@
+JOB 88885 l5-an-posthoc on node01 start 2026-12-22T02:11:56+08:00 (CPU only)
+GIT 2b18e55504688b06bd1b50a86f112f759b76365e dirty=2
+CMD: scripts/v5_posthoc.py
+R1-0.25 vs S256 (1B, seed 0)             confirm5 +0.09% [-0.03, +0.22] seeds [0.09]  cross5 +0.20% [+0.03, +0.37]
+R1-0.25 vs A4 (1B, seed 0)               confirm5 -0.63% [-0.75, -0.51] seeds [-0.63]  cross5 -0.61% [-0.77, -0.45]
+HE-tok vs A4 (1B, seed 0)                confirm5 -0.82% [-0.95, -0.70] seeds [-0.82]  cross5 -0.85% [-1.04, -0.66]
+R6c vs S256 (1B, seed 0)                 confirm5 +0.01% [-0.11, +0.13] seeds [0.01]  cross5 +0.15% [-0.01, +0.33]
+R6c vs R3 (1B, seed 0)                   confirm5 -0.01% [-0.13, +0.12] seeds [-0.01]  cross5 -0.16% [-0.32, +0.01]
+S256-lr0.0015 vs S256 (1B, seed 0)       confirm5 -0.44% [-0.56, -0.32] seeds [-0.44]  cross5 -0.36% [-0.52, -0.20]
+A3-lr0.0015 vs A3 (1B, seed 0)           confirm5 -0.02% [-0.14, +0.11] seeds [-0.02]  cross5 +0.07% [-0.10, +0.25]
+HA-lc vs R7c2 (1B, seed 0)               confirm5 -0.25% [-0.38, -0.12] seeds [-0.25]  cross5 -0.40% [-0.60, -0.21]
+R7c2 vs R5 (1B, seed 0)                  confirm5 -0.07% [-0.19, +0.05] seeds [-0.07]  cross5 -0.05% [-0.22, +0.14]
+HA-lc vs R7c2 (1B, seeds 0-2)            confirm5 +0.07% [-0.01, +0.14] seeds [-0.25, 0.09, 0.36]  cross5 -0.01% [-0.13, +0.10]
+R7c2 vs R5 (1B, seeds 0-2)               confirm5 -0.10% [-0.17, -0.02] seeds [-0.07, 0.2, -0.43]  cross5 -0.03% [-0.14, +0.07]
+R7c2 vs A3-FM (1B, seeds 0-2)            confirm5 +0.01% [-0.09, +0.10] seeds [0.36, 0.02, -0.36]  cross5 -0.10% [-0.21, +0.01]
+B256 vs R7c2 (1B, seeds 0-2)             confirm5 -0.34% [-0.41, -0.27] seeds [-0.87, -0.3, 0.15]  cross5 -0.45% [-0.57, -0.34]
+HA-lc vs A4 (1B, seeds 0-2)              confirm5 -1.19% [-1.26, -1.11] seeds [-1.11, -1.26, -1.2]  cross5 -1.17% [-1.29, -1.07]
+END 2026-12-22T02:12:00+08:00

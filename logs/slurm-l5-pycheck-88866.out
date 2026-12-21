@@ -1,0 +1,4 @@
+JOB 88866 l5-pycheck on node01 start 2026-12-22T01:05:29+08:00 (CPU only)
+GIT 484642e3fa6a3cd151c413eae35081dfe9ba09d2 dirty=4
+CMD: -m py_compile scripts/v5_figures.py scripts/v5_analyze_confirm.py
+END 2026-12-22T01:05:31+08:00

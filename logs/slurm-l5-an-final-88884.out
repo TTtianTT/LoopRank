@@ -1,0 +1,372 @@
+JOB 88884 l5-an-final on node01 start 2026-12-22T02:07:33+08:00 (CPU only)
+GIT 2b18e55504688b06bd1b50a86f112f759b76365e dirty=2
+CMD: scripts/v3_chain.py --keep-going scripts/v5_analyze_confirm.py scripts/v5_analyze_mech.py --others B256,R7c2 --out mechanism.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe1b --donor-dir mechanism/donor1b --seeds 0,1,2 --others O50,O0 --out mechanism_1b.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t300M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t300M.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1000M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1000M.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1500M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1500M.json scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/stable_end --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_stable_end.json scripts/v5_figures.py scripts/v5_budget.py scripts/v5_artifact_manifest.py
++ scripts/v5_analyze_confirm.py
+A: S256 vs R7c2 (3B)                          confirm5 +0.04% [-0.03, +0.11] seeds [-0.23, 0.34, -0.0]
+A-secondary: S256 vs R3 (1B)                  confirm5 +0.13% [+0.06, +0.20] seeds [-0.02, 0.23, 0.17]
+A-secondary: S256 vs R7c2 (1B)                confirm5 +0.50% [+0.43, +0.57] seeds [0.13, 0.75, 0.63]
+A-secondary: S256 vs R5 (1B)                  confirm5 +0.40% [+0.33, +0.48] seeds [0.06, 0.95, 0.2]
+A-secondary: S256 vs A3-FM (1B)               confirm5 +0.51% [+0.43, +0.60] seeds [0.5, 0.77, 0.27]
+A-secondary: S256 vs B256 (1B)                confirm5 +0.85% [+0.78, +0.91] seeds [1.01, 1.05, 0.47]
+context: R7c2 vs R3 (1B)                      confirm5 -0.37% [-0.44, -0.31] seeds [-0.15, -0.52, -0.45]
+B: S256 vs HA-lc (1B)                         confirm5 +0.43% [+0.37, +0.50] seeds [0.38, 0.65, 0.26]
+B: S256 vs HE-tok (1B)                        confirm5 +0.10% [-0.03, +0.22] seeds [0.1]
+C: S256 vs O50 (1B)                           confirm5 -0.37% [-0.44, -0.31] seeds [-0.23, -0.47, -0.42]
+C: S256 vs O0 (1B)                            confirm5 -1.07% [-1.15, -1.00] seeds [-1.06, -0.94, -1.22]
+D(i): S256 vs A4 @1e-3 (1B)                   confirm5 -0.76% [-0.83, -0.69] seeds [-0.73, -0.61, -0.94]
+F: S256 vs A3-FM-S (3B)                       confirm5 -0.57% [-0.65, -0.48] seeds [-0.75, -0.41, -0.56]
+context: S256 vs A4 (3B)                      confirm5 -1.03% [-1.11, -0.95] seeds [-1.19, -0.55, -1.34]
+context: S256 vs B256 (3B)                    confirm5 +0.04% [-0.03, +0.11] seeds [-0.05, 0.07, 0.09]
+context: S256 vs A3-FM-B256 (3B)              confirm5 -0.65% [-0.73, -0.57] seeds [-0.63, -0.95, -0.37]
+context: R7c2 vs A4 (3B)                      confirm5 -1.06% [-1.14, -0.99] seeds [-0.96, -0.9, -1.33]
+context: A3-FM-S vs A4 (3B)                   confirm5 -0.46% [-0.53, -0.38] seeds [-0.44, -0.15, -0.78]
+context: B256 vs A4 (3B)                      confirm5 -1.06% [-1.14, -0.99] seeds [-1.14, -0.62, -1.43]
+context: A3-FM-B256 vs A4 (3B)                confirm5 -0.38% [-0.45, -0.31] seeds [-0.56, 0.4, -0.97]
+context: R7c2 vs A3-FM-S (3B)                 confirm5 -0.61% [-0.69, -0.53] seeds [-0.52, -0.75, -0.56]
+context: R7c2 vs B256 (3B)                    confirm5 +0.00% [-0.06, +0.07] seeds [0.18, -0.27, 0.1]
+{
+ "A": {
+  "verdict": "inconclusive",
+  "tost_primary": {
+   "bound": 0.003,
+   "ci90": [
+    -0.00023238719538746656,
+    0.000987748648626681
+   ],
+   "ci_inside": true,
+   "all_seeds_inside": false,
+   "equivalent": false
+  },
+  "tost_secondary": {
+   "bound": 0.005,
+   "ci90": [
+    -0.00023238719538746656,
+    0.000987748648626681
+   ],
+   "ci_inside": true,
+   "all_seeds_inside": true,
+   "equivalent": true
+  },
+  "cross5_replicated": false,
+  "cross5_equivalent_0.3pct": false
+ },
+ "B": {
+  "HA-lc": {
+   "verdict": "y_better",
+   "tost_primary": {
+    "bound": 0.003,
+    "ci90": [
+     0.00375663666253282,
+     0.004936476784537821
+    ],
+    "ci_inside": false,
+    "all_seeds_inside": false,
+    "equivalent": false
+   },
+   "tost_secondary": {
+    "bound": 0.005,
+    "ci90": [
+     0.00375663666253282,
+     0.004936476784537821
+    ],
+    "ci_inside": true,
+    "all_seeds_inside": false,
+    "equivalent": false
+   },
+   "holm_p": 0.0,
+   "n_seeds": 3
+  },
+  "HE-tok": {
+   "verdict": "equivalent",
+   "tost_primary": {
+    "bound": 0.003,
+    "ci90": [
+     -4.527223538688974e-05,
+     0.001991255623069237
+    ],
+    "ci_inside": true,
+    "all_seeds_inside": true,
+    "equivalent": true
+   },
+   "tost_secondary": {
+    "bound": 0.005,
+    "ci90": [
+     -4.527223538688974e-05,
+     0.001991255623069237
+    ],
+    "ci_inside": true,
+    "all_seeds_inside": true,
+    "equivalent": true
+   },
+   "holm_p": 0.117,
+   "n_seeds": 1
+  }
+ },
+ "C": {
+  "O100 vs O50": {
+   "rel_ppl": -0.003741263942799683,
+   "ci": [
+    -0.004393436777072307,
+    -0.0031266471557913973
+   ],
+   "holm_p": 0.0,
+   "seeds_O100_better": 3,
+   "per_seed": [
+    -0.002308541788309775,
+    -0.004675612576234569,
+    -0.004238045932060163
+   ],
+   "O100_better": true,
+   "cross5": {
+    "rel_ppl": -0.0031568067673417824,
+    "ci": [
+     -0.004166258993601052,
+     -0.002155257414267877
+    ]
+   },
+   "tost_0.3pct": {
+    "bound": 0.003,
+    "ci90": [
+     -0.004284308842195983,
+     -0.0032111635083450526
+    ],
+    "ci_inside": false,
+    "all_seeds_inside": false,
+    "equivalent": false
+   }
+  },
+  "O100 vs O0": {
+   "rel_ppl": -0.010725681841769915,
+   "ci": [
+    -0.011484120870777518,
+    -0.009993902957113856
+   ],
+   "holm_p": 0.0,
+   "seeds_O100_better": 3,
+   "per_seed": [
+    -0.010589917160564117,
+    -0.009360239855315096,
+    -0.01222480072715383
+   ],
+   "O100_better": true,
+   "cross5": {
+    "rel_ppl": -0.010772871678853654,
+    "ci": [
+     -0.011763180630796241,
+     -0.009793977092609906
+    ]
+   },
+   "tost_0.3pct": {
+    "bound": 0.003,
+    "ci90": [
+     -0.011335674785434294,
+     -0.010108199861161541
+    ],
+    "ci_inside": false,
+    "all_seeds_inside": false,
+    "equivalent": false
+   }
+  },
+  "monotone_O100<O50<O0": true
+ },
+ "D": {
+  "i_common_lr": {
+   "rel_ppl": -0.007602734788822815,
+   "ci": [
+    -0.008311987323539254,
+    -0.006881058062358367
+   ],
+   "per_seed": [
+    -0.0072619568554686854,
+    -0.006127659884932067,
+    -0.009415775787391728
+   ]
+  },
+  "iii_per_lr_seed0": {
+   "0.0005": {
+    "rel_ppl": -0.003533554080284329,
+    "ci": [
+     -0.004744713315934448,
+     -0.0023613122842549863
+    ],
+    "holm_p": 0.0,
+    "diverged": false
+   },
+   "1e-3": {
+    "rel_ppl": -0.0072619568554686854,
+    "ci": [
+     -0.008613064761578219,
+     -0.0059690122040576285
+    ],
+    "holm_p": 0.0,
+    "diverged": false
+   }
+  },
+  "ii_best_vs_best_seed0": {
+   "S256_lr": "0.0015",
+   "A4_lr": "1e-3",
+   "rel_ppl": -0.011612552094569352,
+   "ci": [
+    -0.012826331537382211,
+    -0.010347263780505735
+   ]
+  },
+  "robust": true,
+  "A4_best_explains_gap": false
+ },
+ "F": {
+  "verdict": "x_better_strong",
+  "tost_primary": {
+   "bound": 0.003,
+   "ci90": [
+    -0.006401139142128196,
+    -0.005003349513961696
+   ],
+   "ci_inside": false,
+   "all_seeds_inside": false,
+   "equivalent": false
+  },
+  "tost_secondary": {
+   "bound": 0.005,
+   "ci90": [
+    -0.006401139142128196,
+    -0.005003349513961696
+   ],
+   "ci_inside": false,
+   "all_seeds_inside": false,
+   "equivalent": false
+  },
+  "cross5_replicated": true
+ }
+}
+= rc=0 1s
++ scripts/v5_analyze_mech.py --others B256,R7c2 --out mechanism.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": true,
+ "E4_double_dissociation": false
+}
+= rc=0 136s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe1b --donor-dir mechanism/donor1b --seeds 0,1,2 --others O50,O0 --out mechanism_1b.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": true,
+ "E3_donor_robustness": true,
+ "E4_double_dissociation": true
+}
+= rc=0 122s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t300M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t300M.json
+{
+ "E1_static_lexical": false,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": false
+}
+= rc=0 2s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1000M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1000M.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": true,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": true
+}
+= rc=0 7s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/t1500M --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_t1500M.json
+{
+ "E1_static_lexical": false,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": false
+}
+= rc=0 2s
++ scripts/v5_analyze_mech.py --probe-dir mechanism/probe_tc/stable_end --donor-dir mechanism/none --seeds 3 --others B256,R7c2 --out mech_tc_stable_end.json
+{
+ "E1_static_lexical": true,
+ "E2_dynamic_contextual": false,
+ "E3_donor_robustness": null,
+ "E4_double_dissociation": false
+}
+= rc=0 6s
++ scripts/v5_figures.py
+wrote fig02_injection
+wrote fig03_hard_soft
+wrote fig04_overlap
+wrote fig05_overlap_specialization
+wrote fig06_lr
+wrote fig07_matched_compute
+wrote fig08_probes
+wrote fig09_donor
+wrote fig10_dissociation
+wrote fig11_complexity
+skipped: []
+= rc=0 10s
++ scripts/v5_budget.py
+{
+ "budget_gpu_h": 25.0,
+ "consumed_gpu_h": 23.0269,
+ "remaining_gpu_h": 1.9731,
+ "by_stage_gpu_h": {
+  "S27-30 1B": 11.8411,
+  "S27-30 screen": 2.4067,
+  "S31 3B": 8.6181,
+  "confirm": 0.1611
+ },
+ "n_jobs": 45,
+ "n_gpu_jobs": 11,
+ "n_cpu_jobs": 34,
+ "by_state_gpu_h": {
+  "COMPLETED": 20.6203,
+  "FAILED": 2.4067
+ },
+ "failed_or_cancelled": [
+  {
+   "job_id": "88451",
+   "name": "l5-pytest",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "88459",
+   "name": "l5-screen-A",
+   "state": "FAILED",
+   "gpu_h": 1.2138888888888888
+  },
+  {
+   "job_id": "88460",
+   "name": "l5-screen-B",
+   "state": "FAILED",
+   "gpu_h": 1.1927777777777777
+  },
+  {
+   "job_id": "88472",
+   "name": "l5-mech-dry",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  },
+  {
+   "job_id": "88753",
+   "name": "l5-an-check-sense",
+   "state": "FAILED",
+   "gpu_h": 0.0
+  }
+ ],
+ "peak_concurrent_gpus_this_pilot": 2,
+ "peak_concurrent_gpus_account_all_projects_since_start": 2,
+ "max_concurrent_gpus_note": "enforced at submission by scripts/slurm/submit.sh (all projects, running+pending <= 2)",
+ "partitions": [
+  "B300q"
+ ],
+ "disk_bytes": {
+  "looprank_v5_total(/export/home4/zailong/looprank_v5)": 23921121649,
+  "results_pilot_v5": 62786553,
+  "figures_v5": 2180338
+ },
+ "disk_total_gb": 23.99,
+ "disk_cap_gb": 40
+}
+= rc=0 3s
++ scripts/v5_artifact_manifest.py
+756 files, 21.78 GB, 56s
+= rc=0 56s
+END 2026-12-22T02:13:19+08:00

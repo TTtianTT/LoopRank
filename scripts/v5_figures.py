@@ -384,7 +384,7 @@ def fig07():
     V4 = ROOT / "results" / "pilot_v4" / "s24"
     V5 = RES / "train3b"
     series = [("A4", V4, C["A"]), ("S256", V4, C["S"]), (p0, V5, C["R"]), ("A3-FM-S", V5, C["A3"])]
-    fig, ax = plt.subplots(figsize=(6.6, 4.4))
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.5, 4.4), gridspec_kw={"width_ratios": [1.35, 1]})
     drawn = 0
     for a, d, col in series:
         for s in (3, 4, 5):
@@ -402,8 +402,42 @@ def fig07():
     ax.set_xscale("log")
     ax.set_xlabel("training FLOPs")
     ax.set_ylabel("dev4 NLL (evaluated during training)")
-    ax.set_title("Matched-compute training curves — 3B-token runs, seeds 3–5", loc="left", fontsize=9.5)
+    ax.set_title("(a) training curves (dev4, evaluated during training)", loc="left", fontsize=9.5)
     ax.legend(fontsize=8)
+    # (b) final checkpoints on confirm5 (frozen evaluation): every model at its total training FLOPs
+    fz2 = lj(ROOT / "configs" / "pilot_v5" / "confirm.json")
+    flops_tok = {"A4": 598548480, "S256": 598548480, p0: 598548480, "B256": 601702400, "A3-FM-S": 473487360,
+                 "A3-FM-B256": 473487360}
+    toks = {"A3-FM-S": 3792371712, "A3-FM-B256": 3812360192}
+    names = ["A4", "A3-FM-S", "A3-FM-B256", "S256", p0, "B256"]
+    cols = {"A4": C["A"], "A3-FM-S": C["A3"], "A3-FM-B256": "#bbbbbb", "S256": C["S"], p0: C["R"], "B256": C["B"]}
+    drew_b = False
+    if fz2:
+        outs = {m["name"]: m["out"] for m in fz2["models"]}
+        for i, n in enumerate(names):
+            v = []
+            for s in (3, 4, 5):
+                f = RES / outs.get(f"{n}-s{s}", "confirm") / f"{n}-s{s}" / "summary_final_confirm5_cross5.json"
+                j = lj(f)
+                if j:
+                    v.append(j["confirm5_nll"])
+            if not v:
+                continue
+            drew_b = True
+            fl = flops_tok[n] * toks.get(n, 2999975936)
+            bx.plot([i] * len(v), v, "o", color=cols[n], ms=5, alpha=0.6, mec="white")
+            bx.plot([i - 0.25, i + 0.25], [np.mean(v)] * 2, "-", color=cols[n], lw=2.4)
+            bx.annotate(f"{fl / 1e18:.3f}e18", (i, max(v)), xytext=(0, 6), textcoords="offset points", fontsize=6.5,
+                        color=INK2, ha="center")
+        bx.set_xticks(range(len(names)))
+        bx.set_xticklabels(names, rotation=20)
+        bx.set_ylabel("confirm5 NLL (final checkpoint)")
+        bx.set_title("(b) final checkpoints, confirm5 (dots = seeds, bar = mean;\n label = total training FLOPs)",
+                     loc="left", fontsize=9.5)
+        bx.grid(axis="x", visible=False)
+    if not drew_b:
+        bx.set_visible(False)
+    fig.suptitle("Matched-compute comparison — 3B-token runs, seeds 3–5", fontsize=10, x=0.01, ha="left")
     save(fig, "fig07_matched_compute")
 
 
@@ -434,7 +468,8 @@ def fig08():
         ax.set_title(lab, fontsize=9)
         ax.grid(axis="x", visible=False)
     axes[0].set_ylabel("probe-test accuracy at x₂ (%)  (A4: y₂)")
-    axes[0].legend(fontsize=7.5)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=8, bbox_to_anchor=(0.5, -0.06))
     fig.suptitle("Linear probes on 256-d channel groups — 3B models, seed 3 (other seeds in mechanism.json)", fontsize=10,
                  x=0.01, ha="left")
     save(fig, "fig08_probes")
@@ -488,8 +523,12 @@ def fig10():
         lx = 100 * gp["P1_cur"]["x2"]["gap"]["diff"]
         cx = 100 * gp["P3_next"]["x2"]["gap"]["diff"]
         f = m.split("-s")[0]
-        ax.plot(lx, cx, "o", color=C[fam(f)], ms=7, mec="white")
-        ax.annotate(m, (lx, cx), xytext=(4, 2), textcoords="offset points", fontsize=7, color=INK2)
+        g1, g3 = gp["P1_cur"]["x2"]["gap"], gp["P3_next"]["x2"]["gap"]
+        ax.errorbar(lx, cx, xerr=[[lx - 100 * g1["ci"][0]], [100 * g1["ci"][1] - lx]],
+                    yerr=[[cx - 100 * g3["ci"][0]], [100 * g3["ci"][1] - cx]], fmt="o", color=C[fam(f)], ms=7,
+                    mec="white", elinewidth=1.2, capsize=0)
+        off = {"3": (6, -10), "4": (6, 5), "5": (-44, 5)}.get(m.rsplit("-s", 1)[-1], (4, 2))
+        ax.annotate(m, (lx, cx), xytext=off, textcoords="offset points", fontsize=7, color=INK2)
         a4 = gp["P1_cur"]["x2"].get("a4_random_gap")
         a4c = gp["P3_next"]["x2"].get("a4_random_gap")
         if a4 and a4c:
@@ -503,7 +542,8 @@ def fig10():
     ax.axvline(0, color=INK2, lw=0.8)
     ax.set_xlabel("lexical gap: static − dynamic, P1 accuracy at x₂ (points)")
     ax.set_ylabel("contextual gap: dynamic − static, P3 accuracy at x₂ (points)")
-    ax.set_title("Static / dynamic double dissociation (× = A4 random split, same seed)", loc="left", fontsize=9.5)
+    ax.set_title("Static / dynamic double dissociation — 3B, seeds 3–5, x₂\n(bars = 95% document-bootstrap CI; "
+                 "× = A4 random split, same seed)", loc="left", fontsize=9.5)
     save(fig, "fig10_dissociation")
 
 
