@@ -1,0 +1,113 @@
+JOB 88748 l5-an-iface on node01 start 2026-12-21T21:26:31+08:00 (CPU only)
+GIT 938db45bb0e6f66dcc0d0ae45aeca906c1847593 dirty=1
+CMD: scripts/v5_iface.py --models R3-s0=cache/pilot_v5/ckpt/train1b/R3-s0/final.pt,R3-s1=cache/pilot_v5/ckpt/train1b/R3-s1/final.pt,R3-s2=cache/pilot_v5/ckpt/train1b/R3-s2/final.pt,R7c2-s0=cache/pilot_v5/ckpt/train1b/R7c2-s0/final.pt,R7c2-s1=cache/pilot_v5/ckpt/train1b/R7c2-s1/final.pt,R7c2-s2=cache/pilot_v5/ckpt/train1b/R7c2-s2/final.pt,R5-s0=cache/pilot_v5/ckpt/train1b/R5-s0/final.pt,R5-s1=cache/pilot_v5/ckpt/train1b/R5-s1/final.pt,R5-s2=cache/pilot_v5/ckpt/train1b/R5-s2/final.pt,HA-lc-s0=cache/pilot_v5/ckpt/train1b/HA-lc-s0/final.pt,HA-lc-s1=cache/pilot_v5/ckpt/train1b/HA-lc-s1/final.pt,HA-lc-s2=cache/pilot_v5/ckpt/train1b/HA-lc-s2/final.pt,R6c-s0=cache/pilot_v5/ckpt/train1b/R6c-s0/final.pt,R1-0.25-s0=cache/pilot_v5/ckpt/train1b/R1-0.25-s0/final.pt,HE-tok-s0=cache/pilot_v5/ckpt/train1b/HE-tok-s0/final.pt --out iface_1b.json
+R3-s0 {'inj_a': 1.002, 'inj_c': 0.647}
+R3-s1 {'inj_a': 1.011, 'inj_c': 0.669}
+R3-s2 {'inj_a': 0.971, 'inj_c': 0.694}
+R7c2-s0 {'B0': -0.044, 'B1': 0.523}
+R7c2-s1 {'B0': -0.044, 'B1': 0.559}
+R7c2-s2 {'B0': -0.044, 'B1': 0.554}
+R5-s0 {}
+R5-s1 {}
+R5-s2 {}
+HA-lc-s0 {'g': 0.468}
+HA-lc-s1 {'g': 0.476}
+HA-lc-s2 {'g': 0.478}
+R6c-s0 {'inj_a': 1.014, 'inj_c': 0.156}
+R1-0.25-s0 {}
+HE-tok-s0 {}
+wrote /dataset1/zailong/workspace/LoopRank/results/pilot_v5/analysis/iface_1b.json
+{
+ "R3|inj_a": {
+  "models": [
+   "R3-s0",
+   "R3-s1",
+   "R3-s2"
+  ],
+  "pairwise_corr": [
+   0.12167843622073533,
+   -0.03065039420148454,
+   0.04269737303197569
+  ],
+  "mean_pairwise_corr": 0.04457513835040883
+ },
+ "R3|inj_c": {
+  "models": [
+   "R3-s0",
+   "R3-s1",
+   "R3-s2"
+  ],
+  "pairwise_corr": [
+   0.021027635312332683,
+   -0.03509952154937422,
+   -0.08390009697205152
+  ],
+  "mean_pairwise_corr": -0.03265732773636435
+ },
+ "R7c2|B0": {
+  "models": [
+   "R7c2-s0",
+   "R7c2-s1",
+   "R7c2-s2"
+  ],
+  "pairwise_corr": [
+   0.028698767218316636,
+   -0.08452514794173127,
+   0.019130977463227727
+  ],
+  "mean_pairwise_corr": -0.01223180108672897
+ },
+ "R7c2|B1": {
+  "models": [
+   "R7c2-s0",
+   "R7c2-s1",
+   "R7c2-s2"
+  ],
+  "pairwise_corr": [
+   0.017558737006081532,
+   -0.12052607005338609,
+   -0.000518955143106837
+  ],
+  "mean_pairwise_corr": -0.0344954293968038
+ },
+ "R5|inj_dWy_diag": {
+  "models": [
+   "R5-s0",
+   "R5-s1",
+   "R5-s2"
+  ],
+  "pairwise_corr": [
+   -0.055286541472170235,
+   -0.04499836488418228,
+   -0.0822689182174022
+  ],
+  "mean_pairwise_corr": -0.06085127485791824
+ },
+ "R5|inj_Wb_diag": {
+  "models": [
+   "R5-s0",
+   "R5-s1",
+   "R5-s2"
+  ],
+  "pairwise_corr": [
+   0.01192374337011307,
+   -0.024899667049557917,
+   -0.04018015405273582
+  ],
+  "mean_pairwise_corr": -0.017718692577393554
+ },
+ "HA-lc|g": {
+  "models": [
+   "HA-lc-s0",
+   "HA-lc-s1",
+   "HA-lc-s2"
+  ],
+  "pairwise_corr": [
+   -0.04358514840829861,
+   -0.051943107211253885,
+   -0.020808785896381386
+  ],
+  "mean_pairwise_corr": -0.03877901383864463
+ }
+}
+END 2026-12-21T21:26:42+08:00
