@@ -72,6 +72,13 @@ def main():
     # 1B secondary for A: S256 vs R3 (3 seeds)
     if have("S256", s1) and have("R3", s1):
         C["A-secondary: S256 vs R3 (1B)"] = {st: cmp("S256", "R3", s1, st) for st in ("confirm5", "cross5")}
+    # PLAN R6 (after freeze 1, before freeze 2 / any confirm5 read): 1B context for the selected P0 and the other
+    # three-seed injection / reference models; reported only, no decision rule uses them
+    for y in (p0, "R5", "A3-FM", "B256"):
+        if y != "R3" and have("S256", s1) and have(y, s1) and f"A-secondary: S256 vs {y} (1B)" not in C:
+            C[f"A-secondary: S256 vs {y} (1B)"] = {st: cmp("S256", y, s1, st) for st in ("confirm5", "cross5")}
+    if have(p0, s1) and have("R3", s1) and p0 != "R3":
+        C[f"context: {p0} vs R3 (1B)"] = {st: cmp(p0, "R3", s1, st) for st in ("confirm5", "cross5")}
     # ------------------------------------------------------------------ Decision B (1B): S256 vs soft controls
     soft = fz1["selection"]["soft_controls"]
     fam, ps = {}, {}
