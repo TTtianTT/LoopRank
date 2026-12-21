@@ -126,7 +126,9 @@ def fig02():
             a.axhline(0, color=INK, lw=0.8)
             a.set_xlabel("recurrent fraction r / d")
             a.set_ylabel("dev4 relPPL vs A4, paired by seed (%)")
-            a.set_title("(b) 1B tokens (Stage 23; S128/S384: 1 seed)", fontsize=9.5, loc="left")
+            nseed = {n: len(T[f"dev4|{n}"]["seeds"]) for n in ("S128", "S384") if f"dev4|{n}" in T}
+            a.set_title(f"(b) 1B tokens (Stage 23; S128/S384: {min(nseed.values()) if nseed else 0} seeds)", fontsize=9.5,
+                        loc="left")
             a.legend(fontsize=7.5)
     else:
         a.axis("off")
@@ -246,6 +248,7 @@ def fig05():
             t, tag = k.split("|")
             items.append((int(t), tag, v))
         items.sort()
+        items = [(t, tag, v) for t, tag, v in items if v.get("phase_x") == v.get("phase_A4")]   # mixed-phase points dropped
         st = [(t / 1e9, 100 * v["mean"]) for t, tag, v in items if tag not in ("final",) and t <= _stable_end(s24, n)]
         dc = [(t / 1e9, 100 * v["mean"]) for t, tag, v in items if not (tag not in ("final",) and t <= _stable_end(s24, n))]
         if st:
@@ -258,7 +261,10 @@ def fig05():
     ax.set_xscale("log")
     ax.set_xlabel("training tokens (B), one 3B schedule (intermediate points are NOT 1B-schedule results)")
     ax.set_ylabel("dev4 relPPL vs A4, paired by seed (%)")
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=7, loc="upper left")
+    ax.text(0.99, 0.02, "dots = seeds; points where the two runs are in different LR phases are omitted\n"
+            "(e.g. A3-FM at 2.5B: still stable while A4 decays)", transform=ax.transAxes, fontsize=6.5, color=INK2,
+            ha="right", va="bottom")
     save(fig, "fig05_rel_tokens")
 
 
@@ -276,7 +282,7 @@ def _cost_fig(name, xkey, xlab, scale):
     if not need(name, s24):
         return
     by = _curves(s24)
-    fig, ax = plt.subplots(figsize=(6.8, 3.9))
+    fig, (ax, az) = plt.subplots(1, 2, figsize=(11.5, 3.9), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 0.3})
     for n, seeds in by.items():
         toks = sorted({(p["tokens"], p["tag"]) for pts in seeds.values() for p in pts})
         pts_m = []
@@ -291,12 +297,29 @@ def _cost_fig(name, xkey, xlab, scale):
         ax.plot(*zip(*st), color=COL.get(n, INK2), ls=LS.get(n, "-"), marker="o", ms=3.5, label=n)
         if fin:
             ax.scatter(*zip(*fin), color=COL.get(n, INK2), marker="*", s=90, zorder=5)
+        # (b) final checkpoints on confirm4 (the pre-registered evaluation set), per seed and mean
+        xs, ys = [], []
+        for s, pts in seeds.items():
+            f = [p for p in pts if p["tag"] == "final"]
+            sm = lj(RES / "confirm" / f"{n}-s{s}" / "summary_final_confirm4_cross4.json")
+            if f and sm and f[0].get(xkey) is not None:
+                xs.append(f[0][xkey] * scale)
+                ys.append(sm["confirm4_nll"])
+        if xs:
+            az.scatter(xs, ys, color=COL.get(n, INK2), s=14, alpha=0.6)
+            az.scatter([np.mean(xs)], [np.mean(ys)], color=COL.get(n, INK2), marker="*", s=140, zorder=5,
+                       edgecolor="white", linewidth=0.6)
+            az.annotate(n, (np.mean(xs), np.mean(ys)), textcoords="offset points", xytext=(7, -3), fontsize=7.5, color=INK)
     ax.set_xscale("log")
     ax.set_xlabel(xlab)
     ax.set_ylabel("dev4 NLL (seed mean)")
     ax.set_ylim(top=3.4)
     ax.legend(fontsize=7.5)
+    ax.set_title("(a) dev4 learning curves (stable + decay eval points)", fontsize=9.5, loc="left")
     ax.text(0.01, 0.02, "★ = final (after decay); lines = observed eval points only", transform=ax.transAxes, fontsize=7, color=INK2)
+    az.set_xlabel(xlab)
+    az.set_ylabel("confirm4 NLL (final checkpoint)")
+    az.set_title("(b) final checkpoints, confirm4 (dots = seeds, ★ = mean)", fontsize=9.5, loc="left")
     save(fig, name)
 
 
@@ -340,9 +363,11 @@ def fig08():
         a.set_xlabel("ΔNLL on confirm4 (nats/token)")
     axs[0].set_yticks(np.arange(len(ivs)), [i.replace("_", " ") for i in ivs], fontsize=7.5)
     axs[0].invert_yaxis()
-    axs[2].legend(fontsize=7.5)
-    fig.text(0.01, 0.005, "A4: random equal-size channel split (control); B256: (I − P)x vs Px; S256: coordinate split",
-             fontsize=7, color=INK2)
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, 1.04), frameon=False)
+    fig.text(0.01, -0.02, "3B final checkpoints, seeds 3–5 (bars = seed mean, dots = seeds); symlog x-axis. "
+             "A4: random equal-size channel split (control); B256: static = (I − P)x, dynamic = Px; S256: coordinate split. "
+             "b1 / b2 = first / second constrained boundary.", fontsize=7, color=INK2)
     save(fig, "fig08_interventions")
 
 
@@ -369,11 +394,25 @@ def fig09():
                    for r in runs.values()]
     a = axs[3]
     for k, (n, v) in enumerate(offd.items()):
-        a.scatter([k] * len(v), v, color=COL[n], s=24, zorder=3)
-        a.bar([k], [np.mean(v)], color=COL[n], alpha=0.35, width=0.6)
+        a.scatter([k + 0.12] * len(v), v, color=COL[n], s=24, zorder=3, label="3B final" if k == 0 else None)
+        a.bar([k + 0.12], [np.mean(v)], color=COL[n], alpha=0.35, width=0.3)
+        v1 = []
+        for s in (3, 4, 5):
+            g = lj(RES / "mech_1b" / f"{n}-s{s}_grads.json")
+            if g:
+                C1 = np.asarray(g["grads"]["cos_mean"])
+                v1.append(float(C1[np.triu_indices(C1.shape[0], 1)].mean()))
+        if v1:
+            a.scatter([k - 0.22] * len(v1), v1, facecolor="white", edgecolor=COL[n], s=24, zorder=3,
+                      label="1B-token ckpt (same runs)" if k == 0 else None)
     a.set_xticks(range(len(offd)), list(offd), fontsize=8)
+    a.set_ylim(bottom=0)
     a.set_ylabel("mean off-diagonal cos")
+    a.legend(fontsize=7, loc="upper right")
     a.set_title("mean cross-call alignment (dots = seeds)", fontsize=9, loc="left")
+    fig.text(0.01, -0.03, "g_t = gradient contribution of shared-block call t to the shared parameters (independent copies per call; "
+             "Σ_t g_t = total gradient within bf16 re-run noise); stat4, 8 batches × 32 × 512 per checkpoint. "
+             "Heatmaps: 3B final checkpoints, mean over seeds 3–5.", fontsize=7, color=INK2)
     save(fig, "fig09_grad_alignment")
 
 
@@ -387,7 +426,7 @@ def fig10():
               ("fwd_bs256_tokens_per_s", "forward tokens/s (bs 256×512)", 1e-3, "k tok/s"),
               ("fwd_bs1_ms", "forward latency bs 1×512", 1, "ms"),
               ("decode_bs1", "KV-cache decode bs 1 (eager)", 1, "tok/s"),
-              ("train_peak_gb", "training peak memory", 1, "GB")]
+              ("train_peak_above_resident_gb", "training step transient peak memory", 1, "GB")]
     fig, axs = plt.subplots(1, len(panels), figsize=(15, 3.4))
     for a, (k, title, sc, unit) in zip(axs, panels):
         for i, n in enumerate(names):
@@ -402,11 +441,12 @@ def fig10():
                 m, lo, hi = t["median"] * sc, t["range"][0] * sc, t["range"][1] * sc
             a.bar([i], [m], color=COL.get(n.split("-")[0], INK2), alpha=0.85, width=0.65)
             a.errorbar([i], [m], yerr=[[m - lo], [hi - m]], color=INK, capsize=2, lw=1)
+        a.set_axisbelow(True)
         a.set_xticks(range(len(names)), names, rotation=45, fontsize=7.5)
         a.set_title(title, fontsize=8.5, loc="left")
         a.set_ylabel(unit)
     fig.text(0.01, 0.005, f"{e['device']}, torch {e['torch']}; median over {e['rounds']} interleaved rounds, bars = range; "
-             "teacher-forced throughput is not decode speed", fontsize=7, color=INK2)
+             "teacher-forced throughput is not decode speed; memory = peak above the resident models/optimizers", fontsize=7, color=INK2)
     save(fig, "fig10_efficiency")
 
 
@@ -415,30 +455,40 @@ def fig11():
     c = lj(AN / "confirm.json")
     if not need("fig11_confirmation", c):
         return
-    keys = [k for k in c["pairs"] if k.startswith("3B|")]
-    comps = []
-    for k in keys:
-        _, st, pair = k.split("|")
-        if pair not in comps:
-            comps.append(pair)
-    fig, ax = plt.subplots(figsize=(8.5, 0.55 * len(comps) + 1.6))
-    for i, pair in enumerate(comps):
-        for j, (st, mk) in enumerate((("confirm4", "o"), ("cross4", "s"))):
-            v = c["pairs"].get(f"3B|{st}|{pair}")
-            if not v:
-                continue
-            y = -i + (0.15 if j == 0 else -0.15)
-            ax.errorbar([100 * v["rel_ppl"]], [y], xerr=[[100 * (v["rel_ppl"] - v["rel_ppl_ci"][0])], [100 * (v["rel_ppl_ci"][1] - v["rel_ppl"])]],
-                        color=INK if j == 0 else INK2, marker=mk, capsize=3, mfc=INK if j == 0 else "white",
-                        label=st if i == 0 else None)
-            ax.scatter([100 * r for r in v["per_seed_rel_ppl"]], [y] * len(v["per_seed_rel_ppl"]), s=14, color=COL["S"], zorder=3,
-                       label="per seed" if (i == 0 and j == 0) else None)
-    ax.axvline(0, color=INK2, lw=0.8)
-    for x in (-0.5, 0.5):
-        ax.axvline(x, color=GRID, lw=1.0, ls="--")
-    ax.set_yticks([-i for i in range(len(comps))], comps, fontsize=8)
-    ax.set_xlabel("relPPL at 3B tokens, seeds 3–5, 95 % doc-bootstrap CI on seed-averaged NLL (%)")
-    ax.legend(fontsize=7.5, loc="lower right")
+    panels = []
+    for scale, title in (("3B", "(a) 3B tokens (Stage 24), seeds 3–5 — pre-registered tests"),
+                         ("1B", "(b) 1B tokens (Stage 23 / v3 Stage 18), seeds 0–2")):
+        comps = []
+        for k in c["pairs"]:
+            sc, st, pair = k.split("|")
+            if sc == scale and pair not in comps and pair != "B256 vs S256":
+                comps.append(pair)
+        panels.append((scale, title, comps))
+    h = [len(p[2]) for p in panels]
+    fig, axs = plt.subplots(2, 1, figsize=(8.5, 0.42 * sum(h) + 2.8), gridspec_kw={"height_ratios": h, "hspace": 0.45})
+    for ax, (scale, title, comps) in zip(axs, panels):
+        for i, pair in enumerate(comps):
+            for j, (st, mk) in enumerate((("confirm4", "o"), ("cross4", "s"))):
+                v = c["pairs"].get(f"{scale}|{st}|{pair}")
+                if not v:
+                    continue
+                y = -i + (0.15 if j == 0 else -0.15)
+                ax.errorbar([100 * v["rel_ppl"]], [y], xerr=[[100 * (v["rel_ppl"] - v["rel_ppl_ci"][0])],
+                                                             [100 * (v["rel_ppl_ci"][1] - v["rel_ppl"])]],
+                            color=INK if j == 0 else INK2, marker=mk, capsize=3, mfc=INK if j == 0 else "white", ms=5,
+                            label=st if i == 0 else None)
+                ax.scatter([100 * r for r in v["per_seed_rel_ppl"]], [y] * len(v["per_seed_rel_ppl"]), s=12, color=COL["S"],
+                           zorder=3, label="per seed" if (i == 0 and j == 0) else None)
+        ax.axvline(0, color=INK2, lw=0.8)
+        for x in (-0.5, 0.5):
+            ax.axvline(x, color=GRID, lw=1.0, ls="--")
+        ax.set_yticks([-i for i in range(len(comps))], comps, fontsize=8)
+        ax.set_ylim(-len(comps) + 0.5, 0.5)
+        ax.set_title(title, fontsize=9.5, loc="left")
+        ax.set_xlabel("relPPL (%)", fontsize=8)
+    axs[0].legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(1.01, 1.0))
+    fig.text(0.01, -0.01, "relPPL = exp(ΔNLL) − 1 on frozen final checkpoints; bars = 95 % paired document-bootstrap CI on "
+             "seed-averaged NLL; dots = per-seed paired values; dashed = ±0.5 %", fontsize=7, color=INK2)
     save(fig, "fig11_confirmation")
 
 

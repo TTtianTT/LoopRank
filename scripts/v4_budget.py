@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RES3 = ROOT / "results" / "pilot_v4"     # (variable name kept from v3_budget.py)
 SINCE, PREFIX, BUDGET = "2026-12-20T00:00", "l4-", 25.0
 STAGES = [("S21", ("prep", "pytest", "gpu-audit", "budget")), ("S22", ("screen", "an-screen")),
-          ("S23", ("s23", "an-s23")), ("S24", ("s24", "an-s24", "freeze")), ("confirm", ("confirm",)),
-          ("S25", ("s25", "mech")), ("S26", ("s26", "bench")), ("report", ("figs", "report"))]
+          ("S23", ("s23", "an-s23")), ("S24", ("s24", "an-s24", "freeze")), ("confirm", ("confirm", "an-confirm")),
+          ("S25", ("s25", "mech", "an-mech")), ("S26", ("s26", "bench")), ("report", ("figs", "report"))]
 
 
 def stage_of(name):
